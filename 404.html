@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No page at this address</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/* GitHub Pages serves this file for every address that is not found, at any depth, so each path
+   here starts at the root. The colours, the font and the unit are those of index.html. */
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(/fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --ground:var(--white); --ink:var(--black); color-scheme:light dark;
+  --u:28px;
+}
+@media(prefers-color-scheme:dark){:root{--ground:var(--black);--ink:var(--white)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ground)}
+body{min-block-size:100vh;min-block-size:100svh;
+  padding:calc(2*var(--u)) calc(3*var(--u)) calc(4*var(--u));
+  display:flex;flex-direction:column;justify-content:flex-end;
+  font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--ink)}
+h1{font-size:2.375rem;font-weight:400;line-height:calc(2*var(--u))}
+p{margin-block-start:var(--u)}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:56rem){body{padding-inline:calc(2*var(--u));padding-block-end:calc(3*var(--u))}}
+@media(max-width:36rem){body{padding-inline:var(--u)} h1{font-size:1.75rem}}
+</style>
+</head>
+<body>
+<h1>No page<br>at this address</h1>
+<p><a href="/">Yaroslav Konchakovskyi</a></p>
+</body>
+</html>

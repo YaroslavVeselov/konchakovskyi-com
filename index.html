@@ -19,12 +19,15 @@
   /* Every other tone is the ink mixed into the ground. A browser without color-mix shows plain ink. */
   --muted:var(--ink); --rule:var(--ink); --band:transparent;
 
-  /* The modular grid. The unit is the leading of the text, 28 px at the usual size of text, and it grows
-     with the reader's own size of text; a module is four units, one unit between two.
-     Columns: 12, 8 or 4 by the width. Head 2 units; the foot is the widest margin and takes what the last
-     whole module leaves. The sign stands in the first row of modules, the name fills the last but one, the
-     path opens the last, and every row between is empty: a taller screen adds empty rows, never content. */
-  --u:1.75rem; --module:calc(4*var(--u)); --cols:12;
+  /* The modular grid of a book page. The unit is the leading of the text, 28 px at the usual size of
+     text, and it grows with the reader's own size of text; a module is four units, one unit between two.
+     From 50rem up a column is one whole module, so the text block keeps one measure: four modules and
+     their three gaps. It starts at the column --start, and a later column is taken only where the empty
+     space at the right stays at least one and a half times the space at the left, so the block is off the
+     centre to the left. Rows count from the head: the sign, the name, the statement, the steps; a taller
+     screen adds empty rows, never content. Head 2 units; the foot is the widest margin and takes what the
+     last whole module leaves. */
+  --u:1.75rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
   --head:calc(2*var(--u)); --side:calc(3*var(--u)); --foot:calc(4*var(--u));
 
   /* One turn of the ring is one change of the theme: one time, one easing, slow at both ends. */
@@ -44,15 +47,14 @@
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
-main{block-size:100vh;block-size:100svh; /* and four rows of modules at the least: sign, empty, name, path */
+main{block-size:100vh;block-size:100svh; /* and four rows of modules at the least: sign, name, statement, path */
   min-block-size:calc(4*var(--module) + 3*var(--u) + var(--head) + var(--foot));
   padding:var(--head) var(--side) var(--foot);
-  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--u);
+  display:grid;grid-template-columns:repeat(auto-fill,var(--module));justify-content:start;column-gap:var(--u);
   grid-template-rows:repeat(auto-fill,var(--module));row-gap:var(--u)}
 
 /* The key G draws the modules: an item of the grid over every row and column, so it ends with the last module. */
 main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opacity .2s;
-  --col:calc((100% - (var(--cols) - 1)*var(--u))/var(--cols));
   background:
     repeating-linear-gradient(transparent 0 var(--module),var(--ground) 0 calc(var(--module) + var(--u))),
     repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
@@ -60,8 +62,9 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 .show-grid main::before{opacity:1}
 
 /* The sign: the snake that eats its tail, a ring with one gap. A press runs it one full turn, and the
-   other theme, which lies inside the ring, opens as a circle over the screen. */
-.sign{grid-area:1/-2;justify-self:end;inline-size:var(--u);block-size:var(--u);
+   other theme, which lies inside the ring, opens as a circle over the screen. It stands where a book sets
+   its page number: at the head, over the outside edge of the text block. */
+.sign{grid-area:1/calc(var(--start) + 3);justify-self:end;inline-size:var(--u);block-size:var(--u);
   border:0;border-radius:50%;background:none;cursor:pointer}
 .sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;
   transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
@@ -70,19 +73,24 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 @keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 
 /* The name: two lines of two units, one whole module. */
-h1{grid-area:-3/1/auto/span 6;color:var(--ink);font-size:2.375rem;font-weight:400;line-height:calc(2*var(--u))}
+h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2.375rem;font-weight:400;line-height:calc(2*var(--u))}
 
-/* The path of one task: the first line of the last module, a rule on its head. A step that is pointed at,
-   tapped or reached by Tab shows its sense on the third line of the module, one empty line below.
-   Steps that do not fit one line go on to the next, and the sense moves down with them. */
-.path{grid-area:-2/1/auto/-1;align-self:start;position:relative;min-block-size:var(--u);
-  display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--u);list-style:none;box-shadow:0 -1px var(--rule)}
-.path li{display:flex;align-items:center;column-gap:var(--u);white-space:nowrap;cursor:default;
+/* The statement: what he does and for whom, in the module under the name. The first line is in ink,
+   the second in the muted tone. It holds to four lines, one module, on the narrowest screen. */
+.say{grid-area:3/var(--start)/auto/span 4;align-self:start}
+.say b{display:block;color:var(--ink);font-weight:400}
+
+/* The path of one task. No line parts it from the statement: the empty lines under the statement do.
+   A step that is pointed at, tapped or reached by Tab shows its sense one empty line below the steps.
+   From 36.01rem up two units of empty space stand between two steps, and no dash; under it the steps
+   spread over the line. */
+.path{grid-area:4/var(--start)/auto/span 4;align-self:start;position:relative;min-block-size:var(--u);
+  display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(2*var(--u));list-style:none}
+.path li{white-space:nowrap;cursor:default;
   font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;transition:color .4s}
-.path li+li::before{content:"";inline-size:var(--u);block-size:1px;background:var(--muted)}
 .path span{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);font-size:1rem;letter-spacing:0;
   text-transform:none;white-space:normal;opacity:0;pointer-events:none;transition:opacity .4s}
-/* a step reached by Tab is marked under its word alone: a ring would take in the passage before it */
+/* a step reached by Tab is marked by a line under its word, not by a ring */
 .path li:focus-visible{outline:0;text-decoration:underline 2px var(--blue);text-underline-offset:.5em}
 .path li:hover,.path li:focus{color:var(--ink)}
 .path li:hover span,.path li:focus span{opacity:1}
@@ -94,20 +102,26 @@ h1{grid-area:-3/1/auto/span 6;color:var(--ink);font-size:2.375rem;font-weight:40
   ::view-transition-new(root){animation:none}
 }
 
-/* a middle screen: eight columns, the name over the full width, shorter passages between the steps */
-@media(max-width:56rem){
-  :root{--cols:8;--side:calc(2*var(--u));--foot:calc(3*var(--u))}
-  h1{grid-column-end:-1}
-  .path,.path li{column-gap:calc(var(--u)/2)}
-  .path li+li::before{inline-size:calc(var(--u)/2)}
+/* wider screens: the block starts one column later at each width that leaves the space at the right */
+@media(min-width:70rem){:root{--start:2}}
+@media(min-width:92rem){:root{--start:3}}
+@media(min-width:112rem){:root{--start:4}}
+/* a middle screen: narrower margins */
+@media(max-width:56rem){:root{--side:calc(2*var(--u));--foot:calc(3*var(--u))}}
+/* under 50rem four modules do not fit: the columns are shares of the width, eight of them, and the block
+   takes all of them; the sign keeps the last column */
+@media(max-width:49.99rem){
+  :root{--cols:8;--col:calc((100% - (var(--cols) - 1)*var(--u))/var(--cols))}
+  main{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+  .sign{grid-column:-2}
+  h1,.say,.path{grid-column:1/-1}
 }
-/* a narrow screen: four columns; the passages are dropped and the five steps spread over the line */
+/* a narrow screen: four columns; the five steps spread over the line */
 @media(max-width:36rem){
   :root{--cols:4;--side:var(--u)}
   h1{font-size:1.75rem}
   .path{justify-content:space-between;column-gap:0}
   .path li{letter-spacing:.04em}
-  .path li+li::before{display:none}
 }
 </style>
 </head>
@@ -115,6 +129,8 @@ h1{grid-area:-3/1/auto/span 6;color:var(--ink);font-size:2.375rem;font-weight:40
 <main>
 <button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" pathLength="100" stroke-dasharray="88 12"/></svg></button>
 <h1>Yaroslav<br>Konchakovskyi</h1>
+<p class="say"><b>I make complex things clear</b>
+So you can see them, check them, and decide for yourself</p>
 <ol class="path" aria-label="The path of one task">
   <li tabindex="0">Orient<span>See it finished before you begin</span></li>
   <li tabindex="0">Plan<span>Cut along the grain</span></li>

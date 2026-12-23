@@ -30,8 +30,9 @@
   --u:1.75rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
   --head:calc(2*var(--u)); --side:calc(3*var(--u)); --foot:calc(4*var(--u));
 
-  /* One turn of the ring is one change of the theme: one time, one easing, slow at both ends. */
-  --turn:1.4s cubic-bezier(.65,0,.35,1);
+  /* One turn of the ring is one change of the theme: one time, one easing, slow at the start and swift
+     at the end. */
+  --turn:1.4s cubic-bezier(.6,0,.9,.4);
 }
 @supports(color:color-mix(in srgb,red,red)){:root{
   --muted:color-mix(in srgb,var(--ink) 72%,var(--ground));
@@ -61,16 +62,28 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
     repeating-linear-gradient(to right,var(--band) 0 var(--col),transparent 0 calc(var(--col) + var(--u)))}
 .show-grid main::before{opacity:1}
 
-/* The sign: the snake that eats its tail, a ring with one gap. A press runs it one full turn, and the
-   other theme, which lies inside the ring, opens as a circle over the screen. It stands where a book sets
+/* The sign: the snake that eats its tail, a ring with one gap. Its line is the stem of a letter of the
+   name, 3.35 px, and the ring is one unit across; the gap is one eighth of the ring between the edges of
+   its two ends, with its middle on the diagonal, up and to the right. It stands where a book sets
    its page number: at the head, over the outside edge of the text block. */
 .sign{grid-area:1/calc(var(--start) + 3);justify-self:end;inline-size:var(--u);block-size:var(--u);
-  border:0;border-radius:50%;background:none;cursor:pointer}
-.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;
+  border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:6.7;stroke-linecap:round;
   transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
-::view-transition-old(root){animation:none}
+/* The change of the theme is a breath, and the ring is the home of the dark. The sign is drawn apart from
+   the page, over it. To the dark, the dark page opens out of the ring and the ring turns one full turn.
+   To the light, the dark page lies over the light one and closes back into the ring, and its ring turns
+   back with it. */
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
 ::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
 @keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
 
 /* The name: two lines of two units, one whole module. */
 h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2.375rem;font-weight:400;line-height:calc(2*var(--u))}
@@ -86,10 +99,9 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2.375rem;font
    spread over the line. */
 .path{grid-area:4/var(--start)/auto/span 4;align-self:start;position:relative;min-block-size:var(--u);
   display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(2*var(--u));list-style:none}
-.path li{white-space:nowrap;cursor:default;
-  font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;transition:color .4s}
-.path span{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);font-size:1rem;letter-spacing:0;
-  text-transform:none;white-space:normal;opacity:0;pointer-events:none;transition:opacity .4s}
+.path li{white-space:nowrap;cursor:default;transition:color .4s}
+.path span{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);
+  white-space:normal;opacity:0;pointer-events:none;transition:opacity .4s}
 /* a step reached by Tab is marked by a line under its word, not by a ring */
 .path li:focus-visible{outline:0;text-decoration:underline 2px var(--blue);text-underline-offset:.5em}
 .path li:hover,.path li:focus{color:var(--ink)}
@@ -121,22 +133,21 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2.375rem;font
   :root{--cols:4;--side:var(--u)}
   h1{font-size:1.75rem}
   .path{justify-content:space-between;column-gap:0}
-  .path li{letter-spacing:.04em}
 }
 </style>
 </head>
 <body>
 <main>
-<button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" pathLength="100" stroke-dasharray="88 12"/></svg></button>
+<button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24.65" pathLength="100" stroke-dasharray="83.17 16.83" transform="rotate(-14.7 28 28)"/></svg></button>
 <h1>Yaroslav<br>Konchakovskyi</h1>
 <p class="say"><b>I make complex things clear</b>
 So you can see them, check them, and decide for yourself</p>
 <ol class="path" aria-label="The path of one task">
-  <li tabindex="0">Orient<span>See it finished before you begin</span></li>
-  <li tabindex="0">Plan<span>Cut along the grain</span></li>
-  <li tabindex="0">Act<span>One thing at a time</span></li>
-  <li tabindex="0">Trial<span>Let other eyes see it</span></li>
-  <li tabindex="0">Conclude<span>Say it as it is</span></li>
+  <li tabindex="0">Orient<span>State the result before you begin</span></li>
+  <li tabindex="0">Plan<span>Divide the work into small parts</span></li>
+  <li tabindex="0">Act<span>Do one part at a time</span></li>
+  <li tabindex="0">Trial<span>Ask another person to check it</span></li>
+  <li tabindex="0">Conclude<span>Say plainly what you found</span></li>
 </ol>
 </main>
 <script>
@@ -147,8 +158,9 @@ So you can see them, check them, and decide for yourself</p>
   function dark(){return root.dataset.theme?root.dataset.theme==='dark':system.matches;}
   function mark(){sign.setAttribute('aria-pressed',dark());}
   function flip(){
-    root.dataset.theme=dark()?'light':'dark';mark();
-    root.style.setProperty('--full-turn',++turns*360+'deg');
+    var back=dark();   // to the light the ring turns back
+    root.dataset.theme=back?'light':'dark';mark();
+    root.style.setProperty('--full-turn',(back?--turns:++turns)*360+'deg');
   }
   function free(){busy=false;}
   mark();system.addEventListener('change',mark);
@@ -159,6 +171,7 @@ So you can see them, check them, and decide for yourself</p>
     var r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
     s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
     s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());   // the style reads it: the dark closes
     busy=true;
     try{document.startViewTransition(flip).finished.then(free,free);}catch(e){flip();free();}
   });

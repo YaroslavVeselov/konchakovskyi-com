@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page runs its one script, by the hash of its text, and loads its own font and icons; a
+     change of the script needs the new hash here, which the console of the browser prints -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b/vVsP0wh/3QgoN1uMaFOhtofLAEv/UqYFSjS6m9AU0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <meta name="description" content="The personal site of Yaroslav Konchakovskyi">
 <link rel="canonical" href="https://konchakovskyi.com/">

@@ -13,10 +13,15 @@
 @font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(/fonts/noto-sans-latin.woff2) format('woff2')}
 :root{
   --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
   --ground:var(--white); --ink:var(--black); color-scheme:light dark;
   --u:2rem;
 }
-@media(prefers-color-scheme:dark){:root{--ground:var(--black);--ink:var(--white)}}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+}}
+@media(prefers-color-scheme:dark){:root{--ground:var(--dark-ground);--ink:var(--dark-ink)}}
 *{box-sizing:border-box;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html{background:var(--ground)}

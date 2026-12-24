@@ -13,8 +13,11 @@
 @font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(fonts/noto-sans-latin.woff2) format('woff2')}
 :root{
   /* Two colours carry the page and change places with the theme: Late Snow and Tomorrow's Mythology
-     (Sakurai 2021, Japanese Color Harmony Dictionary, p 98 and p 60). The blue is the focus ring only. */
+     (Sakurai 2021, Japanese Color Harmony Dictionary, p 98 and p 60). The blue is the focus ring only.
+     In the dark theme each of the two takes one thirty-second of the other, a share of the ladder of
+     doubling, so the contrast of the text there is about 16, two to the fourth. */
   --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
   --ground:var(--white); --ink:var(--black); color-scheme:light;
   /* Every other tone is the ink mixed into the ground. A browser without color-mix shows plain ink. */
   --muted:var(--ink); --rule:var(--ink); --band:transparent;
@@ -37,14 +40,16 @@
   --turn:1s cubic-bezier(.6,0,.9,.4);
 }
 @supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
   --muted:color-mix(in srgb,var(--ink) 72%,var(--ground));
   --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
   --band:color-mix(in srgb,var(--ink) 8%,var(--ground));
 }}
 /* dark: the system asks for it and no press has chosen yet, or a press of the sign chose it. The two
    rules hold the same values, since CSS cannot put a media query and an attribute under one rule. */
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--black);--ink:var(--white);color-scheme:dark}}
-:root[data-theme=dark]{--ground:var(--black);--ink:var(--white);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
 
 *{box-sizing:border-box;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}

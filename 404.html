@@ -14,7 +14,7 @@
 :root{
   --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
   --ground:var(--white); --ink:var(--black); color-scheme:light dark;
-  --u:1.75rem;
+  --u:2rem;
 }
 @media(prefers-color-scheme:dark){:root{--ground:var(--black);--ink:var(--white)}}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,13 +22,13 @@
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--ink)}
 main{min-block-size:100vh;min-block-size:100svh;
-  padding:calc(2*var(--u)) calc(3*var(--u)) calc(4*var(--u));
+  padding:calc(2*var(--u)) calc(4*var(--u));
   display:flex;flex-direction:column;justify-content:flex-end}
-h1{font-size:2.375rem;font-weight:400;line-height:calc(2*var(--u))}
+h1{font-size:2rem;font-weight:400;line-height:calc(2*var(--u))}
 p{margin-block-start:var(--u)}
 a{color:inherit;text-underline-offset:.25em}
-@media(max-width:56rem){main{padding-inline:calc(2*var(--u));padding-block-end:calc(3*var(--u))}}
-@media(max-width:36rem){main{padding-inline:var(--u)} h1{font-size:1.75rem}}
+@media(max-width:63.99rem){main{padding-inline:calc(2*var(--u))}}
+@media(max-width:39.99rem){main{padding-inline:var(--u)}}
 </style>
 </head>
 <body>

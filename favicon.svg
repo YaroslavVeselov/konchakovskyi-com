@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
 <!-- The theme sign of the page: a ring with one gap, in the black and the white of index.html,
      drawn with the numbers of the sign there: the same line, radius, gap and turn. -->
-<style>circle{fill:none;stroke:#111115;stroke-width:6.7;stroke-linecap:round}@media(prefers-color-scheme:dark){circle{stroke:#FAFAFA}}</style>
-<circle cx="28" cy="28" r="24.65" pathLength="100" stroke-dasharray="83.17 16.83" transform="rotate(-14.7 28 28)"/>
+<style>circle{fill:none;stroke:#111115;stroke-width:2;stroke-linecap:round}@media(prefers-color-scheme:dark){circle{stroke:#FAFAFA}}</style>
+<circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/>
 </svg>

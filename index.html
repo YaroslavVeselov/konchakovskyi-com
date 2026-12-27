@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its one script, by the hash of its text, and loads its own font and icons; a
      change of the script needs the new hash here, which the console of the browser prints -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6anm+R8Cwj4p2oqtn++zpmnJoYkZcVRvepXJSOfcloQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QhHi4zs9Z6oFzoawJC/qAZUl1pEZel1hN63tgy256cE=' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <meta name="description" content="The personal site of Yaroslav Konchakovskyi">
@@ -16,31 +16,12 @@
 <style>
 @font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(fonts/noto-sans-latin.woff2) format('woff2')}
 :root{
-  /* Two colours carry the page and change places with the theme: Late Snow and Tomorrow's Mythology
-     (Sakurai 2021, Japanese Color Harmony Dictionary, p 98 and p 60). The blue is the focus ring only.
-     In the dark theme each of the two takes one thirty-second of the other, a share of the ladder of
-     doubling, so the contrast of the text there is about 16, two to the fourth. */
   --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
   --dark-ground:var(--black); --dark-ink:var(--white);
   --ground:var(--white); --ink:var(--black); color-scheme:light;
-  /* Every other tone is the ink mixed into the ground. A browser without color-mix shows plain ink. */
   --muted:var(--ink); --rule:var(--ink); --band:transparent;
-
-  /* The modular grid of a book page, on one ladder of doubling: 1, 2, 4, 8, 16, 32 units. The unit is the
-     leading of the text, twice its size, 32 px at the usual size of text, and it grows with the reader's
-     own size of text. A module is four units. The columns and the rows lie edge to edge; the air between
-     the things of the page stands inside the rows, in whole units. From 40rem up a column is one whole
-     module, so the text block keeps one measure, four modules, 16 units. It starts at the column --start,
-     1, 2, 4 or 8, which with a side margin of 4 units is 4, 8, 16 or 32 units from the left, and a later
-     place is taken only where the empty space at the right stays at least one and a half times the space
-     at the left. Rows count from the head: the sign, the name, the statement, the cloud, the steps; a
-     taller screen adds empty rows, never content. Head 2 units, side 4, foot 2: the least page is 24
-     units high. */
   --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
   --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(2*var(--u));
-
-  /* One turn of the ring is one change of the theme: one second, one easing, slow at the start and swift
-     at the end. The times of the page stand on the same ladder: a quarter, a half and one second. */
   --turn:1s cubic-bezier(.6,0,.9,.4);
 }
 @supports(color:color-mix(in srgb,red,red)){:root{
@@ -50,41 +31,26 @@
   --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
   --band:color-mix(in srgb,var(--ink) 8%,var(--ground));
 }}
-/* dark: the system asks for it and no press has chosen yet, or a press of the sign chose it. The two
-   rules hold the same values, since CSS cannot put a media query and an attribute under one rule. */
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
 :root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
-
 *{box-sizing:border-box;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
-main{block-size:100vh;block-size:100svh; /* and five rows of modules at the least: sign, name, statement, cloud, path */
+main{block-size:100vh;block-size:100svh;
   min-block-size:calc(5*var(--module) + var(--head) + var(--foot));
   padding:var(--head) var(--side) var(--foot);
   display:grid;grid-template-columns:repeat(auto-fill,var(--module));justify-content:start;
   grid-template-rows:repeat(auto-fill,var(--module))}
-
-/* The key G draws the modules: an item of the grid over every row and column, so it ends with the last module. */
 main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opacity .25s;
   background:
     repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
     repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
 .show-grid main::before{opacity:1}
-
-/* The sign: the snake that eats its tail, a ring with one gap, drawn in a box of 32 so that one step of
-   the drawing is a pixel at the unit of 32 px. The ring is one unit across. Its line is one sixteenth of the
-   unit, 2 px, the unit halved four times, so that the name stays the heaviest mark of the page, and its
-   gap is one eighth of the ring between the edges of its two ends, with its middle on the diagonal, up and to the right. It stands where a book sets
-   its page number: at the head, over the outside edge of the text block. */
 .sign{grid-area:1/calc(var(--start) + 3);justify-self:end;inline-size:var(--u);block-size:var(--u);
   border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
 .sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
   transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
-/* The change of the theme is a breath, and the ring is the home of the dark. The sign is drawn apart from
-   the page, over it. To the dark, the dark page opens out of the ring and the ring turns one full turn.
-   To the light, the dark page lies over the light one and closes back into the ring, and its ring turns
-   back with it. */
 ::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
 ::view-transition-new(root){animation:open var(--turn)}
 ::view-transition-old(sign){display:none}
@@ -95,61 +61,29 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 @keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 @keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
 @keyframes back{to{transform:rotate(-360deg)}}
-
-/* The name: two lines of two units, one whole module. */
 h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u))}
-
-/* The statement and the cloud, each in a module of its own, rows three and four. The statement: what he
-   does and for whom. The first line is in ink, the second in the muted tone. It holds to three lines on
-   the narrowest screen, which with the unit of air over them fill its module. */
 .block{grid-area:3/var(--start)/span 2/span 4;display:grid;grid-template-rows:var(--module) var(--module)}
 .say{margin-block-start:var(--u)}
 .say b{display:block;color:var(--ink);font-weight:400}
 .nb{white-space:nowrap}
-/* a verb of the statement: the pointer, a tap or Tab takes it in hand */
 .ev{cursor:default;transition:color .5s}
 .ev.on{color:var(--ink)}
-
-/* The cloud: the complex thing. It holds the letters of the three conditions, scattered inside the oval
-   of its box, and among them a few whole pieces that belong to no line: laws, constants and plain
-   questions. The verb in hand gathers its own condition into a clear line, at the left edge of the
-   block, and the rest steps back.
-   The box is one module, as wide as the block, and the oval is the ellipse drawn inside it. Under 40rem
-   the statement fills its module, so the box is two units high in the middle of its own module.
-   Every free value of a letter or a piece is drawn at random by the script: its place inside the oval,
-   its time, a quarter, a half or one second, its delay, nothing, an eighth or a quarter of a second, and
-   its tone, an eighth or a quarter of the ink for a letter, a quarter or a half for a whole piece.
-   With no script the three conditions stand one under another as plain lines. */
 .cloud{position:relative;display:grid;align-items:center}
 .js .cloud{block-size:var(--module)}
 .cloud p[data-k]{color:var(--ink)}
 .js .cloud p[data-k]{grid-area:1/1}
-/* a text that the script split into letters: the whole text for a reader of the screen, in the line and
-   with no size, and beside it the letters, each in the box of its word */
+.wait .cloud p[data-k]{visibility:hidden}
 .hear{font-size:0;line-height:0}
 .w{display:inline-block;white-space:nowrap}
 .m{display:inline-block}
-/* in the cloud a letter and a whole piece hold no text: each draws its sign from an attribute, as
-   ornament. The scattered cloud is a picture of the complex thing, not text to be read; a gathered
-   line is read as it is drawn, and the text of each condition stands once, whole, in its hidden copy */
 .m[data-c]::before,.law::before{content:attr(data-c)}
-/* a letter moves, and a letter and a whole piece change tone, only once the page is live, two frames
-   after the load, so that the first cloud is set with no motion; a whole piece never moves */
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
-/* scattered: each letter at its own place, in its own tone, unseen until the script has drawn them;
-   with a verb in hand, a sixteenth of the ink */
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o,0)}
 .has-on .cloud .scat .m,.has-on .law{opacity:.0625}
-/* the whole pieces: each set by its middle at its place of the oval; they never gather */
 .laws{position:absolute;inset:0;pointer-events:none}
 .law{position:absolute;inset:0 auto auto 0;white-space:nowrap;color:var(--ink);opacity:var(--o,0);
   transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) translate(-50%,-50%)}
 .live .law{transition:opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
-
-/* The path of one task. No line parts it from the cloud: the unit of air over it does.
-   A step that is pointed at, tapped or reached by Tab shows its sense one empty line below the steps.
-   From 40rem up two units of empty space stand between two steps, and no dash; under it the steps
-   spread over the line. */
 .path{grid-area:5/var(--start)/auto/span 4;align-self:start;margin-block-start:var(--u);position:relative;min-block-size:var(--u);
   display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(2*var(--u));list-style:none}
 .path li{white-space:nowrap;cursor:default;transition:color .5s}
@@ -157,28 +91,18 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
   white-space:normal;opacity:0;pointer-events:none;transition:opacity .5s}
 .path li:hover,.path li:focus{color:var(--ink)}
 .path li:hover .sense,.path li:focus .sense{opacity:1}
-/* one sense at a time: while the pointer is on a step, the step that holds the focus gives way */
 .path:has(li:hover) li:focus:not(:hover){color:inherit}
 .path:has(li:hover) li:focus:not(:hover) .sense{opacity:0}
-/* a verb or a step reached by Tab is marked by a line under it, drawn by the box, since a text line
-   does not pass into the boxes of the letters */
 .ev:focus-visible,.path li:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
 @media(prefers-reduced-motion:reduce){
   .sign svg,.path li,.path .sense,main::before,.ev,.live .m,.live .law{transition:none}
   ::view-transition-new(root){animation:none}
   .scat .m,.has-on .cloud .scat .m{transform:none;opacity:0}
 }
-
-/* wider screens: the block starts 8, 16 and 32 units from the left, each from the width that leaves at the
-   right one and a half times the space at the left: 36, 56 and 96 units of width */
 @media(min-width:72rem){:root{--start:2}}
 @media(min-width:112rem){:root{--start:4}}
 @media(min-width:192rem){:root{--start:8}}
-/* under 32 units of width: a side margin of 2 units */
 @media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
-/* under 20 units of width four modules and two margins do not fit: the four columns are shares of the
-   width, the side margin is 1 unit, the block takes all of them, the sign keeps the last column, the
-   five steps spread over the line, and the oval is two units high with a unit of air over and under it */
 @media(max-width:39.99rem){
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -254,6 +178,7 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 // The cloud. Every marked text becomes letters, scattered at first. The texts of the page then gather;
 // the three conditions stay scattered inside the oval of the cloud until a verb takes one in hand.
 function cloud(){
+  document.querySelector('.block').classList.remove('wait');
   // the ladder of doubling: the times and delays in seconds, the tones as shares of the ink
   var TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],CLEAR=[.25,.5];
   var SLOWEST=1250,PER_CHAR=1000/16;   // ms until the slowest letter has landed; ms a character owed to the reader
@@ -329,7 +254,6 @@ function cloud(){
     texts.push(el);
     own.forEach(function(m){draw(m,FAINT,(Math.random()*2-1)*reach,(Math.random()*2-1)*reach);});
   });
-  block.classList.add('js');
   cloud.querySelector('.laws').hidden=false;
   // a new cloud at the start and whenever the box of the cloud changes its size; with the page live the
   // letters then glide to their new places, and the whole pieces take their new places at once and ease
@@ -348,7 +272,9 @@ function cloud(){
   });
 }
 // The cloud starts once the font of the page has loaded, or has failed to load, so that every letter
-// is measured in the font it stands in. Until then the texts stand as plain lines.
+// is measured in the font it stands in. The box of the cloud takes its size at once, before the first
+// frame, and until the start its lines wait unseen; the other texts stand as plain lines.
+document.querySelector('.block').classList.add('js','wait');
 (document.fonts?document.fonts.load('1rem "Noto Sans"'):Promise.resolve()).then(cloud,cloud);
 </script>
 </body>

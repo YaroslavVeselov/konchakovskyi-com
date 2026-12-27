@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- the page runs its one script, by the hash of its text, and loads its own font and icons; a
-     change of the script needs the new hash here, which the console of the browser prints -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QhHi4zs9Z6oFzoawJC/qAZUl1pEZel1hN63tgy256cE=' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QhHi4zs9Z6oFzoawJC/qAZUl1pEZel1hN63tgy256cE=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <meta name="description" content="The personal site of Yaroslav Konchakovskyi">
@@ -277,5 +277,6 @@ function cloud(){
 document.querySelector('.block').classList.add('js','wait');
 (document.fonts?document.fonts.load('1rem "Noto Sans"'):Promise.resolve()).then(cloud,cloud);
 </script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
      and loads its own font and icons; a change of the script needs the new hash here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M+pHUFE0ZdyfJRZAYborJMEEM8uk3rfC/anjTugSHIQ=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gZgKiF+r2ViKG3D2h2gOkwpg6RMrFTjXASfEWe/Z5do=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <!-- one description serves the search engines and a shared link; the data below names the site and the
@@ -24,6 +24,8 @@
    "mainEntity":{"@type":"Person","@id":"https://konchakovskyi.com/#person","name":"Yaroslav Konchakovskyi",
     "givenName":"Yaroslav","familyName":"Konchakovskyi","url":"https://konchakovskyi.com/"}}]}
 </script>
+<!-- the bar of a phone browser: the script fills it with the ground of the theme -->
+<meta name="theme-color">
 <link rel="canonical" href="https://konchakovskyi.com/">
 <link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -127,6 +129,14 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
   .cloud{margin-block:var(--u)}
   .js .cloud{block-size:calc(2*var(--u))}
 }
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  main{block-size:auto;min-block-size:0}
+  .sign,.laws,.cloud .hear + span{display:none}
+  .js .cloud{display:block;block-size:auto}
+  .js .cloud p[data-k]{visibility:visible}
+  .cloud .hear{font-size:1rem;line-height:var(--u)}
+}
 </style>
 </head>
 <body>
@@ -160,10 +170,14 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 // that data-theme names.
 {
   const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
         system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
   let turns=0,busy=false;
   const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
-  const mark=()=>sign.setAttribute('aria-pressed',dark());
+  const mark=()=>{   // the sign and the bar of the browser say the theme
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
   const flip=()=>{
     turns+=dark()?-1:1;   // to the light the ring turns back
     root.dataset.theme=dark()?'light':'dark';

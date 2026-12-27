@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its one script, by the hash of its text, and loads its own font and icons; a
      change of the script needs the new hash here, which the console of the browser prints -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zkZ/VQaWdXOElpMp5jU3C1gpgokubD32D04VaoTn50I='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6anm+R8Cwj4p2oqtn++zpmnJoYkZcVRvepXJSOfcloQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <meta name="description" content="The personal site of Yaroslav Konchakovskyi">
@@ -129,6 +129,10 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 .hear{font-size:0;line-height:0}
 .w{display:inline-block;white-space:nowrap}
 .m{display:inline-block}
+/* in the cloud a letter and a whole piece hold no text: each draws its sign from an attribute, as
+   ornament. The scattered cloud is a picture of the complex thing, not text to be read; a gathered
+   line is read as it is drawn, and the text of each condition stands once, whole, in its hidden copy */
+.m[data-c]::before,.law::before{content:attr(data-c)}
 /* a letter moves, and a letter and a whole piece change tone, only once the page is live, two frames
    after the load, so that the first cloud is set with no motion; a whole piece never moves */
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
@@ -198,9 +202,9 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 <p data-k="check" data-split>Easy to check once you can follow the path to the source</p>
 <p data-k="decide" data-split>Easy to decide once you know what matters most</p>
 <div class="laws" aria-hidden="true" hidden>
-<p><span class="law">q = −λ∇T</span><span class="law">V − E + F = 2</span><span class="law">S = k log W</span><span class="law">H = −Σ p log p</span></p>
-<p><span class="law">π</span><span class="law">e</span><span class="law">φ</span><span class="law">k</span></p>
-<p><span class="law">How?</span><span class="law">Is it true?</span><span class="law">What if?</span><span class="law">Which one?</span></p>
+<p><span class="law" data-c="q = −λ∇T"></span><span class="law" data-c="V − E + F = 2"></span><span class="law" data-c="S = k log W"></span><span class="law" data-c="H = −Σ p log p"></span></p>
+<p><span class="law" data-c="π"></span><span class="law" data-c="e"></span><span class="law" data-c="φ"></span><span class="law" data-c="k"></span></p>
+<p><span class="law" data-c="How?"></span><span class="law" data-c="Is it true?"></span><span class="law" data-c="What if?"></span><span class="law" data-c="Which one?"></span></p>
 </div>
 </div>
 </div>
@@ -264,13 +268,19 @@ function cloud(){
     s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(tones));
     s.setProperty('--x',x.toFixed(1));s.setProperty('--y',y.toFixed(1));
   }
-  function split(el){   // the letters of a text; a reader of the screen keeps the text as it stood
+  // the letters of a text; a reader of the screen keeps the text as it stood. With drawn, a letter
+  // holds no text and its sign stands in an attribute, from which the style draws it
+  function split(el,drawn){
     var text=el.textContent,see=make('',''),own=[];
     see.setAttribute('aria-hidden','true');
     text.split(/(\s+)/).forEach(function(part){
       if(!part.trim()){if(part)see.append(' ');return;}
       var w=see.appendChild(make('w',''));
-      part.split('').forEach(function(c){own.push(w.appendChild(make('m',c)));});
+      part.split('').forEach(function(c){
+        var m=w.appendChild(make('m',drawn?'':c));
+        if(drawn)m.dataset.c=c;
+        own.push(m);
+      });
     });
     el.replaceChildren(make('hear',text),see);
     el.classList.add('scat');
@@ -313,7 +323,7 @@ function cloud(){
   }
 
   document.querySelectorAll('[data-split]').forEach(function(el){
-    var count=el.textContent.length,own=split(el),reach=unit();
+    var count=el.textContent.length,own=split(el,el.parentNode===cloud),reach=unit();
     if(el.parentNode===cloud){letters=letters.concat(own);chars[el.dataset.k]=count;return;}
     // a text of the page enters from a scatter of one unit to each side
     texts.push(el);

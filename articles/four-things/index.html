@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-joXOuVIhKJpgNJjtbnOfJEpRAo3TmQjcXvP5FiYn3qo=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>When a Message Holds Too Much, Put It into Groups | Yaroslav Konchakovskyi</title>
+<meta name="description" property="og:description" content="We hold about four things in mind at once. Groups make room for more.">
+<meta name="author" content="Yaroslav Konchakovskyi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When a Message Holds Too Much, Put It into Groups">
+<meta property="og:url" content="https://konchakovskyi.com/articles/four-things/">
+<meta property="og:site_name" content="Yaroslav Konchakovskyi">
+<meta property="og:image" content="https://konchakovskyi.com/share.png">
+<meta property="og:image:alt" content="Yaroslav Konchakovskyi. I make complex things clear">
+<meta property="article:published_time" content="2026-12-27T21:52:00+01:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://konchakovskyi.com/articles/four-things/#article",
+ "mainEntityOfPage": "https://konchakovskyi.com/articles/four-things/",
+ "headline": "When a Message Holds Too Much, Put It into Groups",
+ "description": "We hold about four things in mind at once. Groups make room for more.",
+ "inLanguage": "en",
+ "datePublished": "2026-12-27T21:52:00+01:00",
+ "dateModified": "2026-12-27T21:52:00+01:00",
+ "author": {
+  "@type": "Person",
+  "@id": "https://konchakovskyi.com/#person",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://konchakovskyi.com/#site",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ }
+}
+</script>
+<meta name="theme-color">
+<link rel="canonical" href="https://konchakovskyi.com/articles/four-things/">
+<link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+header a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article{grid-column:var(--start)/span 4;min-inline-size:0}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
+.lead{color:var(--ink)}
+.lead span{display:block}
+h2{color:var(--ink);font-size:1rem;font-weight:400}
+section + section{margin-block-start:calc(2*var(--u))}
+section>*+*,.sources li+li{margin-block-start:var(--u)}
+.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups dt{color:var(--ink)}
+.sources{list-style:none}
+.sources li{overflow-wrap:anywhere}
+.right{margin-block-start:calc(2*var(--u))}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article{grid-column:1/-1}
+  .lead{text-wrap:balance}
+  .lead span{display:inline}
+  .groups div{grid-template-columns:1fr}
+  .groups div+div{margin-block-start:calc(.5*var(--u))}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../">Yaroslav Konchakovskyi</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<article>
+<h1>When a Message Holds Too Much, Put It into Groups</h1>
+<div class="answer">
+<p class="lead"><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p>
+<p>Published <time datetime="2026-12-27T21:52:00+01:00">27 December 2026</time></p>
+</div>
+<section>
+<p>I work with an AI. Its answers came in every size, and the longer we talked, the longer they seemed to get. One of them had 857 words.</p>
+<p>The long ones made me tired, and I did not understand why there was so much filler. Now a script holds its answers to about 140 words. That is enough for me to get the point.</p>
+<p>Messages from people are harder, because I cannot write a script for them. I try to group what they say. Sometimes I still have to read a message several times.</p>
+<p>Why does a long text cost so much? Part of the answer may be how little we can hold in mind at once.</p>
+<p>My own number is four. When a lot is important, I can take five. Above that, I need groups, by a shared feature or by order. Then I can start from the groups, go down to the detail, and decide.</p>
+<p>Research gives a similar number. Young adults hold three to five things in mind when they cannot repeat or group them. But a group they already know can count as one thing.</p>
+</section>
+<section>
+<h2>The number that followed Miller</h2>
+<p>Another famous number is seven. It comes from a paper that the psychologist George Miller published in 1956. He began with a complaint: "My problem is that I have been persecuted by an integer." An integer is a whole number, and his was seven.</p>
+<p>Seven kept coming back in different experiments. People could repeat a list of about seven items. In other tests they heard one sound, or tasted one solution, and had to say which one of a set it was. Across many tests of that kind, people could tell apart six or seven on average. Miller suspected that the two sevens matched only by coincidence.</p>
+<p>Later experiments made it difficult to repeat a list silently or to join its items into groups. Nelson Cowan reviewed them, and the limit of three to five comes from his review.</p>
+</section>
+<section>
+<h2>One group opens the next</h2>
+<p>Miller also described a way around the limit: put the items into groups.</p>
+<p>He gave the example of a person who learns Morse code. At first, each short or long sound is a separate item. Soon the sounds form letters. The letters form words, and then the person hears whole phrases.</p>
+<p>The number of groups stays small, but each group holds more.</p>
+<p>Cowan writes that a reader of an essay may also have to hold several ideas at once. A reader who loses one may have to go back and read again. This happens to me with long messages too. Groups help me find my way.</p>
+<p>Take an email with seven points: the budget, a contract, a new colleague, an office move, the dates, a report, and a complaint.</p>
+<p>Now put them into three groups:</p>
+<dl class="groups">
+<div><dt>Money</dt><dd>the budget and the contract</dd></div>
+<div><dt>People and place</dt><dd>the new colleague and the move</dd></div>
+<div><dt>The project</dt><dd>the dates, the report, and the complaint</dd></div>
+</dl>
+<p>The seven points are still there, but the reader can start from three names. Each name must be one that the reader already knows. This is the chain I look for in a message: from the group to its parts, and from the parts to a decision.</p>
+</section>
+<section>
+<h2>Where the number stops</h2>
+<p>Four is only an average, and people differ. Researchers also disagree about what to count. Some count whole items, and others count the features of each item.</p>
+<p>The studies used lists, sounds, tastes, and simple pictures, not emails. That groups help in a message is my own experience, and a step beyond the studies.</p>
+<p>My limit for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38 final answers in 100 had more than 160 words. With the limit of 140, it is about 1 in 100.</p>
+<p>This shows that the script works, since it sends an answer back when it passes about 160 words. It does not show that short answers are better. Other things changed in that time too.</p>
+</section>
+<section>
+<h2>Try it on your own message</h2>
+<p>Open the last long message you sent. Count the important things in it, and put them into groups.</p>
+<p>Say you now have four groups, and one important thing is left over. If you put it inside a group, the reader may not have to hold it separately, but will come to it later. If you put it beside the groups, the reader sees it at once, but it is a fifth thing to hold.</p>
+<p>Where do you put it?</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>George A. Miller, <a href="https://psychclassics.yorku.ca/Miller/">The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information</a>, 1956. Article in the journal Psychological Review, volume 63, issue 2, pages 81–97. DOI: <a href="https://doi.org/10.1037/h0043158">10.1037/h0043158</a></li>
+<li>Nelson Cowan, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/">The Magical Mystery Four: How Is Working Memory Capacity Limited, and Why?</a>, 2010. Article in the journal Current Directions in Psychological Science, volume 19, issue 1, pages 51–57. DOI: <a href="https://doi.org/10.1177/0963721409359277">10.1177/0963721409359277</a></li>
+<li>Jeff Johnson, Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines, 2014. Book, second edition, published by Morgan Kaufmann. Chapter 7, pages 93–94, on the average of four and on what counts as one item.</li>
+</ul>
+</section>
+<p class="right">© 2026 Yaroslav Konchakovskyi</p>
+</article>
+</main>
+<script>
+// The theme. The page follows the system until the first press of the sign, as the first page does.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>{
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
+  const flip=()=>{
+    turns+=dark()?-1:1;
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
+  mark();system.addEventListener('change',mark);
+  sign.addEventListener('click',()=>{
+    if(busy)return;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
+    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());
+    busy=true;
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
+  });
+  // the key G draws the modules
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
+  });
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
+</body>
+</html>

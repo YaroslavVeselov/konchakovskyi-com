@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
      and loads its own font and icons; a change of the script needs the new hash here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QhHi4zs9Z6oFzoawJC/qAZUl1pEZel1hN63tgy256cE=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M+pHUFE0ZdyfJRZAYborJMEEM8uk3rfC/anjTugSHIQ=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
-<meta name="description" content="The personal site of Yaroslav Konchakovskyi">
+<!-- one description serves the search engines and a shared link; the data below names the site and the
+     person, and says nothing that the page does not show -->
+<meta name="description" property="og:description" content="Yaroslav Konchakovskyi makes complex things clear, so you can see them, check them, and decide for yourself.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yaroslav Konchakovskyi">
+<meta property="og:url" content="https://konchakovskyi.com/">
+<meta property="og:image" content="https://konchakovskyi.com/share.png">
+<meta property="og:image:alt" content="Yaroslav Konchakovskyi. I make complex things clear">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","@id":"https://konchakovskyi.com/#site","url":"https://konchakovskyi.com/","name":"Yaroslav Konchakovskyi","inLanguage":"en"},
+  {"@type":"ProfilePage","url":"https://konchakovskyi.com/","isPartOf":{"@id":"https://konchakovskyi.com/#site"},
+   "mainEntity":{"@type":"Person","@id":"https://konchakovskyi.com/#person","name":"Yaroslav Konchakovskyi",
+    "givenName":"Yaroslav","familyName":"Konchakovskyi","url":"https://konchakovskyi.com/"}}]}
+</script>
 <link rel="canonical" href="https://konchakovskyi.com/">
 <link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,7 +34,7 @@
   --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
   --dark-ground:var(--black); --dark-ink:var(--white);
   --ground:var(--white); --ink:var(--black); color-scheme:light;
-  --muted:var(--ink); --rule:var(--ink); --band:transparent;
+  --muted:var(--ink); --rule:var(--ink);
   --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
   --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(2*var(--u));
   --turn:1s cubic-bezier(.6,0,.9,.4);
@@ -29,7 +44,6 @@
   --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
   --muted:color-mix(in srgb,var(--ink) 72%,var(--ground));
   --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
-  --band:color-mix(in srgb,var(--ink) 8%,var(--ground));
 }}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
 :root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
@@ -76,6 +90,7 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 .hear{font-size:0;line-height:0}
 .w{display:inline-block;white-space:nowrap}
 .m{display:inline-block}
+[data-split]{font-kerning:none}
 .m[data-c]::before,.law::before{content:attr(data-c)}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o,0)}
@@ -141,31 +156,33 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 </ol>
 </main>
 <script>
-(function(){
-  var root=document.documentElement,sign=document.querySelector('.sign'),
-      system=matchMedia('(prefers-color-scheme:dark)'),turns=0,busy=false;
-  // dark: a press chose it, or no press has chosen yet and the system asks for it
-  function dark(){return root.dataset.theme?root.dataset.theme==='dark':system.matches;}
-  function mark(){sign.setAttribute('aria-pressed',dark());}
-  function flip(){
-    var back=dark();   // to the light the ring turns back
-    root.dataset.theme=back?'light':'dark';mark();
-    root.style.setProperty('--full-turn',(back?--turns:++turns)*360+'deg');
-  }
-  function free(){busy=false;}
+// The theme. The page follows the system until the first press of the sign, and from then on the theme
+// that data-theme names.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>sign.setAttribute('aria-pressed',dark());
+  const flip=()=>{
+    turns+=dark()?-1:1;   // to the light the ring turns back
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
   mark();system.addEventListener('change',mark);
-  sign.addEventListener('click',function(){
+  sign.addEventListener('click',()=>{
     if(busy)return;
     // reduced motion, or a browser without View Transitions, changes at once
-    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return flip();
-    var r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
     s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
     s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
     root.classList.toggle('closing',dark());   // the style reads it: the dark closes
     busy=true;
-    try{document.startViewTransition(flip).finished.then(free,free);}catch(e){flip();free();}
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
   });
-  addEventListener('keydown',function(e){
+  addEventListener('keydown',e=>{
     // G draws the modules, a check for whoever edits the page; by the place of the key, so that a
     // keyboard set to another alphabet reaches it too
     if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
@@ -173,109 +190,110 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
     // after the time owed to its reader
     if(e.key==='Escape'&&document.activeElement.closest('.path,.say'))document.activeElement.blur();
   });
-})();
+}
 
 // The cloud. Every marked text becomes letters, scattered at first. The texts of the page then gather;
 // the three conditions stay scattered inside the oval of the cloud until a verb takes one in hand.
-function cloud(){
-  document.querySelector('.block').classList.remove('wait');
+{
   // the ladder of doubling: the times and delays in seconds, the tones as shares of the ink
-  var TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],CLEAR=[.25,.5];
-  var SLOWEST=1250,PER_CHAR=1000/16;   // ms until the slowest letter has landed; ms a character owed to the reader
-  var block=document.querySelector('.block'),cloud=block.querySelector('.cloud'),
-      verbs=block.querySelectorAll('.ev'),conds=cloud.querySelectorAll('p[data-k]'),
-      sets=cloud.querySelectorAll('.laws p'),texts=[],letters=[],chars={};
-  function unit(){return 2*parseFloat(getComputedStyle(document.documentElement).fontSize);}
-  function pick(list){return list[Math.floor(Math.random()*list.length)];}
-  function make(cls,text){var el=document.createElement('span');el.className=cls;el.textContent=text;return el;}
-  function draw(el,tones,x,y){   // the time, the delay, the tone and the place of a letter or a piece
-    var s=el.style;
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],CLEAR=[.25,.5];
+  const SLOWEST=1250,PER_CHAR=1000/16;   // ms until the slowest letter has landed; ms a character owed to the reader
+  const block=document.querySelector('.block'),cloud=block.querySelector('.cloud'),
+        verbs=block.querySelectorAll('.ev'),conds=cloud.querySelectorAll('p[data-k]'),
+        sets=cloud.querySelectorAll('.laws p'),texts=[],letters=[],chars={};
+  const unit=()=>2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const draw=(el,tones,x,y)=>{   // the time, the delay, the tone and the place of a letter or a piece
+    const s=el.style;
     s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(tones));
     s.setProperty('--x',x.toFixed(1));s.setProperty('--y',y.toFixed(1));
-  }
-  // the letters of a text; a reader of the screen keeps the text as it stood. With drawn, a letter
-  // holds no text and its sign stands in an attribute, from which the style draws it
-  function split(el,drawn){
-    var text=el.textContent,see=make('',''),own=[];
+  };
+  // the letters of a text; a reader of the screen and a search robot keep the text as it stood, once,
+  // since a letter holds no text: its sign stands in an attribute, from which the style draws it
+  const split=el=>{
+    const text=el.textContent,see=make('',''),own=[];
     see.setAttribute('aria-hidden','true');
-    text.split(/(\s+)/).forEach(function(part){
-      if(!part.trim()){if(part)see.append(' ');return;}
-      var w=see.appendChild(make('w',''));
-      part.split('').forEach(function(c){
-        var m=w.appendChild(make('m',drawn?'':c));
-        if(drawn)m.dataset.c=c;
+    for(const part of text.split(/(\s+)/)){
+      if(!part.trim()){if(part)see.append(' ');continue;}
+      const word=see.appendChild(make('w',''));
+      for(const c of part){
+        const m=word.appendChild(make('m',''));
+        m.dataset.c=c;
         own.push(m);
-      });
-    });
+      }
+    }
     el.replaceChildren(make('hear',text),see);
     el.classList.add('scat');
     return own;
-  }
-  function lay(){   // a new cloud: every letter and every shown piece at a place inside the ellipse of the box
-    var w=cloud.clientWidth,h=cloud.clientHeight,many=w>=16*unit()-.5;
-    function place(el,tones,left,top){   // left and top: where the middle of el stands with no shift
-      var turn=Math.random()*2*Math.PI,far=Math.sqrt(Math.random());   // even over the area of the ellipse
-      var half=el.offsetWidth/2,tall=el.offsetHeight/2;                // the whole of el stays inside the box
+  };
+  const lay=()=>{   // a new cloud: every letter and every shown piece at a place inside the ellipse of the box
+    const w=cloud.clientWidth,h=cloud.clientHeight,count=w>=16*unit()-.5?4:2;
+    const place=(el,tones,left,top)=>{   // left and top: where the middle of el stands with no shift
+      const turn=Math.random()*2*Math.PI,far=Math.sqrt(Math.random());   // even over the area of the ellipse
+      const half=el.offsetWidth/2,tall=el.offsetHeight/2;                // the whole of el stays inside the box
       draw(el,tones,Math.max(half,Math.min(w-half,w/2*(1+far*Math.cos(turn))))-left,
                     Math.max(tall,Math.min(h-tall,h/2*(1+far*Math.sin(turn))))-top);
-    }
+    };
     // a letter moves from its place in the line, which the layout gives with no measure of the screen
-    letters.forEach(function(m){place(m,FAINT,m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight/2);});
+    for(const m of letters)place(m,FAINT,m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight/2);
     // of each set of whole pieces four are shown on a block of 16 units and two on a narrower one, chosen anew
-    sets.forEach(function(set){
-      [].slice.call(set.children).sort(function(){return Math.random()-.5;}).forEach(function(el,i){
-        el.hidden=i>=(many?4:2);
-        if(!el.hidden)place(el,CLEAR,0,0);
-      });
+    for(const set of sets)[...set.children].sort(()=>Math.random()-.5).forEach((el,i)=>{
+      el.hidden=i>=count;
+      if(!el.hidden)place(el,CLEAR,0,0);
     });
-  }
+  };
   // one verb in hand at a time: the one under the pointer, or else the one that holds the focus; a
   // gathered line stays until it could be read, unless another verb takes its place
-  var pointed='',focused='',shown='',since=0,timer=0;
-  function show(key){
-    clearTimeout(timer);
+  let pointed='',focused='',shown='',since=0,timer=0;
+  const show=key=>{
     if(key===shown)return;
     shown=key;since=Date.now();
     block.classList.toggle('has-on',!!key);
-    verbs.forEach(function(v){v.classList.toggle('on',v.dataset.k===key);});
-    conds.forEach(function(c){c.classList.toggle('scat',c.dataset.k!==key);});
-  }
-  function hold(){
-    var key=pointed||focused;
-    if(key||!shown)return show(key);
+    for(const v of verbs)v.classList.toggle('on',v.dataset.k===key);
+    for(const c of conds)c.classList.toggle('scat',c.dataset.k!==key);
+  };
+  const hold=()=>{
+    const key=pointed||focused;
     clearTimeout(timer);
-    timer=setTimeout(function(){if(!(pointed||focused))show('');},since+SLOWEST+chars[shown]*PER_CHAR-Date.now());
-  }
-
-  document.querySelectorAll('[data-split]').forEach(function(el){
-    var count=el.textContent.length,own=split(el,el.parentNode===cloud),reach=unit();
-    if(el.parentNode===cloud){letters=letters.concat(own);chars[el.dataset.k]=count;return;}
-    // a text of the page enters from a scatter of one unit to each side
-    texts.push(el);
-    own.forEach(function(m){draw(m,FAINT,(Math.random()*2-1)*reach,(Math.random()*2-1)*reach);});
-  });
-  cloud.querySelector('.laws').hidden=false;
-  // a new cloud at the start and whenever the box of the cloud changes its size; with the page live the
-  // letters then glide to their new places, and the whole pieces take their new places at once and ease
-  // to their new tones
-  new ResizeObserver(lay).observe(cloud);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    document.body.classList.add('live');
-    texts.forEach(function(el){el.classList.remove('scat');});
-  });});
-  verbs.forEach(function(v){
-    // a touch gives the focus and no pointer to leave, so only a mouse or a pen points
-    v.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch'){pointed=v.dataset.k;hold();}});
-    v.addEventListener('pointerleave',function(){pointed='';hold();});
-    v.addEventListener('focus',function(){focused=v.dataset.k;hold();});
-    v.addEventListener('blur',function(){focused='';hold();});
-  });
+    if(key||!shown)return show(key);
+    timer=setTimeout(show,since+SLOWEST+chars[shown]*PER_CHAR-Date.now(),'');
+  };
+  const start=()=>{
+    block.classList.remove('wait');
+    const reach=unit();
+    for(const el of document.querySelectorAll('[data-split]')){
+      const count=el.textContent.length,own=split(el);
+      if(el.parentNode===cloud){letters.push(...own);chars[el.dataset.k]=count;continue;}
+      // a text of the page enters from a scatter of one unit to each side
+      texts.push(el);
+      for(const m of own)draw(m,FAINT,(Math.random()*2-1)*reach,(Math.random()*2-1)*reach);
+    }
+    cloud.querySelector('.laws').hidden=false;
+    // a new cloud at the start and whenever the box of the cloud changes its size; with the page live the
+    // letters then glide to their new places, and the whole pieces take their new places at once and ease
+    // to their new tones
+    new ResizeObserver(lay).observe(cloud);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const el of texts)el.classList.remove('scat');
+      // once gathered, a text of the page is plain text again, so that it can be selected and copied
+      setTimeout(()=>{for(const el of texts)el.textContent=el.querySelector('.hear').textContent;},SLOWEST);
+    }));
+    for(const v of verbs){
+      // a touch gives the focus and no pointer to leave, so only a mouse or a pen points
+      v.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){pointed=v.dataset.k;hold();}});
+      v.addEventListener('pointerleave',()=>{pointed='';hold();});
+      v.addEventListener('focus',()=>{focused=v.dataset.k;hold();});
+      v.addEventListener('blur',()=>{focused='';hold();});
+    }
+  };
+  // The box of the cloud takes its size at once, before the first frame, and its lines wait unseen; the
+  // other texts stand as plain lines. The cloud starts once the font of the page has loaded, or has
+  // failed to load, so that every letter is measured in the font it stands in.
+  block.classList.add('js','wait');
+  document.fonts.load('1rem "Noto Sans"').then(start,start);
 }
-// The cloud starts once the font of the page has loaded, or has failed to load, so that every letter
-// is measured in the font it stands in. The box of the cloud takes its size at once, before the first
-// frame, and until the start its lines wait unseen; the other texts stand as plain lines.
-document.querySelector('.block').classList.add('js','wait');
-(document.fonts?document.fonts.load('1rem "Noto Sans"'):Promise.resolve()).then(cloud,cloud);
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
 </body>

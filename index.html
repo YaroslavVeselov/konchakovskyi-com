@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its one script, by the hash of its text, and loads its own font and icons; a
      change of the script needs the new hash here, which the console of the browser prints -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b/vVsP0wh/3QgoN1uMaFOhtofLAEv/UqYFSjS6m9AU0='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zkZ/VQaWdXOElpMp5jU3C1gpgokubD32D04VaoTn50I='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Yaroslav Konchakovskyi</title>
 <meta name="description" content="The personal site of Yaroslav Konchakovskyi">
@@ -28,14 +28,14 @@
 
   /* The modular grid of a book page, on one ladder of doubling: 1, 2, 4, 8, 16, 32 units. The unit is the
      leading of the text, twice its size, 32 px at the usual size of text, and it grows with the reader's
-     own size of text. A module is four units. The columns and the rows lie edge to edge, so
-     the block is a square of 16 units; the air between the things of the page stands inside the rows,
-     in whole units: one unit over the statement and one over the steps. From 40rem up a column is one
-     whole module, so the text block keeps one measure, four modules, 16 units. It starts at the column --start, 1, 2, 4 or
-     8, which with a side margin of 4 units is 4, 8, 16 or 32 units from the left, and a later place is
-     taken only where the empty space at the right stays at least one and a half times the space at the
-     left. Rows count from the head: the sign, the name, the statement, the steps; a taller screen adds
-     empty rows, never content. Head 2 units, side 4, foot 2: the least page is 20 units high. */
+     own size of text. A module is four units. The columns and the rows lie edge to edge; the air between
+     the things of the page stands inside the rows, in whole units. From 40rem up a column is one whole
+     module, so the text block keeps one measure, four modules, 16 units. It starts at the column --start,
+     1, 2, 4 or 8, which with a side margin of 4 units is 4, 8, 16 or 32 units from the left, and a later
+     place is taken only where the empty space at the right stays at least one and a half times the space
+     at the left. Rows count from the head: the sign, the name, the statement, the cloud, the steps; a
+     taller screen adds empty rows, never content. Head 2 units, side 4, foot 2: the least page is 24
+     units high. */
   --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
   --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(2*var(--u));
 
@@ -59,8 +59,8 @@
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
-main{block-size:100vh;block-size:100svh; /* and four rows of modules at the least: sign, name, statement, path */
-  min-block-size:calc(4*var(--module) + var(--head) + var(--foot));
+main{block-size:100vh;block-size:100svh; /* and five rows of modules at the least: sign, name, statement, cloud, path */
+  min-block-size:calc(5*var(--module) + var(--head) + var(--foot));
   padding:var(--head) var(--side) var(--foot);
   display:grid;grid-template-columns:repeat(auto-fill,var(--module));justify-content:start;
   grid-template-rows:repeat(auto-fill,var(--module))}
@@ -99,31 +99,70 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 /* The name: two lines of two units, one whole module. */
 h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u))}
 
-/* The statement: what he does and for whom, in the module under the name. The first line is in ink,
-   the second in the muted tone. It holds to three lines on the narrowest screen, which with the unit of air over
-   them fill one module. */
-.say{grid-area:3/var(--start)/auto/span 4;align-self:start;margin-block-start:var(--u)}
+/* The statement and the cloud, each in a module of its own, rows three and four. The statement: what he
+   does and for whom. The first line is in ink, the second in the muted tone. It holds to three lines on
+   the narrowest screen, which with the unit of air over them fill its module. */
+.block{grid-area:3/var(--start)/span 2/span 4;display:grid;grid-template-rows:var(--module) var(--module)}
+.say{margin-block-start:var(--u)}
 .say b{display:block;color:var(--ink);font-weight:400}
+.nb{white-space:nowrap}
+/* a verb of the statement: the pointer, a tap or Tab takes it in hand */
+.ev{cursor:default;transition:color .5s}
+.ev.on{color:var(--ink)}
 
-/* The path of one task. No line parts it from the statement: the empty lines under the statement do.
+/* The cloud: the complex thing. It holds the letters of the three conditions, scattered inside the oval
+   of its box, and among them a few whole pieces that belong to no line: laws, constants and plain
+   questions. The verb in hand gathers its own condition into a clear line, at the left edge of the
+   block, and the rest steps back.
+   The box is one module, as wide as the block, and the oval is the ellipse drawn inside it. Under 40rem
+   the statement fills its module, so the box is two units high in the middle of its own module.
+   Every free value of a letter or a piece is drawn at random by the script: its place inside the oval,
+   its time, a quarter, a half or one second, its delay, nothing, an eighth or a quarter of a second, and
+   its tone, an eighth or a quarter of the ink for a letter, a quarter or a half for a whole piece.
+   With no script the three conditions stand one under another as plain lines. */
+.cloud{position:relative;display:grid;align-items:center}
+.js .cloud{block-size:var(--module)}
+.cloud p[data-k]{color:var(--ink)}
+.js .cloud p[data-k]{grid-area:1/1}
+/* a text that the script split into letters: the whole text for a reader of the screen, in the line and
+   with no size, and beside it the letters, each in the box of its word */
+.hear{font-size:0;line-height:0}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+/* a letter moves, and a letter and a whole piece change tone, only once the page is live, two frames
+   after the load, so that the first cloud is set with no motion; a whole piece never moves */
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+/* scattered: each letter at its own place, in its own tone, unseen until the script has drawn them;
+   with a verb in hand, a sixteenth of the ink */
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o,0)}
+.has-on .cloud .scat .m,.has-on .law{opacity:.0625}
+/* the whole pieces: each set by its middle at its place of the oval; they never gather */
+.laws{position:absolute;inset:0;pointer-events:none}
+.law{position:absolute;inset:0 auto auto 0;white-space:nowrap;color:var(--ink);opacity:var(--o,0);
+  transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) translate(-50%,-50%)}
+.live .law{transition:opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+
+/* The path of one task. No line parts it from the cloud: the unit of air over it does.
    A step that is pointed at, tapped or reached by Tab shows its sense one empty line below the steps.
    From 40rem up two units of empty space stand between two steps, and no dash; under it the steps
    spread over the line. */
-.path{grid-area:4/var(--start)/auto/span 4;align-self:start;margin-block-start:var(--u);position:relative;min-block-size:var(--u);
+.path{grid-area:5/var(--start)/auto/span 4;align-self:start;margin-block-start:var(--u);position:relative;min-block-size:var(--u);
   display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(2*var(--u));list-style:none}
 .path li{white-space:nowrap;cursor:default;transition:color .5s}
-.path span{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);
+.path .sense{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);
   white-space:normal;opacity:0;pointer-events:none;transition:opacity .5s}
-/* a step reached by Tab is marked by a line under its word, not by a ring */
-.path li:focus-visible{outline:0;text-decoration:underline 2px var(--blue);text-underline-offset:.5em}
 .path li:hover,.path li:focus{color:var(--ink)}
-.path li:hover span,.path li:focus span{opacity:1}
+.path li:hover .sense,.path li:focus .sense{opacity:1}
 /* one sense at a time: while the pointer is on a step, the step that holds the focus gives way */
 .path:has(li:hover) li:focus:not(:hover){color:inherit}
-.path:has(li:hover) li:focus:not(:hover) span{opacity:0}
+.path:has(li:hover) li:focus:not(:hover) .sense{opacity:0}
+/* a verb or a step reached by Tab is marked by a line under it, drawn by the box, since a text line
+   does not pass into the boxes of the letters */
+.ev:focus-visible,.path li:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
 @media(prefers-reduced-motion:reduce){
-  .sign svg,.path li,.path span,main::before{transition:none}
+  .sign svg,.path li,.path .sense,main::before,.ev,.live .m,.live .law{transition:none}
   ::view-transition-new(root){animation:none}
+  .scat .m,.has-on .cloud .scat .m{transform:none;opacity:0}
 }
 
 /* wider screens: the block starts 8, 16 and 32 units from the left, each from the width that leaves at the
@@ -134,29 +173,43 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 /* under 32 units of width: a side margin of 2 units */
 @media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
 /* under 20 units of width four modules and two margins do not fit: the four columns are shares of the
-   width, the side margin is 1 unit, the block takes all of them, the sign keeps the last column, and the
-   five steps spread over the line */
+   width, the side margin is 1 unit, the block takes all of them, the sign keeps the last column, the
+   five steps spread over the line, and the oval is two units high with a unit of air over and under it */
 @media(max-width:39.99rem){
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   .sign{grid-column:-2}
-  h1,.say,.path{grid-column:1/-1}
+  h1,.block,.path{grid-column:1/-1}
   .path{justify-content:space-between;column-gap:0}
+  .cloud{margin-block:var(--u)}
+  .js .cloud{block-size:calc(2*var(--u))}
 }
 </style>
 </head>
 <body>
 <main>
 <button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button>
-<h1>Yaroslav<br>Konchakovskyi</h1>
-<p class="say"><b>I make complex things clear</b>
-So you can see them, check them, and decide for yourself</p>
+<h1><span data-split>Yaroslav</span><br><span data-split>Konchakovskyi</span></h1>
+<div class="block">
+<p class="say"><b data-split>I make complex things clear</b>
+<span data-split>So you can</span> <span class="nb"><span class="ev" data-k="see" tabindex="0" data-split>see them</span><span data-split>,</span></span> <span class="nb"><span class="ev" data-k="check" tabindex="0" data-split>check them</span><span data-split>,</span></span> <span data-split>and</span> <span class="ev" data-k="decide" tabindex="0" data-split>decide for yourself</span></p>
+<div class="cloud">
+<p data-k="see" data-split>Easy to see once shown clearly</p>
+<p data-k="check" data-split>Easy to check once you can follow the path to the source</p>
+<p data-k="decide" data-split>Easy to decide once you know what matters most</p>
+<div class="laws" aria-hidden="true" hidden>
+<p><span class="law">q = −λ∇T</span><span class="law">V − E + F = 2</span><span class="law">S = k log W</span><span class="law">H = −Σ p log p</span></p>
+<p><span class="law">π</span><span class="law">e</span><span class="law">φ</span><span class="law">k</span></p>
+<p><span class="law">How?</span><span class="law">Is it true?</span><span class="law">What if?</span><span class="law">Which one?</span></p>
+</div>
+</div>
+</div>
 <ol class="path" aria-label="The path of one task">
-  <li tabindex="0">Orient<span>State the result before you begin</span></li>
-  <li tabindex="0">Plan<span>Divide the work into small parts</span></li>
-  <li tabindex="0">Act<span>Do one part at a time</span></li>
-  <li tabindex="0">Trial<span>Ask another person to check it</span></li>
-  <li tabindex="0">Conclude<span>Say plainly what you found</span></li>
+  <li tabindex="0"><span data-split>Orient</span><span class="sense">State the result before you begin</span></li>
+  <li tabindex="0"><span data-split>Plan</span><span class="sense">Divide the work into small parts</span></li>
+  <li tabindex="0"><span data-split>Act</span><span class="sense">Do one part at a time</span></li>
+  <li tabindex="0"><span data-split>Trial</span><span class="sense">Ask another person to check it</span></li>
+  <li tabindex="0"><span data-split>Conclude</span><span class="sense">Say plainly what you found</span></li>
 </ol>
 </main>
 <script>
@@ -188,10 +241,105 @@ So you can see them, check them, and decide for yourself</p>
     // G draws the modules, a check for whoever edits the page; by the place of the key, so that a
     // keyboard set to another alphabet reaches it too
     if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
-    // Escape lets go of a step, and its sense goes with it
-    if(e.key==='Escape'&&document.activeElement.closest('.path'))document.activeElement.blur();
+    // Escape lets go of a step or of a verb; the sense of a step goes at once, and a gathered line
+    // after the time owed to its reader
+    if(e.key==='Escape'&&document.activeElement.closest('.path,.say'))document.activeElement.blur();
   });
 })();
+
+// The cloud. Every marked text becomes letters, scattered at first. The texts of the page then gather;
+// the three conditions stay scattered inside the oval of the cloud until a verb takes one in hand.
+function cloud(){
+  // the ladder of doubling: the times and delays in seconds, the tones as shares of the ink
+  var TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],CLEAR=[.25,.5];
+  var SLOWEST=1250,PER_CHAR=1000/16;   // ms until the slowest letter has landed; ms a character owed to the reader
+  var block=document.querySelector('.block'),cloud=block.querySelector('.cloud'),
+      verbs=block.querySelectorAll('.ev'),conds=cloud.querySelectorAll('p[data-k]'),
+      sets=cloud.querySelectorAll('.laws p'),texts=[],letters=[],chars={};
+  function unit(){return 2*parseFloat(getComputedStyle(document.documentElement).fontSize);}
+  function pick(list){return list[Math.floor(Math.random()*list.length)];}
+  function make(cls,text){var el=document.createElement('span');el.className=cls;el.textContent=text;return el;}
+  function draw(el,tones,x,y){   // the time, the delay, the tone and the place of a letter or a piece
+    var s=el.style;
+    s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(tones));
+    s.setProperty('--x',x.toFixed(1));s.setProperty('--y',y.toFixed(1));
+  }
+  function split(el){   // the letters of a text; a reader of the screen keeps the text as it stood
+    var text=el.textContent,see=make('',''),own=[];
+    see.setAttribute('aria-hidden','true');
+    text.split(/(\s+)/).forEach(function(part){
+      if(!part.trim()){if(part)see.append(' ');return;}
+      var w=see.appendChild(make('w',''));
+      part.split('').forEach(function(c){own.push(w.appendChild(make('m',c)));});
+    });
+    el.replaceChildren(make('hear',text),see);
+    el.classList.add('scat');
+    return own;
+  }
+  function lay(){   // a new cloud: every letter and every shown piece at a place inside the ellipse of the box
+    var w=cloud.clientWidth,h=cloud.clientHeight,many=w>=16*unit()-.5;
+    function place(el,tones,left,top){   // left and top: where the middle of el stands with no shift
+      var turn=Math.random()*2*Math.PI,far=Math.sqrt(Math.random());   // even over the area of the ellipse
+      var half=el.offsetWidth/2,tall=el.offsetHeight/2;                // the whole of el stays inside the box
+      draw(el,tones,Math.max(half,Math.min(w-half,w/2*(1+far*Math.cos(turn))))-left,
+                    Math.max(tall,Math.min(h-tall,h/2*(1+far*Math.sin(turn))))-top);
+    }
+    // a letter moves from its place in the line, which the layout gives with no measure of the screen
+    letters.forEach(function(m){place(m,FAINT,m.offsetLeft+m.offsetWidth/2,m.offsetTop+m.offsetHeight/2);});
+    // of each set of whole pieces four are shown on a block of 16 units and two on a narrower one, chosen anew
+    sets.forEach(function(set){
+      [].slice.call(set.children).sort(function(){return Math.random()-.5;}).forEach(function(el,i){
+        el.hidden=i>=(many?4:2);
+        if(!el.hidden)place(el,CLEAR,0,0);
+      });
+    });
+  }
+  // one verb in hand at a time: the one under the pointer, or else the one that holds the focus; a
+  // gathered line stays until it could be read, unless another verb takes its place
+  var pointed='',focused='',shown='',since=0,timer=0;
+  function show(key){
+    clearTimeout(timer);
+    if(key===shown)return;
+    shown=key;since=Date.now();
+    block.classList.toggle('has-on',!!key);
+    verbs.forEach(function(v){v.classList.toggle('on',v.dataset.k===key);});
+    conds.forEach(function(c){c.classList.toggle('scat',c.dataset.k!==key);});
+  }
+  function hold(){
+    var key=pointed||focused;
+    if(key||!shown)return show(key);
+    clearTimeout(timer);
+    timer=setTimeout(function(){if(!(pointed||focused))show('');},since+SLOWEST+chars[shown]*PER_CHAR-Date.now());
+  }
+
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var count=el.textContent.length,own=split(el),reach=unit();
+    if(el.parentNode===cloud){letters=letters.concat(own);chars[el.dataset.k]=count;return;}
+    // a text of the page enters from a scatter of one unit to each side
+    texts.push(el);
+    own.forEach(function(m){draw(m,FAINT,(Math.random()*2-1)*reach,(Math.random()*2-1)*reach);});
+  });
+  block.classList.add('js');
+  cloud.querySelector('.laws').hidden=false;
+  // a new cloud at the start and whenever the box of the cloud changes its size; with the page live the
+  // letters then glide to their new places, and the whole pieces take their new places at once and ease
+  // to their new tones
+  new ResizeObserver(lay).observe(cloud);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    document.body.classList.add('live');
+    texts.forEach(function(el){el.classList.remove('scat');});
+  });});
+  verbs.forEach(function(v){
+    // a touch gives the focus and no pointer to leave, so only a mouse or a pen points
+    v.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch'){pointed=v.dataset.k;hold();}});
+    v.addEventListener('pointerleave',function(){pointed='';hold();});
+    v.addEventListener('focus',function(){focused=v.dataset.k;hold();});
+    v.addEventListener('blur',function(){focused='';hold();});
+  });
+}
+// The cloud starts once the font of the page has loaded, or has failed to load, so that every letter
+// is measured in the font it stands in. Until then the texts stand as plain lines.
+(document.fonts?document.fonts.load('1rem "Noto Sans"'):Promise.resolve()).then(cloud,cloud);
 </script>
 </body>
 </html>

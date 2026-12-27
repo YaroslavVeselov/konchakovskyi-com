@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
      and loads its own font and icons; a change of the script needs the new hash here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-joXOuVIhKJpgNJjtbnOfJEpRAo3TmQjcXvP5FiYn3qo=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-peTJzdGHWdPgBXrfCp3ZIKA6RYChOcdOzd0trVKPaJ4=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>When a Message Holds Too Much, Put It into Groups | Yaroslav Konchakovskyi</title>
 <meta name="description" property="og:description" content="We hold about four things in mind at once. Groups make room for more.">
@@ -96,10 +96,18 @@ header a{text-decoration:none;color:var(--ink)}
 @keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
 @keyframes back{to{transform:rotate(-360deg)}}
 article{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
-.lead span{display:block}
+.lead>span{display:block}
 h2{color:var(--ink);font-size:1rem;font-weight:400}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
@@ -121,7 +129,7 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article{grid-column:1/-1}
   .lead{text-wrap:balance}
-  .lead span{display:inline}
+  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:calc(.5*var(--u))}
 }
@@ -226,6 +234,68 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
   addEventListener('keydown',e=>{
     if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
   });
+}
+
+// The page appears as the first page does: the text of the first screen gathers from scattered letters
+// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
+// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
+// most; a font that is later than that finds plain text and no motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
+  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const gather=()=>{
+    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const text=walk.currentNode;
+      if(!text.data.trim())continue;
+      box.selectNodeContents(text);
+      const r=box.getBoundingClientRect();
+      if(!(r.bottom>0&&r.top<innerHeight))continue;
+      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
+      const opens=new Set();
+      let top=null;
+      for(const word of text.data.matchAll(/\S+/g)){
+        box.setStart(text,word.index);box.setEnd(text,word.index+1);
+        const at=box.getBoundingClientRect().top;
+        if(top!==null&&at-top>4)opens.add(word.index);
+        top=at;
+      }
+      seen.push([text,opens]);
+    }
+    for(const [text,opens] of seen){
+      const whole=make('scat',''),see=make('see','');
+      see.setAttribute('aria-hidden','true');
+      let place=0;
+      for(const part of text.data.split(/(\s+)/)){
+        const next=place+part.length;
+        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
+        place=next;
+        const word=see.appendChild(make('w',''));
+        for(const c of part){
+          const m=word.appendChild(make('m','')),s=m.style;
+          m.dataset.c=c;
+          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
+          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
+        }
+      }
+      whole.append(make('hear',text.data),see);
+      text.replaceWith(whole);
+      parts.push([whole,text]);
+    }
+    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const [whole] of parts)whole.classList.remove('scat');
+      setTimeout(plain,SLOWEST);
+    }));
+    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
+  };
+  main.style.visibility='hidden';
+  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
+                new Promise(done=>setTimeout(done,500,false))])
+    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
 }
 </script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>

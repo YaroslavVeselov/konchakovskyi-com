@@ -119,6 +119,7 @@ header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1p
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article{grid-column:1/-1}
+  .list li{min-block-size:calc(2*var(--module))}
   .list p{text-wrap:balance}
   .list p>span{display:inline}
 }

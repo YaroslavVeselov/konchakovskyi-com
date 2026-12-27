@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>Use Words for the Point and a Picture for the Links | Yaroslav Konchakovskyi</title>
+<meta name="description" property="og:description" content="Say each thing once, in the form that shows it best.">
+<meta name="author" content="Yaroslav Konchakovskyi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use Words for the Point and a Picture for the Links">
+<meta property="og:url" content="https://konchakovskyi.com/articles/words-and-pictures/">
+<meta property="og:site_name" content="Yaroslav Konchakovskyi">
+<meta property="og:image" content="https://konchakovskyi.com/share.png">
+<meta property="og:image:alt" content="Yaroslav Konchakovskyi. I make complex things clear">
+<meta property="article:published_time" content="2026-12-28T00:08:00+01:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://konchakovskyi.com/articles/words-and-pictures/#article",
+ "mainEntityOfPage": "https://konchakovskyi.com/articles/words-and-pictures/",
+ "headline": "Use Words for the Point and a Picture for the Links",
+ "description": "Say each thing once, in the form that shows it best.",
+ "inLanguage": "en",
+ "datePublished": "2026-12-28T00:08:00+01:00",
+ "dateModified": "2026-12-28T00:08:00+01:00",
+ "author": {
+  "@type": "Person",
+  "@id": "https://konchakovskyi.com/#person",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://konchakovskyi.com/#site",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ }
+}
+</script>
+<meta name="theme-color">
+<link rel="canonical" href="https://konchakovskyi.com/articles/words-and-pictures/">
+<link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+header a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
+.lead{color:var(--ink)}
+.lead>span{display:block}
+h2{color:var(--ink);font-size:1rem;font-weight:400}
+section + section{margin-block-start:calc(2*var(--u))}
+section>*+*,.sources li+li{margin-block-start:var(--u)}
+.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups dt{color:var(--ink)}
+figure{margin-block:var(--u)}
+figure svg{display:block;fill:none;stroke-linecap:round;overflow:visible}
+figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
+figure .on{fill:var(--ink)}
+.thin{stroke:var(--muted);stroke-width:1}
+.way{stroke:var(--ink);stroke-width:2}
+.tree{inline-size:calc(8*var(--u));block-size:calc(7*var(--u))}
+.places{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--u) 0}
+.places svg{inline-size:calc(5*var(--u));block-size:calc(5*var(--u))}
+.places p{text-align:center}
+.sources{list-style:none}
+.sources li{overflow-wrap:anywhere}
+.right{margin-block-start:calc(2*var(--u))}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article{grid-column:1/-1}
+  .lead{text-wrap:balance}
+  .lead>span{display:inline}
+  .groups div{grid-template-columns:1fr}
+  .groups div+div{margin-block-start:calc(.5*var(--u))}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../">Yaroslav Konchakovskyi</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<article>
+<h1>Use Words for the Point and a Picture for the Links</h1>
+<div class="answer">
+<p class="lead"><span>Say each thing once, in the form that shows it best.</span></p>
+<p>Published <time datetime="2026-12-28T00:08:00+01:00">28 December 2026</time></p>
+</div>
+<section>
+<p>By November 2026 my work with an AI had grown into long chains and large blocks. I could no longer hold them in my head. One day I wrote to it: "I roughly understand, but I cannot put it all together now."</p>
+<p>Then I asked to see all of it on one page. The AI made a grid, with a row for each step of the work. About twenty minutes later I wrote: "It lets me see the whole picture."</p>
+<p>A text with many details sometimes does this to me. I build a picture in my head and hold it until there is too much to hold. To decide, I need to see the whole. Why is a text alone sometimes not enough?</p>
+<p>Text gives me the point. A picture or a diagram shows me how the parts work together. When one only repeats the other, the repetition is noise to me.</p>
+<p>I came to this from a strange question. I was watching AI get better at writing code, and I wondered whether a person could be coded too, like a program. So I began to study how memory works, and in the summer of 2026 I tested different forms on myself. That is how I found the mockup: a rough picture of a thing, made before the thing itself. This form felt closer to me.</p>
+</section>
+<section>
+<h2>A picture saves a search</h2>
+<p>Ann leads Ben and Carol. Carol leads Dan and Eve. Eve leads Finn.</p>
+<p>Who stands between Ann and Finn?</p>
+<figure>
+<svg class="tree" viewBox="0 0 256 224" role="img" aria-label="A tree. Ann at the top, over Ben and Carol. Carol over Dan and Eve. Eve over Finn.">
+<path class="thin" d="M88 32 40 72M152 96 104 136"/>
+<path class="way" d="M104 32 152 72M168 96 216 136M224 160V200"/>
+<g><text class="on" x="96" y="24">Ann</text><text x="32" y="88">Ben</text><text class="on" x="160" y="88">Carol</text>
+<text x="96" y="152">Dan</text><text class="on" x="224" y="152">Eve</text><text class="on" x="224" y="216">Finn</text></g>
+</svg>
+</figure>
+<p>In the text, the reader searches for each name and joins the links. In the picture, the eye follows a line. But the picture does not tell why Carol leads Eve, or whether she should. That needs words.</p>
+<p>Jill Larkin and Herbert Simon compared the two forms in 1987. A diagram can keep together the facts that are used together, so the reader searches less. But it has to be built for that.</p>
+<p>For me, a picture works best when there are many parts, an order, or things to compare. It also shows a cycle, where the end leads back to the start.</p>
+</section>
+<section>
+<h2>Two channels, one pair of eyes</h2>
+<p>I feel words and pictures as two channels that run side by side. Research supports a part of this: memory seems to keep what we hear and what we see in partly separate stores.</p>
+<p>In one experiment, people had to remember where small objects lay on a screen. In another round, they repeated a syllable such as "blah" while they looked, which kept the inner voice busy. They still remembered fairly well which places were taken. They did much worse at putting each object back in its own place. Here people seem to have kept the objects by name, and that needs the voice.</p>
+<p>On a page, though, both channels start at the eyes. While the eyes read, they cannot look at the drawing. So a label belongs beside the part that it names.</p>
+<p>When I was studying, I never understood presentations in which someone read the slide aloud. To me they made no sense. In 2013, Carole Yue, Elizabeth Bjork and Robert Bjork tested a narrated lesson with moving pictures. When the screen also showed the same words, students learned less, but they tended to prefer it.</p>
+<p>A text can repeat a picture too. In 1991, Paul Chandler and John Sweller gave learners a diagram that was clear without any text. It worked better alone than with a text that said the same.</p>
+</section>
+<section>
+<h2>Where this stops</h2>
+<p>Some repetition is useful. Spoken words shown on the screen may help people who listen in a second language.</p>
+<p>Many people believe that each of us is a visual or a verbal learner. A review of 2008 found that we do have preferences. It found almost no evidence that we learn better when a lesson matches them. My tests had one person in them, so they show only what helps me.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<p>Take your next report or slide. Where the reader has to join many parts, draw them. My rule for the text: if a sentence only repeats what a clear picture shows, cut it.</p>
+<p>When an answer from an AI loses me, I ask to see it as a picture.</p>
+</section>
+<section>
+<h2>What I have not decided yet</h2>
+<p>There is a third thing: place. Order, distance and empty space tell the eye where to go first and where to go next. For now I keep it apart from pictures, because I am still thinking about it.</p>
+<figure class="places">
+<div><svg viewBox="0 0 160 160" role="img" aria-label="Plan, Make and Check in a column, joined by lines">
+<path class="way" d="M80 34V66M80 94V126"/>
+<g><text class="on" x="80" y="24">Plan</text><text class="on" x="80" y="86">Make</text><text class="on" x="80" y="146">Check</text></g></svg>
+<p>An order</p></div>
+<div><svg viewBox="0 0 160 160" role="img" aria-label="Plan above, Make and Check side by side under it, joined to it by lines">
+<path class="way" d="M72 34 40 126M88 34 120 126"/>
+<g><text class="on" x="80" y="24">Plan</text><text class="on" x="32" y="146">Make</text><text class="on" x="128" y="146">Check</text></g></svg>
+<p>A whole and its parts</p></div>
+<div><svg viewBox="0 0 160 160" role="img" aria-label="Plan, Make and Check around a ring">
+<path class="way" d="M107.2 32.9A56 56 0 0 1 135.7 89.7M109.7 131.5A56 56 0 0 1 50.3 131.5M24.3 89.7A56 56 0 0 1 52.8 32.9"/>
+<g><text class="on" x="80" y="30">Plan</text><text class="on" x="130" y="118">Make</text><text class="on" x="30" y="118">Check</text></g></svg>
+<p>A cycle</p></div>
+</figure>
+<p>The three drawings use the same words. Their places and lines change, and the meaning changes with them.</p>
+<p>One model of memory has a single store for what we see. One part of it keeps how a thing looks, and another keeps where it is. The page that helped me in November had no drawing on it. It held only words, in rows and columns.</p>
+<p>Is place a part of the picture, or a third channel?</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Jill H. Larkin and Herbert A. Simon, <a href="https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf">Why a Diagram Is (Sometimes) Worth Ten Thousand Words</a>, 1987. Article in the journal Cognitive Science, volume 11, issue 1, pages 65–99. DOI: <a href="https://doi.org/10.1111/j.1551-6708.1987.tb00863.x">10.1111/j.1551-6708.1987.tb00863.x</a></li>
+<li>Albert Postma and Edward H. F. De Haan, What Was Where? Memory for Object Locations, 1996. Article in The Quarterly Journal of Experimental Psychology, Section A, volume 49, issue 1, pages 178–199. DOI: <a href="https://doi.org/10.1080/713755605">10.1080/713755605</a></li>
+<li>Carole L. Yue, Elizabeth Ligon Bjork and Robert A. Bjork, <a href="https://sites.lifesci.ucla.edu/psych-bjorklab/wp-content/uploads/sites/13/2016/07/YueBjorkBjork2013_redundancy.pdf">Reducing Verbal Redundancy in Multimedia Learning: An Undesired Desirable Difficulty?</a>, 2013. Article in the Journal of Educational Psychology, volume 105, issue 2, pages 266–277. DOI: <a href="https://doi.org/10.1037/a0031971">10.1037/a0031971</a></li>
+<li>Harold Pashler, Mark McDaniel, Doug Rohrer and Robert Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/26162104/">Learning Styles: Concepts and Evidence</a>, 2008. Article in the journal Psychological Science in the Public Interest, volume 9, issue 3, pages 105–119. DOI: <a href="https://doi.org/10.1111/j.1539-6053.2009.01038.x">10.1111/j.1539-6053.2009.01038.x</a></li>
+<li>Ruth Colvin Clark and Richard E. Mayer, e-Learning and the Science of Instruction, 2024. Book, fifth edition, published by Wiley. Chapters 3, 5, 7 and 8.</li>
+<li>Paul Chandler and John Sweller, Cognitive Load Theory and the Format of Instruction, 1991. Article in the journal Cognition and Instruction, volume 8, issue 4, pages 293–332. DOI: <a href="https://doi.org/10.1207/s1532690xci0804_2">10.1207/s1532690xci0804_2</a></li>
+</ul>
+</section>
+<p class="right">© 2026 Yaroslav Konchakovskyi</p>
+</article>
+</main>
+<script>
+// The theme. The page follows the system until the first press of the sign, as the first page does.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>{
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
+  const flip=()=>{
+    turns+=dark()?-1:1;
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
+  mark();system.addEventListener('change',mark);
+  sign.addEventListener('click',()=>{
+    if(busy)return;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
+    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());
+    busy=true;
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
+  });
+  // the key G draws the modules
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
+  });
+}
+
+// The page appears as the first page does: the text of the first screen gathers from scattered letters
+// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
+// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
+// most; a font that is later than that finds plain text and no motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
+  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const gather=()=>{
+    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const text=walk.currentNode;
+      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
+      box.selectNodeContents(text);
+      const r=box.getBoundingClientRect();
+      if(!(r.bottom>0&&r.top<innerHeight))continue;
+      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
+      const opens=new Set();
+      let top=null;
+      for(const word of text.data.matchAll(/\S+/g)){
+        box.setStart(text,word.index);box.setEnd(text,word.index+1);
+        const at=box.getBoundingClientRect().top;
+        if(top!==null&&at-top>4)opens.add(word.index);
+        top=at;
+      }
+      seen.push([text,opens]);
+    }
+    for(const [text,opens] of seen){
+      const whole=make('scat',''),see=make('see','');
+      see.setAttribute('aria-hidden','true');
+      let place=0;
+      for(const part of text.data.split(/(\s+)/)){
+        const next=place+part.length;
+        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
+        place=next;
+        const word=see.appendChild(make('w',''));
+        for(const c of part){
+          const m=word.appendChild(make('m','')),s=m.style;
+          m.dataset.c=c;
+          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
+          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
+        }
+      }
+      whole.append(make('hear',text.data),see);
+      text.replaceWith(whole);
+      parts.push([whole,text]);
+    }
+    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const [whole] of parts)whole.classList.remove('scat');
+      setTimeout(plain,SLOWEST);
+    }));
+    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
+  };
+  main.style.visibility='hidden';
+  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
+                new Promise(done=>setTimeout(done,500,false))])
+    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
+</body>
+</html>

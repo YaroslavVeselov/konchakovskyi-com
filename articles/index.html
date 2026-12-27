@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
      and loads its own font and icons; a change of the script needs the new hash here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-peTJzdGHWdPgBXrfCp3ZIKA6RYChOcdOzd0trVKPaJ4=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>Articles | Yaroslav Konchakovskyi</title>
 <meta name="description" property="og:description" content="Articles by Yaroslav Konchakovskyi.">
@@ -135,6 +135,8 @@ header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1p
 <article>
 <h1>Articles</h1>
 <ul class="list">
+<li><h2><a href="words-and-pictures/">Use Words for the Point and a Picture for the Links</a></h2>
+<p><span>Say each thing once, in the form that shows it best.</span></p></li>
 <li><h2><a href="four-things/">When a Message Holds Too Much, Put It into Groups</a></h2>
 <p><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p></li>
 </ul>
@@ -188,7 +190,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
     while(walk.nextNode()){
       const text=walk.currentNode;
-      if(!text.data.trim())continue;
+      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
       box.selectNodeContents(text);
       const r=box.getBoundingClientRect();
       if(!(r.bottom>0&&r.top<innerHeight))continue;

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>Before You Learn It, Ask How Often You Will Need It | Yaroslav Konchakovskyi</title>
+<meta name="description" property="og:description" content="If it is a passing step, take the answer. If it keeps coming back, learn how it works.">
+<meta name="author" content="Yaroslav Konchakovskyi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Before You Learn It, Ask How Often You Will Need It">
+<meta property="og:url" content="https://konchakovskyi.com/articles/how-often/">
+<meta property="og:site_name" content="Yaroslav Konchakovskyi">
+<meta property="og:image" content="https://konchakovskyi.com/share.png">
+<meta property="og:image:alt" content="Yaroslav Konchakovskyi. I make complex things clear">
+<meta property="article:published_time" content="2026-12-28T00:54:00+01:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://konchakovskyi.com/articles/how-often/#article",
+ "mainEntityOfPage": "https://konchakovskyi.com/articles/how-often/",
+ "headline": "Before You Learn It, Ask How Often You Will Need It",
+ "description": "If it is a passing step, take the answer. If it keeps coming back, learn how it works.",
+ "inLanguage": "en",
+ "datePublished": "2026-12-28T00:54:00+01:00",
+ "dateModified": "2026-12-28T00:54:00+01:00",
+ "author": {
+  "@type": "Person",
+  "@id": "https://konchakovskyi.com/#person",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://konchakovskyi.com/#site",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ }
+}
+</script>
+<meta name="theme-color">
+<link rel="canonical" href="https://konchakovskyi.com/articles/how-often/">
+<link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+header a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
+.lead{color:var(--ink)}
+.lead>span{display:block}
+h2{color:var(--ink);font-size:1rem;font-weight:400}
+section + section{margin-block-start:calc(2*var(--u))}
+section>*+*,.sources li+li{margin-block-start:var(--u)}
+.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups dt{color:var(--ink)}
+figure{margin-block:var(--u)}
+figure svg{display:block;fill:none;stroke-linecap:round;overflow:visible}
+figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
+figure .on{fill:var(--ink)}
+.thin{stroke:var(--muted);stroke-width:1}
+.way{stroke:var(--ink);stroke-width:2}
+.cross{inline-size:calc(8*var(--u));block-size:calc(8*var(--u))}
+figure .left text{text-anchor:end}
+figure .right-side text{text-anchor:start}
+.sources{list-style:none}
+.sources li{overflow-wrap:anywhere}
+.right{margin-block-start:calc(2*var(--u))}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article{grid-column:1/-1}
+  .lead{text-wrap:balance}
+  .lead>span{display:inline}
+  .groups div{grid-template-columns:1fr}
+  .groups div+div{margin-block-start:calc(.5*var(--u))}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../../">Yaroslav Konchakovskyi</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<article>
+<h1>Before You Learn It, Ask How Often You Will Need It</h1>
+<div class="answer">
+<p class="lead"><span>If it is a passing step, take the answer.</span> <span>If it keeps coming back, learn how it works.</span></p>
+<p>Published <time datetime="2026-12-28T00:54:00+01:00">28 December 2026</time></p>
+</div>
+<section>
+<p>I cannot say that I have a good memory. At school, learning a poem by heart was hard for me, and so was learning a speech. I did not know what to do about it, and I compared myself with others.</p>
+<p>Other things went well. I could build connections and sequences, and remember a route. Why did a route stick when a poem did not?</p>
+<p>A route can be put together again from its parts. At school, a poem has to be said word for word.</p>
+<p>I practised rebuilding things and processes from fragments. I tried to take each one apart to the smallest detail and to see where that detail came from. At university I saw once more that I can remember a process only if I understand its principle and how it is built.</p>
+<p>Not everything needs that. It depends on the task, and on how often you have to come back to it. Something you come back to regularly probably needs the long road: learning how it works. If it is only a step to something else, the short road is enough.</p>
+</section>
+<section>
+<h2>Five minutes later, and a week later</h2>
+<p>Rereading can look better than it is. In 2006, Henry Roediger and Jeffrey Karpicke gave students a short text about the sun or about sea otters.</p>
+<p>One group read it again and again, about fourteen times. Another group read it about three times. Then that group put the text away and wrote down all they could remember, three times over.</p>
+<p>Half of each group took a last test after five minutes, and the other half after a week. The numbers show the share of the text's ideas that each group remembered.</p>
+<figure>
+<svg class="cross" viewBox="0 0 256 256" role="img" aria-label="The share of the ideas of the text that the students remembered. Read about 14 times: 83% after five minutes, 40% after a week. Read about 3 times, then written from memory: 71% after five minutes, 61% after a week. The lines cross.">
+<path class="thin" d="M56 24 176 196"/>
+<path class="way" d="M56 72 176 112"/>
+<g class="left"><text x="48" y="30">83%</text><text class="on" x="48" y="78">71%</text></g>
+<g class="right-side"><text class="on" x="184" y="110">61%</text><text class="on" x="184" y="130">wrote it</text><text x="184" y="194">40%</text><text x="184" y="214">only read</text></g>
+<g><text x="56" y="250">5 minutes</text><text x="176" y="250">a week</text></g>
+</svg>
+</figure>
+<p>Those who only read had been more confident that they would remember the text in a week.</p>
+<p>Psychologists use two words here. What we can see during study is performance, and the change that lasts is learning. In a 2015 review, Nicholas Soderstrom and Robert Bjork call the first an often unreliable sign of the second.</p>
+<p>I cannot just reread a text, because I find even more details and connections in it. Before each reading I ask myself what the goal is and what I want to have at the end.</p>
+</section>
+<section>
+<h2>A poem can be rebuilt too</h2>
+<p>Don Norman wrote in 2013 about Albert Lord, who travelled through Yugoslavia in the last century and studied singers of very long poems. A singer could hear a long tale once and sing it himself a few hours or a day later.</p>
+<p>He would say that it was the same song, word for word. It was not. He kept the story, the rhythm and the theme, and made up the lines as he sang.</p>
+<p>It surprises me that a thing can be rebuilt from a sequence, some familiar parts and the basics.</p>
+</section>
+<section>
+<h2>Where this stops</h2>
+<p>My road goes through the principle. The study with the sun and the sea otters does not test it. It compared rereading with writing from memory, and did not test who had understood the text.</p>
+<p>Another study did compare learning by heart with understanding. In 1953, Ernest Hilgard and two colleagues had some people learn card tricks by heart and others by understanding them. Understanding took longer. The next day, both groups remembered equally well. On new tasks, those who understood did better, most of all when they had to solve a problem.</p>
+<p>Neither study tested my rule about how often you will need a thing.</p>
+<p>The long road has another price. Sometimes it seems to me that going deep into everything has a side effect. I cannot tell whether people really do not understand me, or only pretend not to. Then even more effort goes into different ways to explain.</p>
+<p>Part of the cause may be the curse of knowledge. In economic experiments in 1989, Colin Camerer and two colleagues found that better-informed people could not set their knowledge aside, even when that would help.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<p>Take a text you are reading for work, one you will come back to. Close it and write down the main points from memory. Beside each point, write why it is there. Then open the text and look at what is missing.</p>
+<p>The studies did not test this exercise as a whole. It joins the writing from the 2006 study and the aim of understanding from the 1953 one.</p>
+</section>
+<section>
+<h2>Once, or never</h2>
+<p>How often is not the only question. The choice also depends on the result, on the responsibility, and on how much has to be covered.</p>
+<p>Think of a fire extinguisher at home, with the steps on its label. You may never use it.</p>
+<p>The people who learned the card tricks by understanding needed more time. They did better when the task was new.</p>
+<p>Would you read the label once, or learn how the thing works?</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Henry L. Roediger III and Jeffrey D. Karpicke, <a href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf">Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</a>, 2006. Article in the journal Psychological Science, volume 17, issue 3, pages 249–255. DOI: <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">10.1111/j.1467-9280.2006.01693.x</a></li>
+<li>Nicholas C. Soderstrom and Robert A. Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/25910388/">Learning Versus Performance: An Integrative Review</a>, 2015. Article in the journal Perspectives on Psychological Science, volume 10, issue 2, pages 176–199. DOI: <a href="https://doi.org/10.1177/1745691615569000">10.1177/1745691615569000</a></li>
+<li>Ernest R. Hilgard, Robert P. Irvine and James E. Whipple, Rote Memorization, Understanding, and Transfer: An Extension of Katona's Card-Trick Experiments, 1953. Article in the Journal of Experimental Psychology, volume 46, issue 4, pages 288–292. DOI: <a href="https://doi.org/10.1037/h0062072">10.1037/h0062072</a></li>
+<li>Colin Camerer, George Loewenstein and Martin Weber, The Curse of Knowledge in Economic Settings: An Experimental Analysis, 1989. Article in the Journal of Political Economy, volume 97, issue 5, pages 1232–1254. DOI: <a href="https://doi.org/10.1086/261651">10.1086/261651</a></li>
+<li>Don Norman, The Design of Everyday Things, 2013. Book, revised and expanded edition, published by Basic Books. Chapter 3, pages 82–85.</li>
+</ul>
+</section>
+<p class="right">© 2026 Yaroslav Konchakovskyi</p>
+</article>
+</main>
+<script>
+// The theme. The page follows the system until the first press of the sign, as the first page does.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>{
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
+  const flip=()=>{
+    turns+=dark()?-1:1;
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
+  mark();system.addEventListener('change',mark);
+  sign.addEventListener('click',()=>{
+    if(busy)return;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
+    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());
+    busy=true;
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
+  });
+  // the key G draws the modules
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
+  });
+}
+
+// The page appears as the first page does: the text of the first screen gathers from scattered letters
+// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
+// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
+// most; a font that is later than that finds plain text and no motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
+  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const gather=()=>{
+    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const text=walk.currentNode;
+      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
+      box.selectNodeContents(text);
+      const r=box.getBoundingClientRect();
+      if(!(r.bottom>0&&r.top<innerHeight))continue;
+      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
+      const opens=new Set();
+      let top=null;
+      for(const word of text.data.matchAll(/\S+/g)){
+        box.setStart(text,word.index);box.setEnd(text,word.index+1);
+        const at=box.getBoundingClientRect().top;
+        if(top!==null&&at-top>4)opens.add(word.index);
+        top=at;
+      }
+      seen.push([text,opens]);
+    }
+    for(const [text,opens] of seen){
+      const whole=make('scat',''),see=make('see','');
+      see.setAttribute('aria-hidden','true');
+      let place=0;
+      for(const part of text.data.split(/(\s+)/)){
+        const next=place+part.length;
+        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
+        place=next;
+        const word=see.appendChild(make('w',''));
+        for(const c of part){
+          const m=word.appendChild(make('m','')),s=m.style;
+          m.dataset.c=c;
+          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
+          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
+        }
+      }
+      whole.append(make('hear',text.data),see);
+      text.replaceWith(whole);
+      parts.push([whole,text]);
+    }
+    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const [whole] of parts)whole.classList.remove('scat');
+      setTimeout(plain,SLOWEST);
+    }));
+    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
+  };
+  main.style.visibility='hidden';
+  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
+                new Promise(done=>setTimeout(done,500,false))])
+    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
+</body>
+</html>

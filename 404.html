@@ -18,6 +18,9 @@
   --dark-ground:var(--black); --dark-ink:var(--white);
   --ground:var(--white); --ink:var(--black); color-scheme:light dark;
   --u:2rem;
+  /* the margins and the place of the block, as on the other pages: the block starts 4, 8, 16 and
+     32 units from the left */
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --start:1;
 }
 @supports(color:color-mix(in srgb,red,red)){:root{
   --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
@@ -29,13 +32,17 @@
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--ink)}
 main{min-block-size:100vh;min-block-size:100svh;
-  padding:calc(2*var(--u)) calc(4*var(--u));
+  padding:var(--head) var(--side);
+  padding-inline-start:calc(var(--side) + (var(--start) - 1)*4*var(--u));
   display:flex;flex-direction:column;justify-content:flex-end}
 h1{font-size:2rem;font-weight:400;line-height:calc(2*var(--u))}
 p{margin-block-start:var(--u)}
 a{color:inherit;text-underline-offset:.25em}
-@media(max-width:63.99rem){main{padding-inline:calc(2*var(--u))}}
-@media(max-width:39.99rem){main{padding-inline:var(--u)}}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){:root{--side:var(--u)}}
 </style>
 </head>
 <body>

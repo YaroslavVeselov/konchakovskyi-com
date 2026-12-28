@@ -135,6 +135,7 @@ figure .on{fill:var(--ink)}
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article{grid-column:1/-1}
+  article{max-inline-size:calc(16*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}

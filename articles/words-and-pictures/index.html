@@ -32,7 +32,7 @@
  "image": "https://konchakovskyi.com/articles/words-and-pictures/tree-of-who-leads-whom.png",
  "inLanguage": "en",
  "datePublished": "2026-12-28T00:08:00+01:00",
- "dateModified": "2026-12-29T17:09:01+01:00",
+ "dateModified": "2026-12-29T23:37:00+01:00",
  "author": {
   "@type": "Person",
   "@id": "https://konchakovskyi.com/#person",
@@ -115,10 +115,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 figure{margin-block:var(--u)}
 figure svg{display:block;fill:none;stroke-linecap:round;overflow:visible}
@@ -126,9 +126,9 @@ figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
 figure .on{fill:var(--ink)}
 .thin{stroke:var(--muted);stroke-width:1}
 .way{stroke:var(--ink);stroke-width:2}
-.tree{inline-size:calc(8*var(--u));block-size:calc(7*var(--u))}
-.places{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--u) 0}
-.places svg{inline-size:calc(5*var(--u));block-size:calc(5*var(--u))}
+.tree{inline-size:calc(8*var(--u));block-size:calc(8*var(--u))}
+.places{display:grid;grid-template-columns:repeat(auto-fill,calc(8*var(--u)));row-gap:var(--u)}
+.places svg{inline-size:calc(8*var(--u));block-size:calc(4*var(--u))}
 .places p{text-align:center}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
@@ -173,7 +173,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
@@ -216,7 +216,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <p>Ann leads Ben and Carol. Carol leads Dan and Eve. Eve leads Finn.</p>
 <p>Who stands between Ann and Finn?</p>
 <figure>
-<svg class="tree" viewBox="0 0 256 224" role="img" aria-labelledby="tree-title">
+<svg class="tree" viewBox="0 -16 256 256" role="img" aria-labelledby="tree-title">
 <title id="tree-title">A tree of who leads whom. Ann leads Ben and Carol, Carol leads Dan and Eve, and Eve leads Finn. The line from Ann to Finn, through Carol and Eve, is thicker.</title>
 <path class="thin" d="M88 32 40 72M152 96 104 136"/>
 <path class="way" d="M104 32 152 72M168 96 216 136M224 160V200"/>
@@ -250,20 +250,20 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>What I have not decided yet</h2>
 <p>There is a third thing: place. Order, distance and empty space tell the eye where to go first and where to go next. I am still thinking about it.</p>
 <figure class="places">
-<div><svg viewBox="0 0 160 160" role="img" aria-labelledby="order-title">
+<div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="order-title">
 <title id="order-title">Plan, Make and Check in a column, joined by lines.</title>
-<path class="way" d="M80 34V66M80 94V126"/>
-<g><text class="on" x="80" y="24">Plan</text><text class="on" x="80" y="86">Make</text><text class="on" x="80" y="146">Check</text></g></svg>
+<path class="way" d="M64 30V52M64 78V100"/>
+<g><text class="on" x="64" y="22">Plan</text><text class="on" x="64" y="70">Make</text><text class="on" x="64" y="118">Check</text></g></svg>
 <p>An order</p></div>
-<div><svg viewBox="0 0 160 160" role="img" aria-labelledby="whole-title">
+<div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="whole-title">
 <title id="whole-title">Plan above, Make and Check side by side under it, each joined to it by a line.</title>
-<path class="way" d="M72 34 40 126M88 34 120 126"/>
-<g><text class="on" x="80" y="24">Plan</text><text class="on" x="32" y="146">Make</text><text class="on" x="128" y="146">Check</text></g></svg>
+<path class="way" d="M57 30 28 100M71 30 100 100"/>
+<g><text class="on" x="64" y="22">Plan</text><text class="on" x="24" y="118">Make</text><text class="on" x="104" y="118">Check</text></g></svg>
 <p>A whole and its parts</p></div>
-<div><svg viewBox="0 0 160 160" role="img" aria-labelledby="cycle-title">
+<div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="cycle-title">
 <title id="cycle-title">Plan, Make and Check around a ring.</title>
-<path class="way" d="M107.2 32.9A56 56 0 0 1 135.7 89.7M109.7 131.5A56 56 0 0 1 50.3 131.5M24.3 89.7A56 56 0 0 1 52.8 32.9"/>
-<g><text class="on" x="80" y="30">Plan</text><text class="on" x="130" y="118">Make</text><text class="on" x="30" y="118">Check</text></g></svg>
+<path class="way" d="M86.9 31.8A42 42 0 0 1 105.6 72.8M87.5 101.8A42 42 0 0 1 40.5 101.8M22.4 72.8A42 42 0 0 1 41.1 31.8"/>
+<g><text class="on" x="64" y="31">Plan</text><text class="on" x="100.4" y="94">Make</text><text class="on" x="27.6" y="94">Check</text></g></svg>
 <p>A cycle</p></div>
 </figure>
 <p>The three drawings use the same words. Their places and lines change, and the meaning changes with them.</p>

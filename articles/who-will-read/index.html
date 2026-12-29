@@ -115,10 +115,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 figure{margin-block:var(--u)}
 figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
@@ -177,7 +177,7 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}

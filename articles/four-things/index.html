@@ -112,10 +112,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
@@ -160,7 +160,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
@@ -216,7 +216,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <dl class="groups">
 <div><dt>Money</dt><dd>the budget and the contract</dd></div>
 <div><dt>People and place</dt><dd>the new colleague and the move</dd></div>
-<div><dt>The project</dt><dd>the dates, the report, and the complaint</dd></div>
+<div><dt>The project</dt><dd>the dates, the report, and the&nbsp;complaint</dd></div>
 </dl>
 <p>The seven points are still there, but the reader can start from three names. Each name must be one that the reader already knows. This is the chain I look for in a message: from the group to its parts, and from the parts to a decision.</p>
 </section>
@@ -224,7 +224,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>Where the number stops</h2>
 <p>Four is only an average, and people differ. Jeff Johnson noted in 2014 that researchers also disagree about what to count. Some count whole items, and others count the features of each item.</p>
 <p>The studies used lists, sounds, tastes, and simple pictures, not emails. My own experience is that groups help in a message, and that is a step beyond the studies.</p>
-<p>My cap for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38 final answers in 100 had more than 160&nbsp;words. With the cap of 140, it is about 1&nbsp;in&nbsp;100.</p>
+<p>My cap for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38&nbsp;final answers in 100 had more than 160&nbsp;words. With the cap of 140, it is about 1&nbsp;in&nbsp;100.</p>
 <p>This shows that the script works, since it sends an answer back when it passes about 160&nbsp;words. It does not show that short answers are better. Other things changed in that time too.</p>
 </section>
 <section>

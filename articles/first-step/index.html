@@ -112,10 +112,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
@@ -160,7 +160,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
@@ -215,7 +215,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>A plan said back</h2>
 <p>One study from the US Army is close to my case. Lawrence Shattuck described it in 2000. Four senior commanders wrote orders and explained their intent. Sixteen officers under them made their own plans and “briefed them back”, as the study puts it.</p>
-<p>Then each officer got two reports in which the situation had changed, and said what they would do. That made 32&nbsp;answers. The senior commanders judged that 17 matched their intent. Shattuck set aside those that matched by chance or were in fact different, and 11 were left.</p>
+<p>Then each officer got two reports in which the situation had changed, and said what they would do. That made 32&nbsp;answers. The senior commanders judged that 17&nbsp;matched their intent. Shattuck set aside those that matched by chance or were in fact different, and 11&nbsp;were left.</p>
 <p>All sixteen had said a plan back. So an answer today is no proof of tomorrow's choice.</p>
 </section>
 <section>
@@ -246,7 +246,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <ul class="sources">
 <li>Boaz Keysar and Anne S. Henly, <a href="https://mdl.uchicago.edu/research/keysar-2002-speakers-overestimation-of-their-effectiveness.pdf">Speakers' Overestimation of Their Effectiveness</a>, 2002. Article in the journal Psychological Science, volume&nbsp;13, issue&nbsp;3, pages&nbsp;207–212. DOI: <a href="https://doi.org/10.1111/1467-9280.00439">10.1111/1467-9280.00439</a>. The sentence with the letter is from the <a href="https://chronicle.uchicago.edu/020509/keysarresearch.shtml">report of the University of Chicago</a>.</li>
 <li>Sarah Brown-Schmidt and Aaron S. Benjamin, <a href="https://labs.psychology.illinois.edu/~asbenjam/pubs/Brown-Schmidt%20%26%20Benjamin%2C%202018.pdf">How We Remember Conversation: Implications in Legal Settings</a>, 2018. Article in the journal Policy Insights from the Behavioral and Brain Sciences, volume&nbsp;5, issue&nbsp;2, pages&nbsp;187–194. DOI: <a href="https://doi.org/10.1177/2372732218786975">10.1177/2372732218786975</a></li>
-<li>Lawrence G. Shattuck, <a href="https://www.coloradofirecamp.com/safety-drill/commanders-intent-study.htm">Communicating Intent and Imparting Presence</a>, 2000. Article in the journal Military Review, volume&nbsp;80, issue&nbsp;2, March–April.</li>
+<li>Lawrence G. Shattuck, <a href="https://www.coloradofirecamp.com/safety-drill/commanders-intent-study.htm">Communicating Intent and Imparting Presence</a>, 2000. Article in the journal Military Review, volume&nbsp;80, issue&nbsp;2,&nbsp;March–April.</li>
 <li>Michael J. Kahana and Anthony D. Wagner (editors), The Oxford Handbook of Human Memory, 2024. Book, published by Oxford University Press. Chapter&nbsp;79, Memory and the Law, by Barbara A. Spellman and Charles A. Weaver III. DOI: <a href="https://doi.org/10.1093/oxfordhb/9780190917982.013.79">10.1093/oxfordhb/9780190917982.013.79</a></li>
 </ul>
 </section>

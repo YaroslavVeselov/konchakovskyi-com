@@ -115,10 +115,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 figure{margin-block:var(--u)}
 figure svg{display:block;fill:none;stroke-linecap:round;overflow:visible}
@@ -172,7 +172,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
@@ -214,7 +214,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>Five minutes later, and a week later</h2>
 <p>Rereading can look better than it is. In 2006, Henry Roediger and Jeffrey Karpicke gave students a short text about the sun or about sea otters.</p>
 <p>One group read it again and again, about fourteen times. Another group read it about three times. Then that group put the text away and wrote down all they could remember, three times over.</p>
-<p>Half of each group took a final test after five minutes, and the other half after a week. The numbers show the share of the text's ideas that each group remembered.</p>
+<p>Half of each group took a final test after five minutes, and the other half after a week. The numbers show the share of the text's ideas that each group&nbsp;remembered.</p>
 <figure>
 <svg class="cross" viewBox="0 0 256 256" role="img" aria-labelledby="recall-title">
 <title id="recall-title">The share of the ideas of the text that the students remembered. Read about 14 times: 83% after five minutes, 40% after a week. Read about 3 times, then written from memory: 71% after five minutes, 61% after a week. The lines cross.</title>

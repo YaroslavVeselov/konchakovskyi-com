@@ -115,10 +115,10 @@ p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
 figure{margin-block:var(--u)}
 figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
@@ -176,7 +176,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:calc(.5*var(--u))}
+  .groups div+div{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
@@ -304,7 +304,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>Sources</h2>
 <ul class="sources">
 <li>M. Necati Özişik, Helcio R. B. Orlande, Marcelo José Colaço and Renato Machado Cotta, Finite Difference Methods in Heat Transfer, 2017. Book, second edition, published by CRC Press. Chapter&nbsp;2, Discrete Approximation of Derivatives.</li>
-<li>Herbert A. Simon, <a href="https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf">Rational Decision-Making in Business Organizations</a>, 1978. Nobel Memorial Lecture of 8 December 1978, on the site nobelprize.org, page&nbsp;356 by the numbers printed in the file.</li>
+<li>Herbert A. Simon, <a href="https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf">Rational Decision-Making in Business Organizations</a>, 1978. Nobel Memorial Lecture of 8&nbsp;December 1978, on the site nobelprize.org, page&nbsp;356 by the numbers printed in the file.</li>
 <li>William L. Oberkampf and Christopher J. Roy, Verification and Validation in Scientific Computing, 2010. Book, published by Cambridge University Press. Chapter&nbsp;11, Design and execution of validation experiments.</li>
 <li>International Organization for Standardization, ISO&nbsp;10211, Thermal bridges in building construction. Heat flows and surface temperatures. Detailed calculations, 2017. Standard, second edition, published by ISO. Clause&nbsp;3.20, point thermal transmittance, and Annex C, Validation of calculation methods, case&nbsp;4.</li>
 </ul>

@@ -110,7 +110,7 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 /* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span{display:inline-block}
+h1>span,nav p span{display:inline-block}
 p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
@@ -169,8 +169,8 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
-  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:var(--u)}
 }
@@ -198,23 +198,23 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1><span>Before You Learn It,</span> <span>Ask How Often You Will Need It</span></h1>
+<h1><span>Before&nbsp;You&nbsp;Learn&nbsp;It,</span> <span>Ask&nbsp;How&nbsp;Often You&nbsp;Will&nbsp;Need&nbsp;It</span></h1>
 <div class="answer">
-<p class="lead"><span>If it is only a step on the way, take the answer.</span> <span>If it keeps coming back, learn how it works.</span></p>
+<p class="lead"><span>If&nbsp;it&nbsp;is only&nbsp;a&nbsp;step on&nbsp;the&nbsp;way, take&nbsp;the&nbsp;answer.</span> <span>If&nbsp;it&nbsp;keeps&nbsp;coming&nbsp;back, learn&nbsp;how&nbsp;it&nbsp;works.</span></p>
 <p>Published <time datetime="2026-12-28T00:54:00+01:00">28 December 2026</time></p>
 </div>
 <section>
-<p>I cannot say that I have a good memory. At school, learning a poem by heart was hard for me, and so was learning a speech. I did not know what to do about it, and I compared myself with others.</p>
-<p>Other things went well. I could build connections and sequences, and remember a route. Why did a route stick when a poem did not?</p>
-<p>A route can be put together again from its parts. At school, a poem has to be recited word for word.</p>
-<p>I practised rebuilding things and processes from fragments. I tried to take each one apart to the smallest detail and to see where that detail came from. At university I saw once more that I can remember a process only if I understand its principle and how it is built.</p>
-<p>Not everything needs that. It depends on the task, and on how often you have to come back to it. Something you come back to regularly probably needs the long road: learning how it works. If it is only a step to something else, the short road is enough.</p>
+<p>I&nbsp;cannot say that&nbsp;I&nbsp;have a&nbsp;good memory. At&nbsp;school, learning a&nbsp;poem by&nbsp;heart was hard for&nbsp;me, and&nbsp;so&nbsp;was learning a&nbsp;speech. I&nbsp;did&nbsp;not&nbsp;know what&nbsp;to&nbsp;do about&nbsp;it, and&nbsp;I&nbsp;compared myself with&nbsp;others.</p>
+<p>Other things went well. I&nbsp;could build connections and&nbsp;sequences, and&nbsp;remember a&nbsp;route. Why&nbsp;did a&nbsp;route stick when&nbsp;a&nbsp;poem did not?</p>
+<p>A&nbsp;route can be put together again from&nbsp;its&nbsp;parts. At&nbsp;school, a&nbsp;poem has to&nbsp;be recited word for&nbsp;word.</p>
+<p>I&nbsp;practised rebuilding things and&nbsp;processes from&nbsp;fragments. I&nbsp;tried to&nbsp;take each&nbsp;one&nbsp;apart to&nbsp;the&nbsp;smallest detail and&nbsp;to&nbsp;see where&nbsp;that&nbsp;detail came from. At&nbsp;university I&nbsp;saw once more that&nbsp;I&nbsp;can remember a&nbsp;process only if&nbsp;I&nbsp;understand its&nbsp;principle and&nbsp;how&nbsp;it&nbsp;is built.</p>
+<p>Not&nbsp;everything needs that. It depends on&nbsp;the&nbsp;task, and&nbsp;on&nbsp;how&nbsp;often you&nbsp;have to&nbsp;come back to&nbsp;it. Something you come back to&nbsp;regularly probably needs the&nbsp;long road: learning how&nbsp;it works. If&nbsp;it&nbsp;is only a&nbsp;step to&nbsp;something else, the&nbsp;short road is enough.</p>
 </section>
 <section>
-<h2>Five minutes later, and a week later</h2>
-<p>Rereading can look better than it is. In 2006, Henry Roediger and Jeffrey Karpicke gave students a short text about the sun or about sea otters.</p>
-<p>One group read it again and again, about fourteen times. Another group read it about three times. Then that group put the text away and wrote down all they could remember, three times over.</p>
-<p>Half of each group took a final test after five minutes, and the other half after a week. The numbers show the share of the text's ideas that each group&nbsp;remembered.</p>
+<h2>Five&nbsp;minutes later, and&nbsp;a&nbsp;week later</h2>
+<p>Rereading can look better than&nbsp;it is. In&nbsp;2006, Henry&nbsp;Roediger and&nbsp;Jeffrey&nbsp;Karpicke gave students a&nbsp;short text about&nbsp;the&nbsp;sun or&nbsp;about&nbsp;sea otters.</p>
+<p>One&nbsp;group read it again and&nbsp;again, about&nbsp;fourteen times. Another group read it about&nbsp;three&nbsp;times. Then that&nbsp;group put the&nbsp;text away and&nbsp;wrote down all they&nbsp;could remember, three&nbsp;times over.</p>
+<p>Half of&nbsp;each&nbsp;group took a&nbsp;final test after&nbsp;five&nbsp;minutes, and&nbsp;the&nbsp;other half after&nbsp;a&nbsp;week. The&nbsp;numbers show the&nbsp;share of&nbsp;the&nbsp;text's ideas that&nbsp;each&nbsp;group&nbsp;remembered.</p>
 <figure>
 <svg class="cross" viewBox="0 0 256 256" role="img" aria-labelledby="recall-title">
 <title id="recall-title">The share of the ideas of the text that the students remembered. Read about 14 times: 83% after five minutes, 40% after a week. Read about 3 times, then written from memory: 71% after five minutes, 61% after a week. The lines cross.</title>
@@ -225,35 +225,35 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <g><text x="56" y="250">5 minutes</text><text x="176" y="250">a week</text></g>
 </svg>
 </figure>
-<p>Those who only read had been more confident that they would remember the text in a week.</p>
-<p>Psychologists use two words here. What we can see during study is performance, and the change that lasts is learning. In a 2015 review, Nicholas Soderstrom and Robert Bjork say that the first is often an unreliable sign of the second.</p>
-<p>Plain rereading does not work for me, because each time I find more details and connections. Before each reading I ask myself what the goal is and what I want to have at the end.</p>
+<p>Those who&nbsp;only read had been more confident that&nbsp;they&nbsp;would remember the&nbsp;text in&nbsp;a&nbsp;week.</p>
+<p>Psychologists use two&nbsp;words here. What&nbsp;we&nbsp;can see during study is performance, and&nbsp;the&nbsp;change that&nbsp;lasts is learning. In&nbsp;a&nbsp;2015 review, Nicholas&nbsp;Soderstrom and&nbsp;Robert&nbsp;Bjork say that&nbsp;the&nbsp;first is often an&nbsp;unreliable sign of&nbsp;the&nbsp;second.</p>
+<p>Plain rereading does&nbsp;not&nbsp;work for&nbsp;me, because&nbsp;each&nbsp;time I&nbsp;find more details and&nbsp;connections. Before&nbsp;each&nbsp;reading I&nbsp;ask myself what&nbsp;the&nbsp;goal is and&nbsp;what&nbsp;I&nbsp;want to&nbsp;have at&nbsp;the&nbsp;end.</p>
 </section>
 <section>
-<h2>A poem can be rebuilt too</h2>
-<p>Don Norman wrote in 2013 about Albert Lord, who travelled through Yugoslavia in the last century and studied singers of very long poems. A singer could hear a long tale once and sing it himself a few hours or a day later.</p>
-<p>A singer would say that it was the same song, word for word. It was not. He kept the story, the rhythm and the theme, and made up the lines as he sang.</p>
-<p>It surprises me that a thing can be rebuilt from its order, a few familiar parts and the basics.</p>
+<h2>A&nbsp;poem can be rebuilt too</h2>
+<p>Don&nbsp;Norman wrote in&nbsp;2013 about&nbsp;Albert&nbsp;Lord, who&nbsp;travelled through&nbsp;Yugoslavia in&nbsp;the&nbsp;last century and&nbsp;studied singers of&nbsp;very long poems. A&nbsp;singer could hear a&nbsp;long tale once and&nbsp;sing it himself a&nbsp;few hours or&nbsp;a&nbsp;day later.</p>
+<p>A&nbsp;singer would say that&nbsp;it&nbsp;was the&nbsp;same song, word for&nbsp;word. It&nbsp;was not. He&nbsp;kept the&nbsp;story, the&nbsp;rhythm and&nbsp;the&nbsp;theme, and&nbsp;made up the&nbsp;lines as&nbsp;he&nbsp;sang.</p>
+<p>It surprises me that&nbsp;a&nbsp;thing can be rebuilt from&nbsp;its&nbsp;order, a&nbsp;few familiar parts and&nbsp;the&nbsp;basics.</p>
 </section>
 <section>
-<h2>Where this stops</h2>
-<p>My long road goes through the principle. The study with the sun and the sea otters does not test it. It compared rereading with writing from memory, and did not test who had understood the text.</p>
-<p>Another study did compare learning by heart with understanding. In 1953, Ernest Hilgard and two colleagues had some people learn card tricks by heart and others by understanding them. Understanding took longer. The next day, both groups remembered equally well. On new tasks, those who understood did better, most of all when they had to solve a problem.</p>
-<p>Neither study tested my rule about how often you will need a thing.</p>
-<p>The long road has another price. Sometimes it seems to me that going deep into everything has a side effect. People stop following me, and I cannot tell whether they really do not understand or only pretend. Then even more effort goes into different ways to explain.</p>
-<p>Part of the cause may be the curse of knowledge. In experiments in 1989, Colin Camerer and two colleagues found that better-informed people could not fully set their knowledge aside, even when that would help.</p>
+<h2>Where&nbsp;this&nbsp;stops</h2>
+<p>My&nbsp;long road goes through the&nbsp;principle. The&nbsp;study with&nbsp;the&nbsp;sun and&nbsp;the&nbsp;sea otters does&nbsp;not&nbsp;test it. It compared rereading with&nbsp;writing from&nbsp;memory, and&nbsp;did&nbsp;not&nbsp;test who&nbsp;had understood the&nbsp;text.</p>
+<p>Another study did compare learning by&nbsp;heart with&nbsp;understanding. In&nbsp;1953, Ernest&nbsp;Hilgard and&nbsp;two&nbsp;colleagues had some&nbsp;people learn card tricks by&nbsp;heart and&nbsp;others by&nbsp;understanding them. Understanding took longer. The&nbsp;next day, both groups remembered equally well. On&nbsp;new tasks, those who&nbsp;understood did better, most of&nbsp;all when&nbsp;they&nbsp;had to&nbsp;solve a&nbsp;problem.</p>
+<p>Neither study tested my&nbsp;rule about&nbsp;how&nbsp;often you&nbsp;will need a&nbsp;thing.</p>
+<p>The&nbsp;long road has another price. Sometimes it seems to&nbsp;me that&nbsp;going deep into&nbsp;everything has a&nbsp;side effect. People stop following me, and&nbsp;I&nbsp;cannot tell whether&nbsp;they&nbsp;really do&nbsp;not&nbsp;understand or&nbsp;only pretend. Then even more effort goes into&nbsp;different ways to&nbsp;explain.</p>
+<p>Part of&nbsp;the&nbsp;cause may be the&nbsp;curse of&nbsp;knowledge. In&nbsp;experiments in&nbsp;1989, Colin&nbsp;Camerer and&nbsp;two&nbsp;colleagues found that&nbsp;better-informed people could&nbsp;not&nbsp;fully set their&nbsp;knowledge aside, even when&nbsp;that&nbsp;would help.</p>
 </section>
 <section>
 <h2>Try it</h2>
-<p>Take a text you are reading for work, one you will come back to. Close it and write down the main points from memory. Beside each point, write why it is there. Then open the text and look at what is missing.</p>
-<p>The studies did not test this exercise as a whole. It takes writing from memory from the 2006 study, and the aim of understanding from the 1953 one.</p>
+<p>Take a&nbsp;text you&nbsp;are reading for&nbsp;work, one&nbsp;you&nbsp;will come back to. Close it and&nbsp;write down the&nbsp;main points from&nbsp;memory. Beside each&nbsp;point, write why&nbsp;it&nbsp;is there. Then open the&nbsp;text and&nbsp;look at&nbsp;what&nbsp;is missing.</p>
+<p>The&nbsp;studies did&nbsp;not&nbsp;test this&nbsp;exercise as&nbsp;a&nbsp;whole. It takes writing from&nbsp;memory from&nbsp;the&nbsp;2006 study, and&nbsp;the&nbsp;aim of&nbsp;understanding from&nbsp;the&nbsp;1953 one.</p>
 </section>
 <section>
-<h2>Once, or never</h2>
-<p>How often is not the only question. The choice also depends on the result, on the responsibility, and on how much has to be covered.</p>
-<p>Think of a fire extinguisher at home, with the steps on its label. You may never use it.</p>
-<p>The people who learned the card tricks by understanding needed more time. They did better when the task was new.</p>
-<p>Would you read the label once, or learn how the thing works?</p>
+<h2>Once, or&nbsp;never</h2>
+<p>How&nbsp;often is&nbsp;not&nbsp;the&nbsp;only question. The&nbsp;choice also depends on&nbsp;the&nbsp;result, on the&nbsp;responsibility, and&nbsp;on&nbsp;how&nbsp;much has to&nbsp;be covered.</p>
+<p>Think of&nbsp;a&nbsp;fire extinguisher at&nbsp;home, with&nbsp;the&nbsp;steps on&nbsp;its&nbsp;label. You&nbsp;may never use it.</p>
+<p>The&nbsp;people who&nbsp;learned the&nbsp;card tricks by&nbsp;understanding needed more time. They&nbsp;did better when&nbsp;the&nbsp;task was new.</p>
+<p>Would you read the&nbsp;label once, or&nbsp;learn how&nbsp;the&nbsp;thing works?</p>
 </section>
 <section>
 <h2>Sources</h2>
@@ -268,7 +268,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </article>
 <footer>
 <nav aria-label="More articles">
-<p>Next: <a href="../words-and-pictures/">Use Words for the Point and a Picture for the Links</a></p>
+<p>Next: <a href="../words-and-pictures/"><span>Use&nbsp;Words for&nbsp;the&nbsp;Point</span> <span>and&nbsp;a&nbsp;Picture for&nbsp;the&nbsp;Links</span></a></p>
 <p><a href="../">Articles</a></p>
 </nav>
 <p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>

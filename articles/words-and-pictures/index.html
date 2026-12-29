@@ -110,7 +110,7 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 /* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span{display:inline-block}
+h1>span,nav p span{display:inline-block}
 p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
@@ -170,8 +170,8 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
-  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:var(--u)}
 }
@@ -199,22 +199,22 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1><span>Use Words for the Point</span> <span>and a Picture for the Links</span></h1>
+<h1><span>Use&nbsp;Words for&nbsp;the&nbsp;Point</span> <span>and&nbsp;a&nbsp;Picture for&nbsp;the&nbsp;Links</span></h1>
 <div class="answer">
-<p class="lead"><span>Say each thing once, in the form that shows it best.</span></p>
+<p class="lead"><span>Say&nbsp;each&nbsp;thing&nbsp;once, in&nbsp;the&nbsp;form&nbsp;that&nbsp;shows&nbsp;it&nbsp;best.</span></p>
 <p>Published <time datetime="2026-12-28T00:08:00+01:00">28 December 2026</time></p>
 </div>
 <section>
-<p>By November 2026 my work with an AI had grown into long chains and large blocks of text. I could no longer hold them in my head. One day I wrote to it: "I roughly understand, but I cannot put it all together now."</p>
-<p>Then I asked to see all of it on one page. The AI made a grid, with a row for each step of the work. About twenty minutes later I wrote: "It lets me see the whole picture."</p>
-<p>A text with many details sometimes does this to me. I build a picture in my head and hold it until there is too much to hold. To decide, I need to see the whole. Why is a text alone sometimes not enough?</p>
-<p>Text gives me the point. A picture or a diagram shows me how the parts work together. When one only repeats the other, the repetition is noise to me.</p>
-<p>I came to this from a strange question. I was watching AI get better at writing code, and I wondered whether a person could be coded too, like a program. So I began to study how memory works, and in the summer of 2026 I tested different forms on myself. That is how I found the mockup: a rough picture of a thing, made before the thing itself. This form suited me better.</p>
+<p>By&nbsp;November 2026 my&nbsp;work with&nbsp;an&nbsp;AI had grown into&nbsp;long chains and&nbsp;large blocks of&nbsp;text. I&nbsp;could no&nbsp;longer hold them in&nbsp;my&nbsp;head. One&nbsp;day I&nbsp;wrote to&nbsp;it: "I&nbsp;roughly understand, but&nbsp;I&nbsp;cannot put it all together now."</p>
+<p>Then I&nbsp;asked to&nbsp;see all of&nbsp;it on&nbsp;one&nbsp;page. The&nbsp;AI made a&nbsp;grid, with&nbsp;a&nbsp;row for&nbsp;each&nbsp;step of&nbsp;the&nbsp;work. About&nbsp;twenty minutes later I&nbsp;wrote: "It lets me see the&nbsp;whole picture."</p>
+<p>A&nbsp;text with&nbsp;many details sometimes does this to&nbsp;me. I&nbsp;build a&nbsp;picture in&nbsp;my&nbsp;head and&nbsp;hold it until&nbsp;there is too much to&nbsp;hold. To&nbsp;decide, I&nbsp;need to&nbsp;see the&nbsp;whole. Why&nbsp;is a&nbsp;text alone sometimes not&nbsp;enough?</p>
+<p>Text gives me the&nbsp;point. A&nbsp;picture or&nbsp;a&nbsp;diagram shows me how&nbsp;the&nbsp;parts work together. When&nbsp;one&nbsp;only repeats the&nbsp;other, the&nbsp;repetition is noise to&nbsp;me.</p>
+<p>I&nbsp;came to&nbsp;this from&nbsp;a&nbsp;strange question. I&nbsp;was watching AI get better at&nbsp;writing code, and&nbsp;I&nbsp;wondered whether&nbsp;a&nbsp;person could be coded too, like a&nbsp;program. So&nbsp;I&nbsp;began to&nbsp;study how&nbsp;memory works, and&nbsp;in&nbsp;the&nbsp;summer of&nbsp;2026 I&nbsp;tested different forms on&nbsp;myself. That&nbsp;is how&nbsp;I&nbsp;found the&nbsp;mockup: a&nbsp;rough picture of&nbsp;a&nbsp;thing, made before&nbsp;the&nbsp;thing itself. This&nbsp;form suited me better.</p>
 </section>
 <section>
-<h2>A picture saves a search</h2>
-<p>Ann leads Ben and Carol. Carol leads Dan and Eve. Eve leads Finn.</p>
-<p>Who stands between Ann and Finn?</p>
+<h2>A&nbsp;picture saves a&nbsp;search</h2>
+<p>Ann leads Ben and&nbsp;Carol. Carol leads Dan and&nbsp;Eve. Eve leads Finn.</p>
+<p>Who&nbsp;stands between&nbsp;Ann and&nbsp;Finn?</p>
 <figure>
 <svg class="tree" viewBox="0 -16 256 256" role="img" aria-labelledby="tree-title">
 <title id="tree-title">A tree of who leads whom. Ann leads Ben and Carol, Carol leads Dan and Eve, and Eve leads Finn. The line from Ann to Finn, through Carol and Eve, is thicker.</title>
@@ -224,51 +224,51 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <text x="96" y="152">Dan</text><text class="on" x="224" y="152">Eve</text><text class="on" x="224" y="216">Finn</text></g>
 </svg>
 </figure>
-<p>In the text, the reader searches for each name and joins the links. In the picture, the eye follows a line. But the picture does not tell why Carol leads Eve, or whether she should. That needs words.</p>
-<p>Jill Larkin and Herbert Simon compared the two forms in 1987. A diagram can keep together the facts that are used together, so the reader searches less. But it has to be built for that.</p>
-<p>For me, a picture works best when there are many parts, an order, or things to compare. It also shows a cycle, where the end leads back to the start.</p>
+<p>In&nbsp;the&nbsp;text, the&nbsp;reader searches for&nbsp;each&nbsp;name and&nbsp;joins the&nbsp;links. In&nbsp;the&nbsp;picture, the&nbsp;eye follows a&nbsp;line. But&nbsp;the&nbsp;picture does&nbsp;not&nbsp;tell why&nbsp;Carol leads Eve, or whether&nbsp;she&nbsp;should. That&nbsp;needs words.</p>
+<p>Jill&nbsp;Larkin and&nbsp;Herbert&nbsp;Simon compared the&nbsp;two&nbsp;forms in&nbsp;1987. A&nbsp;diagram can keep together the&nbsp;facts that&nbsp;are used together, so&nbsp;the&nbsp;reader searches less. But&nbsp;it&nbsp;has to&nbsp;be built for&nbsp;that.</p>
+<p>For&nbsp;me, a&nbsp;picture works best when&nbsp;there are many parts, an&nbsp;order, or&nbsp;things to&nbsp;compare. It also shows a&nbsp;cycle, where&nbsp;the&nbsp;end leads back to&nbsp;the&nbsp;start.</p>
 </section>
 <section>
-<h2>Two channels, one pair of eyes</h2>
-<p>I feel words and pictures as two channels that run side by side. Research supports a part of this: memory seems to keep what we hear and what we see in partly separate stores.</p>
-<p>In a 1996 experiment, Albert Postma and Edward De Haan asked people to remember where small objects lay on a screen. In another round, people repeated a syllable such as "blah" while they looked, which kept the inner voice busy. They still remembered fairly well which places were taken. They did much worse at putting each object back in its own place. Here people seem to have kept the objects by name, and that needs the voice.</p>
-<p>On a page, though, both channels start at the eyes. While the eyes read, they cannot look at the drawing. So a label belongs beside the part that it names.</p>
-<p>When I was studying, I never understood presentations in which someone read the slide aloud. To me they made no sense. In 2013, Carole Yue, Elizabeth Bjork and Robert Bjork tested a narrated lesson with moving pictures. When the screen showed the same words, students remembered a little less, but tended to prefer it.</p>
-<p>A text can repeat a picture too. In 1991, Paul Chandler and John Sweller gave learners a diagram that was clear without any text. The diagram worked better alone than with a text that said the same.</p>
+<h2>Two&nbsp;channels, one&nbsp;pair of&nbsp;eyes</h2>
+<p>I&nbsp;feel words and&nbsp;pictures as&nbsp;two&nbsp;channels that&nbsp;run side by&nbsp;side. Research supports a&nbsp;part of&nbsp;this: memory seems to&nbsp;keep what&nbsp;we&nbsp;hear and&nbsp;what&nbsp;we&nbsp;see in&nbsp;partly separate stores.</p>
+<p>In&nbsp;a&nbsp;1996 experiment, Albert&nbsp;Postma and&nbsp;Edward&nbsp;De&nbsp;Haan asked people to&nbsp;remember where&nbsp;small objects lay on&nbsp;a&nbsp;screen. In&nbsp;another round, people repeated a&nbsp;syllable such as&nbsp;"blah" while&nbsp;they&nbsp;looked, which&nbsp;kept the&nbsp;inner voice busy. They&nbsp;still remembered fairly well which&nbsp;places were taken. They&nbsp;did much worse at&nbsp;putting each&nbsp;object back in&nbsp;its&nbsp;own place. Here people seem to&nbsp;have kept the&nbsp;objects by&nbsp;name, and&nbsp;that&nbsp;needs the&nbsp;voice.</p>
+<p>On&nbsp;a&nbsp;page, though, both channels start at&nbsp;the&nbsp;eyes. While&nbsp;the&nbsp;eyes read, they&nbsp;cannot look at&nbsp;the&nbsp;drawing. So&nbsp;a&nbsp;label belongs beside the&nbsp;part that&nbsp;it names.</p>
+<p>When&nbsp;I&nbsp;was studying, I&nbsp;never understood presentations in&nbsp;which&nbsp;someone read the&nbsp;slide aloud. To&nbsp;me they&nbsp;made no&nbsp;sense. In&nbsp;2013, Carole&nbsp;Yue, Elizabeth&nbsp;Bjork and&nbsp;Robert&nbsp;Bjork tested a&nbsp;narrated lesson with&nbsp;moving pictures. When&nbsp;the&nbsp;screen showed the&nbsp;same words, students remembered a&nbsp;little less, but&nbsp;tended to&nbsp;prefer it.</p>
+<p>A&nbsp;text can repeat a&nbsp;picture too. In&nbsp;1991, Paul&nbsp;Chandler and&nbsp;John&nbsp;Sweller gave learners a&nbsp;diagram that&nbsp;was clear without&nbsp;any&nbsp;text. The&nbsp;diagram worked better alone than&nbsp;with&nbsp;a&nbsp;text that&nbsp;said the&nbsp;same.</p>
 </section>
 <section>
-<h2>Where this stops</h2>
-<p>Some repetition is useful. Spoken words shown on the screen may help people who listen in a second language.</p>
-<p>Many people believe that each of us is a visual or a verbal learner. Harold Pashler and colleagues found in 2008 that we do have preferences. They found almost no evidence that we learn better when a lesson matches them. I tested only myself, so my tests show only what helps me.</p>
+<h2>Where&nbsp;this&nbsp;stops</h2>
+<p>Some&nbsp;repetition is useful. Spoken words shown on&nbsp;the&nbsp;screen may help people who&nbsp;listen in&nbsp;a&nbsp;second language.</p>
+<p>Many people believe that&nbsp;each&nbsp;of&nbsp;us is a&nbsp;visual or&nbsp;a&nbsp;verbal learner. Harold&nbsp;Pashler and&nbsp;colleagues found in&nbsp;2008 that&nbsp;we&nbsp;do have preferences. They&nbsp;found almost no&nbsp;evidence that&nbsp;we&nbsp;learn better when&nbsp;a&nbsp;lesson matches them. I&nbsp;tested only myself, so&nbsp;my&nbsp;tests show only what&nbsp;helps me.</p>
 </section>
 <section>
 <h2>Try it</h2>
-<p>Take your next report or slide. Where the reader has to join many parts, draw them. My rule for the text: if a sentence only repeats what a clear picture shows, cut it.</p>
-<p>When an answer from an AI loses me, I ask to see it as a picture.</p>
+<p>Take your&nbsp;next report or&nbsp;slide. Where&nbsp;the&nbsp;reader has to&nbsp;join many parts, draw them. My&nbsp;rule for&nbsp;the&nbsp;text: if&nbsp;a&nbsp;sentence only repeats what&nbsp;a&nbsp;clear picture shows, cut it.</p>
+<p>When&nbsp;an&nbsp;answer from&nbsp;an&nbsp;AI loses me, I&nbsp;ask to&nbsp;see it as&nbsp;a&nbsp;picture.</p>
 </section>
 <section>
-<h2>What I have not decided yet</h2>
-<p>There is a third thing: place. Order, distance and empty space tell the eye where to go first and where to go next. I am still thinking about it.</p>
+<h2>What I&nbsp;have&nbsp;not&nbsp;decided yet</h2>
+<p>There is a&nbsp;third thing: place. Order, distance and&nbsp;empty space tell the&nbsp;eye where&nbsp;to&nbsp;go first and&nbsp;where&nbsp;to&nbsp;go next. I&nbsp;am still thinking about&nbsp;it.</p>
 <figure class="places">
 <div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="order-title">
 <title id="order-title">Plan, Make and Check in a column, joined by lines.</title>
 <path class="way" d="M64 30V52M64 78V100"/>
 <g><text class="on" x="64" y="22">Plan</text><text class="on" x="64" y="70">Make</text><text class="on" x="64" y="118">Check</text></g></svg>
-<p>An order</p></div>
+<p>An&nbsp;order</p></div>
 <div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="whole-title">
 <title id="whole-title">Plan above, Make and Check side by side under it, each joined to it by a line.</title>
 <path class="way" d="M57 30 28 100M71 30 100 100"/>
 <g><text class="on" x="64" y="22">Plan</text><text class="on" x="24" y="118">Make</text><text class="on" x="104" y="118">Check</text></g></svg>
-<p>A whole and its parts</p></div>
+<p>A&nbsp;whole and&nbsp;its&nbsp;parts</p></div>
 <div><svg viewBox="-64 0 256 128" role="img" aria-labelledby="cycle-title">
 <title id="cycle-title">Plan, Make and Check around a ring.</title>
 <path class="way" d="M86.9 31.8A42 42 0 0 1 105.6 72.8M87.5 101.8A42 42 0 0 1 40.5 101.8M22.4 72.8A42 42 0 0 1 41.1 31.8"/>
 <g><text class="on" x="64" y="31">Plan</text><text class="on" x="100.4" y="94">Make</text><text class="on" x="27.6" y="94">Check</text></g></svg>
-<p>A cycle</p></div>
+<p>A&nbsp;cycle</p></div>
 </figure>
-<p>The three drawings use the same words. Their places and lines change, and the meaning changes with them.</p>
-<p>One model of memory has a single store for what we see. One part of it keeps how a thing looks, and another keeps where it is. The page that helped me in November had no drawing on it. It held only words, in rows and columns.</p>
-<p>Is place a part of the picture, or a third channel?</p>
+<p>The&nbsp;three&nbsp;drawings use the&nbsp;same words. Their&nbsp;places and&nbsp;lines change, and&nbsp;the&nbsp;meaning changes with&nbsp;them.</p>
+<p>One&nbsp;model of&nbsp;memory has a&nbsp;single store for&nbsp;what&nbsp;we&nbsp;see. One&nbsp;part of&nbsp;it keeps how&nbsp;a&nbsp;thing looks, and&nbsp;another keeps where&nbsp;it is. The&nbsp;page that&nbsp;helped me in&nbsp;November had no&nbsp;drawing on&nbsp;it. It held only words, in&nbsp;rows and&nbsp;columns.</p>
+<p>Is place a&nbsp;part of&nbsp;the&nbsp;picture, or&nbsp;a&nbsp;third channel?</p>
 </section>
 <section>
 <h2>Sources</h2>
@@ -284,7 +284,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </article>
 <footer>
 <nav aria-label="More articles">
-<p>Next: <a href="../four-things/">When a Message Holds Too Much, Put It into Groups</a></p>
+<p>Next: <a href="../four-things/"><span>When a&nbsp;Message Holds&nbsp;Too&nbsp;Much,</span> <span>Put&nbsp;It into&nbsp;Groups</span></a></p>
 <p><a href="../">Articles</a></p>
 </nav>
 <p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>

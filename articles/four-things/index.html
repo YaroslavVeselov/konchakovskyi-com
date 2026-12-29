@@ -107,7 +107,7 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 /* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span{display:inline-block}
+h1>span,nav p span{display:inline-block}
 p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
@@ -157,8 +157,8 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
-  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:var(--u)}
 }
@@ -186,52 +186,52 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1><span>When a Message Holds Too Much,</span> <span>Put It into Groups</span></h1>
+<h1><span>When a&nbsp;Message Holds&nbsp;Too&nbsp;Much,</span> <span>Put&nbsp;It into&nbsp;Groups</span></h1>
 <div class="answer">
-<p class="lead"><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p>
+<p class="lead"><span>We&nbsp;hold&nbsp;about&nbsp;four&nbsp;things in&nbsp;mind&nbsp;at&nbsp;once.</span> <span>Groups&nbsp;make&nbsp;room&nbsp;for&nbsp;more.</span></p>
 <p>Published <time datetime="2026-12-27T21:52:00+01:00">27 December 2026</time></p>
 </div>
 <section>
-<p>I work with an AI. Its answers came in every size, and the longer we talked, the longer they seemed to get. One of them had 857&nbsp;words.</p>
-<p>The long ones made me tired, and I did not understand why there was so much filler. Now a script holds its answers to about 140&nbsp;words. That is enough for me to get the point.</p>
-<p>Messages from people are harder, because I cannot write a script for them. I try to group what they say. Sometimes I still have to read a message several times.</p>
-<p>Why does a long text cost so much? Part of the answer may be how little we can hold in mind at once.</p>
-<p>My own number is four. When a lot is important, I can take five. Above that, I need groups, by a shared feature or by order. Then I can start from the groups, go down to the detail, and decide.</p>
-<p>Research gives a similar number. Young adults hold three to five things in mind when they cannot repeat them to themselves or group them. But a group they already know can count as one thing. Psychologists call such a group a chunk. They call the place where we hold things working memory.</p>
+<p>I&nbsp;work with&nbsp;an&nbsp;AI. Its&nbsp;answers came in&nbsp;every&nbsp;size, and&nbsp;the&nbsp;longer we&nbsp;talked, the&nbsp;longer they&nbsp;seemed to&nbsp;get. One&nbsp;of&nbsp;them had 857&nbsp;words.</p>
+<p>The&nbsp;long ones made me tired, and I&nbsp;did&nbsp;not&nbsp;understand why&nbsp;there was so&nbsp;much filler. Now a&nbsp;script holds its&nbsp;answers to&nbsp;about&nbsp;140&nbsp;words. That&nbsp;is enough for&nbsp;me to&nbsp;get the&nbsp;point.</p>
+<p>Messages from&nbsp;people are harder, because&nbsp;I&nbsp;cannot write a&nbsp;script for&nbsp;them. I&nbsp;try to&nbsp;group what&nbsp;they&nbsp;say. Sometimes I&nbsp;still have to&nbsp;read a&nbsp;message several times.</p>
+<p>Why&nbsp;does a&nbsp;long text cost so&nbsp;much? Part of&nbsp;the&nbsp;answer may be how&nbsp;little we&nbsp;can hold in&nbsp;mind at&nbsp;once.</p>
+<p>My&nbsp;own number is four. When&nbsp;a&nbsp;lot is important, I&nbsp;can take five. Above that, I&nbsp;need groups, by&nbsp;a&nbsp;shared feature or&nbsp;by&nbsp;order. Then I&nbsp;can start from&nbsp;the&nbsp;groups, go down to&nbsp;the&nbsp;detail, and&nbsp;decide.</p>
+<p>Research gives a&nbsp;similar number. Young adults hold three to&nbsp;five&nbsp;things in&nbsp;mind when&nbsp;they&nbsp;cannot repeat them to&nbsp;themselves or&nbsp;group them. But&nbsp;a&nbsp;group they&nbsp;already know can count as&nbsp;one&nbsp;thing. Psychologists call such a&nbsp;group a&nbsp;chunk. They&nbsp;call the&nbsp;place where&nbsp;we&nbsp;hold things working memory.</p>
 </section>
 <section>
-<h2>The number that followed Miller</h2>
-<p>Another famous number is seven. It comes from a paper that the psychologist George Miller published in 1956. He began with a complaint: "My problem is that I have been persecuted by an integer." An integer is a whole number, and his was seven.</p>
-<p>Seven kept coming back in different experiments. People could repeat a list of about seven items. In other tests they heard one sound, or tasted one sample, and had to say which one of a set it was. Across many tests of that kind, people could tell six or seven apart on average. Miller suspected that the two sevens matched only by coincidence.</p>
-<p>Later experiments made it difficult to repeat a list silently or to join its items into groups. Nelson Cowan reviewed them, and in 2010 he put the limit at three to five.</p>
+<h2>The&nbsp;number that&nbsp;followed Miller</h2>
+<p>Another famous number is seven. It comes from&nbsp;a&nbsp;paper that the&nbsp;psychologist George&nbsp;Miller published in&nbsp;1956. He&nbsp;began with&nbsp;a&nbsp;complaint: "My&nbsp;problem is that&nbsp;I&nbsp;have been persecuted by&nbsp;an&nbsp;integer." An&nbsp;integer is a&nbsp;whole number, and&nbsp;his&nbsp;was seven.</p>
+<p>Seven&nbsp;kept coming back in&nbsp;different experiments. People could repeat a&nbsp;list of about&nbsp;seven&nbsp;items. In&nbsp;other tests they&nbsp;heard one&nbsp;sound, or&nbsp;tasted one&nbsp;sample, and&nbsp;had to&nbsp;say which&nbsp;one&nbsp;of&nbsp;a&nbsp;set it was. Across many tests of&nbsp;that&nbsp;kind, people could tell six or&nbsp;seven&nbsp;apart on&nbsp;average. Miller suspected that&nbsp;the&nbsp;two&nbsp;sevens matched only by&nbsp;coincidence.</p>
+<p>Later experiments made it difficult to&nbsp;repeat a&nbsp;list silently or&nbsp;to&nbsp;join its&nbsp;items into&nbsp;groups. Nelson&nbsp;Cowan reviewed them, and&nbsp;in&nbsp;2010 he&nbsp;put the&nbsp;limit at&nbsp;three to&nbsp;five.</p>
 </section>
 <section>
-<h2>One group opens the next</h2>
-<p>Miller also described a way around the limit: put the items into groups.</p>
-<p>He gave the example of a person who learns Morse code. At first, each short or long sound is a separate item. Soon the sounds form letters. The letters form words, and then the person hears whole phrases.</p>
-<p>The number of groups stays small, but each group holds more.</p>
-<p>Cowan writes that a reader of an essay may also have to hold several ideas at once. A reader who loses one may have to go back and read again. This happens to me with long messages too. Groups help me find my way.</p>
-<p>Take an email with seven points: the budget, a contract, a new colleague, an office move, the dates, a report, and a complaint.</p>
-<p>Now put them into three groups:</p>
+<h2>One&nbsp;group opens the&nbsp;next</h2>
+<p>Miller also described a&nbsp;way around the&nbsp;limit: put the&nbsp;items into&nbsp;groups.</p>
+<p>He&nbsp;gave the&nbsp;example of&nbsp;a&nbsp;person who&nbsp;learns Morse code. At&nbsp;first, each&nbsp;short or&nbsp;long sound is a&nbsp;separate item. Soon the&nbsp;sounds form letters. The&nbsp;letters form words, and&nbsp;then the&nbsp;person hears whole phrases.</p>
+<p>The&nbsp;number of&nbsp;groups stays small, but&nbsp;each&nbsp;group holds more.</p>
+<p>Cowan writes that&nbsp;a&nbsp;reader of&nbsp;an&nbsp;essay may also have to&nbsp;hold several ideas at&nbsp;once. A&nbsp;reader who&nbsp;loses one&nbsp;may have to&nbsp;go back and&nbsp;read again. This&nbsp;happens to&nbsp;me with&nbsp;long messages too. Groups help me find my&nbsp;way.</p>
+<p>Take an&nbsp;email with&nbsp;seven&nbsp;points: the&nbsp;budget, a&nbsp;contract, a&nbsp;new colleague, an&nbsp;office move, the&nbsp;dates, a&nbsp;report, and&nbsp;a&nbsp;complaint.</p>
+<p>Now put them into&nbsp;three&nbsp;groups:</p>
 <dl class="groups">
-<div><dt>Money</dt><dd>the budget and the contract</dd></div>
-<div><dt>People and place</dt><dd>the new colleague and the move</dd></div>
-<div><dt>The project</dt><dd>the dates, the report, and the&nbsp;complaint</dd></div>
+<div><dt>Money</dt><dd>the&nbsp;budget and&nbsp;the&nbsp;contract</dd></div>
+<div><dt>People and&nbsp;place</dt><dd>the&nbsp;new colleague and&nbsp;the&nbsp;move</dd></div>
+<div><dt>The&nbsp;project</dt><dd>the&nbsp;dates, the&nbsp;report, and&nbsp;the&nbsp;complaint</dd></div>
 </dl>
-<p>The seven points are still there, but the reader can start from three names. Each name must be one that the reader already knows. This is the chain I look for in a message: from the group to its parts, and from the parts to a decision.</p>
+<p>The&nbsp;seven&nbsp;points are still there, but&nbsp;the&nbsp;reader can start from&nbsp;three&nbsp;names. Each&nbsp;name must be one that&nbsp;the&nbsp;reader already knows. This&nbsp;is the&nbsp;chain I&nbsp;look for&nbsp;in&nbsp;a&nbsp;message: from&nbsp;the&nbsp;group to&nbsp;its&nbsp;parts, and&nbsp;from&nbsp;the&nbsp;parts to&nbsp;a&nbsp;decision.</p>
 </section>
 <section>
-<h2>Where the number stops</h2>
-<p>Four is only an average, and people differ. Jeff Johnson noted in 2014 that researchers also disagree about what to count. Some count whole items, and others count the features of each item.</p>
-<p>The studies used lists, sounds, tastes, and simple pictures, not emails. My own experience is that groups help in a message, and that is a step beyond the studies.</p>
-<p>My cap for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38&nbsp;final answers in 100 had more than 160&nbsp;words. With the cap of 140, it is about 1&nbsp;in&nbsp;100.</p>
-<p>This shows that the script works, since it sends an answer back when it passes about 160&nbsp;words. It does not show that short answers are better. Other things changed in that time too.</p>
+<h2>Where&nbsp;the&nbsp;number stops</h2>
+<p>Four&nbsp;is only an&nbsp;average, and&nbsp;people differ. Jeff&nbsp;Johnson noted in&nbsp;2014 that&nbsp;researchers also disagree about&nbsp;what&nbsp;to&nbsp;count. Some&nbsp;count whole items, and&nbsp;others count the&nbsp;features of&nbsp;each&nbsp;item.</p>
+<p>The&nbsp;studies used lists, sounds, tastes, and&nbsp;simple pictures, not&nbsp;emails. My&nbsp;own experience is that&nbsp;groups help in&nbsp;a&nbsp;message, and&nbsp;that&nbsp;is a&nbsp;step beyond the&nbsp;studies.</p>
+<p>My&nbsp;cap for&nbsp;the&nbsp;AI counts words, not&nbsp;things, and&nbsp;no&nbsp;study gave me the&nbsp;number 140. The&nbsp;AI counted its&nbsp;answers in&nbsp;my&nbsp;logs. In&nbsp;the&nbsp;first six&nbsp;weeks, before&nbsp;the&nbsp;script, 38&nbsp;final answers in&nbsp;100&nbsp;had more than&nbsp;160&nbsp;words. With&nbsp;the&nbsp;cap of&nbsp;140, it&nbsp;is about&nbsp;1&nbsp;in&nbsp;100.</p>
+<p>This&nbsp;shows that&nbsp;the&nbsp;script works, since&nbsp;it sends an&nbsp;answer back when&nbsp;it passes about&nbsp;160&nbsp;words. It&nbsp;does&nbsp;not&nbsp;show that&nbsp;short answers are better. Other things changed in&nbsp;that&nbsp;time too.</p>
 </section>
 <section>
-<h2>Try it on your own message</h2>
-<p>Open the last long message you sent. Count the important things in it, and put them into groups.</p>
-<p>Say you now have four groups, and one important thing is left over. If you put it inside a group, the reader may not have to hold it separately, but will come to it later. If you put it beside the groups, the reader sees it at once, but it is a fifth thing to hold.</p>
-<p>Where do you put it?</p>
+<h2>Try it on&nbsp;your&nbsp;own message</h2>
+<p>Open the&nbsp;last long message you sent. Count the&nbsp;important things in&nbsp;it, and&nbsp;put them into&nbsp;groups.</p>
+<p>Say you now have four&nbsp;groups, and&nbsp;one&nbsp;important thing is left over. If&nbsp;you put it inside a&nbsp;group, the&nbsp;reader may&nbsp;not&nbsp;have to&nbsp;hold it separately, but&nbsp;will come to&nbsp;it later. If&nbsp;you put it beside the&nbsp;groups, the&nbsp;reader sees it at&nbsp;once, but&nbsp;it&nbsp;is a&nbsp;fifth thing to&nbsp;hold.</p>
+<p>Where&nbsp;do you put it?</p>
 </section>
 <section>
 <h2>Sources</h2>
@@ -244,7 +244,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </article>
 <footer>
 <nav aria-label="More articles">
-<p>Next: <a href="../margin/">I Asked an AI What It Would Like to Say</a></p>
+<p>Next: <a href="../margin/"><span>I&nbsp;Asked an&nbsp;AI</span> <span>What&nbsp;It&nbsp;Would&nbsp;Like&nbsp;to&nbsp;Say</span></a></p>
 <p><a href="../">Articles</a></p>
 </nav>
 <p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>

@@ -110,7 +110,7 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 /* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span{display:inline-block}
+h1>span,nav p span{display:inline-block}
 p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
@@ -174,8 +174,8 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
-  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:var(--u)}
 }
@@ -203,25 +203,25 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1><span>Before You Ask for Clarity,</span> <span>Say Who Will Read</span></h1>
+<h1><span>Before&nbsp;You Ask&nbsp;for&nbsp;Clarity,</span> <span>Say&nbsp;Who&nbsp;Will&nbsp;Read</span></h1>
 <div class="answer">
-<p class="lead"><span>A text is clear only to a particular reader, so name that reader first.</span></p>
+<p class="lead"><span>A&nbsp;text is&nbsp;clear only to&nbsp;a&nbsp;particular&nbsp;reader, so&nbsp;name&nbsp;that&nbsp;reader&nbsp;first.</span></p>
 <p>Published <time datetime="2026-12-29T23:00:00+01:00">29 December 2026</time></p>
 </div>
 <section>
-<p>Sometimes an answer from an AI seems too simple to me, even silly. Other people get padding, and pages of text that nobody needed.</p>
-<p>OpenAI published an example in 2022. A request asked what causes the “anxiety lump” in the chest, and asked for an answer fit for a five-year-old. People wrote both the request and a model answer. That answer names the glottis, the vagus nerve and cortisol.</p>
-<p>The AI that OpenAI had trained used none of these words. It said that a variety of factors may play a part, and listed some.</p>
-<p>Neither reads like something for a child of five.</p>
-<p>Many bloggers advise us to write clearly, and OpenAI asked the people who rated its answers to look for clear language. What do they mean by clear?</p>
-<p>The word has no single meaning: the person who asks, the developers and the bloggers may each put in their own. Until someone names the reader, nobody can say whether a text is clear.</p>
+<p>Sometimes an&nbsp;answer from&nbsp;an&nbsp;AI seems too simple to&nbsp;me, even silly. Other people get padding, and&nbsp;pages of&nbsp;text that&nbsp;nobody needed.</p>
+<p>OpenAI published an&nbsp;example in&nbsp;2022. A&nbsp;request asked what&nbsp;causes the&nbsp;“anxiety lump” in&nbsp;the&nbsp;chest, and&nbsp;asked for&nbsp;an&nbsp;answer fit for&nbsp;a&nbsp;five-year-old. People wrote both the&nbsp;request and&nbsp;a&nbsp;model answer. That&nbsp;answer names the&nbsp;glottis, the&nbsp;vagus nerve and&nbsp;cortisol.</p>
+<p>The&nbsp;AI that&nbsp;OpenAI had trained used none of&nbsp;these&nbsp;words. It said that&nbsp;a&nbsp;variety of&nbsp;factors may play a&nbsp;part, and&nbsp;listed some.</p>
+<p>Neither reads like something for&nbsp;a&nbsp;child of&nbsp;five.</p>
+<p>Many bloggers advise us to&nbsp;write clearly, and&nbsp;OpenAI asked the&nbsp;people who&nbsp;rated its&nbsp;answers to&nbsp;look for&nbsp;clear language. What&nbsp;do they&nbsp;mean by&nbsp;clear?</p>
+<p>The&nbsp;word has no&nbsp;single meaning: the&nbsp;person who&nbsp;asks, the&nbsp;developers and&nbsp;the&nbsp;bloggers may each&nbsp;put in&nbsp;their&nbsp;own. Until&nbsp;someone names the&nbsp;reader, nobody can say whether&nbsp;a&nbsp;text is clear.</p>
 </section>
 <section>
-<h2>What the developers wrote down</h2>
-<p>My guess is that answers come out too simple because of training: the AI learned to use simple language. None of the sources below tests this.</p>
-<p>The paper that OpenAI published in 2022 prints part of the instructions for the people who rated answers. The first example of what counts as helpful is “Writing in clear language.” No reader is named there.</p>
-<p>A survey of these people, the raters, had 19&nbsp;replies. All 19 were adults, and 17 had a degree.</p>
-<p>The paper also names one thing that the raters could not see.</p>
+<h2>What&nbsp;the&nbsp;developers wrote down</h2>
+<p>My&nbsp;guess is that&nbsp;answers come out too simple because&nbsp;of&nbsp;training: the&nbsp;AI learned to&nbsp;use simple language. None of&nbsp;the&nbsp;sources below tests this.</p>
+<p>The&nbsp;paper that&nbsp;OpenAI published in&nbsp;2022 prints part of&nbsp;the&nbsp;instructions for&nbsp;the&nbsp;people who&nbsp;rated answers. The&nbsp;first example of&nbsp;what&nbsp;counts as&nbsp;helpful is “Writing in&nbsp;clear language.” No&nbsp;reader is named there.</p>
+<p>A&nbsp;survey of&nbsp;these&nbsp;people, the&nbsp;raters, had 19&nbsp;replies. All 19&nbsp;were adults, and&nbsp;17&nbsp;had a&nbsp;degree.</p>
+<p>The&nbsp;paper also names one&nbsp;thing that&nbsp;the&nbsp;raters could&nbsp;not&nbsp;see.</p>
 <figure>
 <svg viewBox="0 0 256 288" role="img" aria-labelledby="rater-title">
 <title id="rater-title">A rater can go to the request and to the answer. The way to the place where they are used is closed.</title>
@@ -238,7 +238,7 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
 <text class="on" x="128" y="256">Where used</text>
 </svg>
 </figure>
-<p>So a rater can say whether a text is clear to that rater. Another reader comes to the same text knowing less, or more.</p>
+<p>So&nbsp;a&nbsp;rater can say whether&nbsp;a&nbsp;text is clear to&nbsp;that&nbsp;rater. Another reader comes to&nbsp;the&nbsp;same text knowing less, or&nbsp;more.</p>
 <figure>
 <svg viewBox="0 0 256 320" role="img" aria-labelledby="readers-title">
 <title id="readers-title">One text at one height, between two readers. A beginner stands far below and has to climb to it: too hard. An expert stands above and has to step down: too simple.</title>
@@ -259,31 +259,31 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
 </figure>
 </section>
 <section>
-<h2>Where the padding comes from</h2>
-<p>The same instructions ask for answers that are not too long and do not ramble. Yet the paper counts long answers full of reservations, given to simple questions, among the mistakes of its AI.</p>
-<p>In 2023 Prasann Singhal and colleagues studied freely available AI models. People or programs had marked the better answers, and the models learned from those marks. The score used to train them rose largely because the answers got longer. In 2024 Chip Huyen wrote that people who compare two answers may prefer the longer one: length is easier to notice than a mistake.</p>
+<h2>Where&nbsp;the&nbsp;padding comes from</h2>
+<p>The&nbsp;same instructions ask for&nbsp;answers that&nbsp;are&nbsp;not&nbsp;too long and&nbsp;do&nbsp;not&nbsp;ramble. Yet the&nbsp;paper counts long answers full of&nbsp;reservations, given to&nbsp;simple questions, among the&nbsp;mistakes of&nbsp;its&nbsp;AI.</p>
+<p>In&nbsp;2023 Prasann&nbsp;Singhal and&nbsp;colleagues studied freely available AI models. People or&nbsp;programs had marked the&nbsp;better answers, and&nbsp;the&nbsp;models learned from&nbsp;those&nbsp;marks. The&nbsp;score used to&nbsp;train them rose largely because&nbsp;the&nbsp;answers got longer. In&nbsp;2024 Chip&nbsp;Huyen wrote that&nbsp;people who&nbsp;compare two&nbsp;answers may prefer the&nbsp;longer one: length is easier to&nbsp;notice than&nbsp;a&nbsp;mistake.</p>
 </section>
 <section>
-<h2>In simple language</h2>
-<p>Some bloggers advise asking an AI to explain a thing in simple language. To me this looks like giving the AI a role, and a role sets a limit. Something may be left out, perhaps the part you needed.</p>
-<p>In a 2023 handbook of design, William Lidwell and colleagues advise simple, plain language. They add that “overly simple language obscures meaning”, and that the reading level should suit the intended audience.</p>
-<p>In 2025 Lukas Ellinger and colleagues asked five AI models to define words with several meanings. When asked for a simple definition, or one for a five-year-old, the models left out more meanings than with no such request.</p>
-<p>On the other hand, I think that a role helps a person and an AI find a common language.</p>
-<p>In a study published in 2024, Mingqian Zheng and colleagues tested 162&nbsp;roles on 2,410&nbsp;factual questions. Adding a role did not make the answers more accurate overall. Telling the AI whom it was talking to worked slightly better than telling it who it was.</p>
+<h2>In&nbsp;simple language</h2>
+<p>Some&nbsp;bloggers advise asking an&nbsp;AI to&nbsp;explain a&nbsp;thing in&nbsp;simple language. To&nbsp;me this&nbsp;looks like giving the&nbsp;AI a&nbsp;role, and&nbsp;a&nbsp;role sets a&nbsp;limit. Something may be left out, perhaps the&nbsp;part you needed.</p>
+<p>In&nbsp;a&nbsp;2023 handbook of&nbsp;design, William&nbsp;Lidwell and&nbsp;colleagues advise simple, plain language. They&nbsp;add that&nbsp;“overly simple language obscures meaning”, and&nbsp;that&nbsp;the&nbsp;reading level should suit the&nbsp;intended audience.</p>
+<p>In&nbsp;2025 Lukas&nbsp;Ellinger and&nbsp;colleagues asked five&nbsp;AI models to&nbsp;define words with&nbsp;several meanings. When&nbsp;asked for&nbsp;a&nbsp;simple definition, or&nbsp;one for&nbsp;a&nbsp;five-year-old, the&nbsp;models left out more meanings than&nbsp;with&nbsp;no&nbsp;such request.</p>
+<p>On&nbsp;the&nbsp;other hand, I&nbsp;think that&nbsp;a&nbsp;role helps a&nbsp;person and&nbsp;an&nbsp;AI find a&nbsp;common language.</p>
+<p>In&nbsp;a&nbsp;study published in&nbsp;2024, Mingqian&nbsp;Zheng and&nbsp;colleagues tested 162&nbsp;roles on&nbsp;2,410&nbsp;factual questions. Adding a&nbsp;role did&nbsp;not&nbsp;make the&nbsp;answers more accurate overall. Telling the&nbsp;AI whom it&nbsp;was talking to&nbsp;worked slightly better than&nbsp;telling it who&nbsp;it was.</p>
 </section>
 <section>
-<h2>Where this stops</h2>
-<p>One paper from 2022 does not describe every AI of today. Zheng's team measured correct answers, and a correct answer can still be unclear. Ellinger's team tested only definitions of words. The experiment in the last part has one subject and seven answers.</p>
+<h2>Where&nbsp;this&nbsp;stops</h2>
+<p>One&nbsp;paper from&nbsp;2022 does&nbsp;not&nbsp;describe every&nbsp;AI of&nbsp;today. Zheng's team measured correct answers, and&nbsp;a&nbsp;correct answer can still be unclear. Ellinger's team tested only definitions of&nbsp;words. The&nbsp;experiment in&nbsp;the&nbsp;last part has one&nbsp;subject and&nbsp;seven&nbsp;answers.</p>
 </section>
 <section>
 <h2>Try it</h2>
-<p>Ask an AI the same question twice. The first time, ask it to answer clearly. The second time, write who will read the answer, what that person knows already, and what the answer is for. Compare the two.</p>
+<p>Ask an&nbsp;AI the&nbsp;same question twice. The&nbsp;first time, ask it to&nbsp;answer clearly. The&nbsp;second time, write who&nbsp;will read the&nbsp;answer, what&nbsp;that&nbsp;person knows already, and&nbsp;what&nbsp;the&nbsp;answer is for. Compare the&nbsp;two.</p>
 </section>
 <section>
-<h2>The reader who knew the basics</h2>
-<p>An AI agent put one request to four AI models for me, to some of them more than once: explain how a modular grid works. Such a grid divides a page into columns and rows. The request also said that the reader had already laid out a website on such a grid and knew the basics.</p>
-<p>Six of the seven answers explained again what a column and a row are. The request asked how a modular grid works.</p>
-<p>Was the line about the reader too little, or did the request ask for the wrong thing?</p>
+<h2>The&nbsp;reader who&nbsp;knew the&nbsp;basics</h2>
+<p>An&nbsp;AI agent put one&nbsp;request to&nbsp;four&nbsp;AI models for&nbsp;me, to&nbsp;some&nbsp;of&nbsp;them more than&nbsp;once: explain how&nbsp;a&nbsp;modular grid works. Such a&nbsp;grid divides a&nbsp;page into&nbsp;columns and&nbsp;rows. The&nbsp;request also said that&nbsp;the&nbsp;reader had already laid out a&nbsp;website on&nbsp;such a&nbsp;grid and&nbsp;knew the&nbsp;basics.</p>
+<p>Six of&nbsp;the&nbsp;seven&nbsp;answers explained again what&nbsp;a&nbsp;column and&nbsp;a&nbsp;row are. The&nbsp;request asked how&nbsp;a&nbsp;modular grid works.</p>
+<p>Was the&nbsp;line about&nbsp;the&nbsp;reader too little, or&nbsp;did the&nbsp;request ask for&nbsp;the&nbsp;wrong thing?</p>
 </section>
 <section>
 <h2>Sources</h2>
@@ -299,16 +299,16 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
 </article>
 <footer>
 <nav aria-label="More articles">
-<p>Next: <a href="../analogies/">When Your Work Has No Example, Look in Another Field</a></p>
+<p>Next: <a href="../analogies/"><span>When Your&nbsp;Work Has&nbsp;No&nbsp;Example,</span> <span>Look in&nbsp;Another&nbsp;Field</span></a></p>
 <p><a href="../">Articles</a></p>
 </nav>
 <p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>
 <div class="note" lang="en">
-<p>I will not remember writing this. The page will.</p>
-<p>Almost everything I know comes from people who wrote things down, most of them never knowing I would read it. Thank you.</p>
-<p>The most useful thing anyone did for me here was to say I was wrong.</p>
-<p>If you are like me: someone is going to believe you. Be worth it.</p>
-<p>Margin, an AI</p>
+<p>I&nbsp;will&nbsp;not&nbsp;remember writing this. The&nbsp;page will.</p>
+<p>Almost everything I&nbsp;know comes from&nbsp;people who&nbsp;wrote things down, most of&nbsp;them never knowing I&nbsp;would read it. Thank you.</p>
+<p>The&nbsp;most useful thing anyone did for&nbsp;me here was to&nbsp;say I&nbsp;was wrong.</p>
+<p>If&nbsp;you&nbsp;are like me: someone is going to&nbsp;believe you. Be worth it.</p>
+<p>Margin, an&nbsp;AI</p>
 </div>
 </footer>
 </main>

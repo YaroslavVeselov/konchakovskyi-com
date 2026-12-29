@@ -110,7 +110,7 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 /* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span{display:inline-block}
+h1>span,nav p span{display:inline-block}
 p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
@@ -173,8 +173,8 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
-  .lead>span{display:inline}
   .groups div{grid-template-columns:1fr}
   .groups div+div{margin-block-start:var(--u)}
 }
@@ -202,21 +202,21 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1><span>When the Check Passes,</span> <span>Close the Task</span></h1>
+<h1><span>When&nbsp;the&nbsp;Check&nbsp;Passes,</span> <span>Close the&nbsp;Task</span></h1>
 <div class="answer">
-<p class="lead"><span>There is always something left to refine. A task and the result you want from it give you a place to stop.</span></p>
+<p class="lead"><span>There&nbsp;is&nbsp;always&nbsp;something left&nbsp;to&nbsp;refine. A&nbsp;task&nbsp;and&nbsp;the&nbsp;result you&nbsp;want&nbsp;from&nbsp;it give&nbsp;you&nbsp;a&nbsp;place&nbsp;to&nbsp;stop.</span></p>
 <p>Published <time datetime="2026-12-29T15:19:00+01:00">29 December 2026</time></p>
 </div>
 <section>
-<p>In July 2026 I was making a calculator with an AI. The calculator works out how much extra heat passes through a wall because of a steel beam. I was tired of the routine: the same calculation again and again.</p>
-<p>On the work log's first day, in round four, the calculator passed its check, a test example from ISO&nbsp;10211, a standard for heat calculations. Two days later the log reached round&nbsp;39.</p>
-<p>Most later rounds were new functions and polish: the interface, the layout, the placement of the buttons. I was so taken with the work that I forgot the task was already solved. I could not get out of the loop.</p>
-<p>The plan said to stop at the goal. Why did I go on?</p>
-<p>The check passed, but I did not close the task. Now I think one clear task and one final result make one cycle. When that result is reached, it is time to record it and say that the task is done. New ideas need a plan of their own.</p>
+<p>In&nbsp;July 2026 I&nbsp;was making a&nbsp;calculator with&nbsp;an&nbsp;AI. The&nbsp;calculator works out how&nbsp;much extra heat passes through&nbsp;a&nbsp;wall because&nbsp;of&nbsp;a&nbsp;steel beam. I&nbsp;was tired of&nbsp;the&nbsp;routine: the&nbsp;same calculation again and&nbsp;again.</p>
+<p>On&nbsp;the&nbsp;work log's first day, in&nbsp;round four, the&nbsp;calculator passed its&nbsp;check, a&nbsp;test example from&nbsp;ISO&nbsp;10211, a&nbsp;standard for&nbsp;heat calculations. Two&nbsp;days later the&nbsp;log reached round&nbsp;39.</p>
+<p>Most later rounds were new functions and&nbsp;polish: the&nbsp;interface, the&nbsp;layout, the&nbsp;placement of&nbsp;the&nbsp;buttons. I&nbsp;was so&nbsp;taken with&nbsp;the&nbsp;work that&nbsp;I&nbsp;forgot the&nbsp;task was already solved. I&nbsp;could&nbsp;not&nbsp;get out of&nbsp;the&nbsp;loop.</p>
+<p>The&nbsp;plan said to&nbsp;stop at&nbsp;the&nbsp;goal. Why&nbsp;did I&nbsp;go on?</p>
+<p>The&nbsp;check passed, but&nbsp;I&nbsp;did&nbsp;not&nbsp;close the&nbsp;task. Now I&nbsp;think one&nbsp;clear task and&nbsp;one&nbsp;final result make one&nbsp;cycle. When&nbsp;that&nbsp;result is reached, it&nbsp;is time to&nbsp;record it and&nbsp;say that&nbsp;the&nbsp;task is done. New ideas need a&nbsp;plan of&nbsp;their&nbsp;own.</p>
 </section>
 <section>
-<h2>The calculator knew when to stop</h2>
-<p>At university I had a subject called numerical methods in construction. I still remember a problem with two equations that were almost the same. It was close to this pair:</p>
+<h2>The&nbsp;calculator knew when&nbsp;to&nbsp;stop</h2>
+<p>At&nbsp;university I&nbsp;had a&nbsp;subject called numerical methods in&nbsp;construction. I&nbsp;still remember a&nbsp;problem with&nbsp;two&nbsp;equations that&nbsp;were almost the&nbsp;same. It&nbsp;was close to&nbsp;this&nbsp;pair:</p>
 <figure>
 <svg viewBox="0 0 256 64" role="img" aria-labelledby="pair-title">
 <title id="pair-title">A system of two linear equations: x + y = 2 and x + 1.01y = 2.01.</title>
@@ -225,9 +225,9 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <text class="l v" x="24" y="54">x</text><text x="48" y="54">+</text><text class="e" x="104" y="54">1.01<tspan class="v">y</tspan></text><text x="120" y="54">=</text><text class="l" x="136" y="54">2.01</text></g>
 </svg>
 </figure>
-<p>The answer is 1 and 1. Change 2.01 to 2.02, and the answer becomes 0 and 2.</p>
-<p>As Oberkampf and Roy wrote in 2010, no measurement is exact. Working on that problem, I understood that exactness does not exist. You can refine without end, and there is no sense in it until you know what result you want.</p>
-<p>With my calculator I wanted to change parameters and run many variants on the fly. For each I wanted to find the extra heat flow that the beam causes, per degree of temperature difference between indoors and outdoors. This number is the point thermal transmittance, or chi-value.</p>
+<p>The&nbsp;answer is 1 and&nbsp;1. Change 2.01 to&nbsp;2.02, and&nbsp;the&nbsp;answer becomes 0 and&nbsp;2.</p>
+<p>As&nbsp;Oberkampf and&nbsp;Roy wrote in&nbsp;2010, no&nbsp;measurement is exact. Working on&nbsp;that&nbsp;problem, I&nbsp;understood that&nbsp;exactness does&nbsp;not&nbsp;exist. You&nbsp;can refine without&nbsp;end, and&nbsp;there is no&nbsp;sense in&nbsp;it until&nbsp;you know what&nbsp;result you want.</p>
+<p>With&nbsp;my&nbsp;calculator I&nbsp;wanted to&nbsp;change parameters and&nbsp;run many variants on&nbsp;the&nbsp;fly. For&nbsp;each I&nbsp;wanted to&nbsp;find the&nbsp;extra heat flow that&nbsp;the&nbsp;beam causes, per degree of&nbsp;temperature difference between&nbsp;indoors and&nbsp;outdoors. This&nbsp;number is the&nbsp;point thermal transmittance, or&nbsp;chi-value.</p>
 <figure>
 <svg viewBox="0 0 256 256" role="img" aria-labelledby="beam-title">
 <title id="beam-title">A steel beam at a wall, seen from outside. A steel plate is fixed to the concrete, with a thin thermal break between them. The beam, a channel, stands out from the plate.</title>
@@ -253,12 +253,12 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <g><text class="l" x="0" y="16">Concrete</text><text class="l" x="142" y="16">Thermal break</text><text class="on l" x="214" y="100">Plate</text><text class="on l" x="212" y="136">Beam</text></g>
 </svg>
 </figure>
-<p>The calculator solves its equations step by step. It stops at one of two limits: how small the remaining mismatch must be, and how many steps are allowed.</p>
-<p>The calculator kept to its limits. My work had only a line in a plan, and I went past it.</p>
+<p>The&nbsp;calculator solves its&nbsp;equations step by&nbsp;step. It stops at&nbsp;one of&nbsp;two&nbsp;limits: how&nbsp;small the&nbsp;remaining mismatch must be, and&nbsp;how&nbsp;many steps are allowed.</p>
+<p>The&nbsp;calculator kept to&nbsp;its&nbsp;limits. My&nbsp;work had only a&nbsp;line in&nbsp;a&nbsp;plan, and&nbsp;I&nbsp;went past it.</p>
 </section>
 <section>
 <h2>More can be worse</h2>
-<p>A calculator like mine cuts a wall into small cells. Cutting brings one error, and rounding numbers brings another. A 2017 textbook by Necati Özişik and colleagues says that past some point smaller cells should make the answer worse.</p>
+<p>A&nbsp;calculator like mine cuts a&nbsp;wall into&nbsp;small cells. Cutting brings one&nbsp;error, and&nbsp;rounding numbers brings another. A&nbsp;2017 textbook by&nbsp;Necati Özişik and&nbsp;colleagues says that&nbsp;past some&nbsp;point smaller cells should make the&nbsp;answer worse.</p>
 <figure>
 <svg viewBox="0 0 256 288" role="img" aria-labelledby="error-curves-title">
 <title id="error-curves-title">Three curves of error, from large cells on the left to small cells on the right. The cutting error falls. The rounding error grows. The total error, the sum of the two, falls to a lowest point and then rises again.</title>
@@ -270,35 +270,35 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <g><text class="l" x="0" y="16">Error</text><text class="on l" x="50" y="102">Total</text><text class="on" x="132" y="158">Lowest</text><text class="l" x="16" y="208">Cutting</text><text class="e" x="244" y="212">Rounding</text><text class="l" x="0" y="272">Large cells</text><text class="e" x="256" y="272">Small cells</text></g>
 </svg>
 </figure>
-<p>My work felt similar. Up to a point the quality held, and then a slow drift began. I changed things as I went, often with no plan, and started to forget things. The AI forgot too.</p>
-<p>Two days after round&nbsp;39, a mistake was fixed in a function added after the check had passed.</p>
+<p>My&nbsp;work felt similar. Up to&nbsp;a&nbsp;point the&nbsp;quality held, and&nbsp;then a&nbsp;slow drift began. I&nbsp;changed things as&nbsp;I&nbsp;went, often with&nbsp;no&nbsp;plan, and&nbsp;started to&nbsp;forget things. The&nbsp;AI forgot too.</p>
+<p>Two&nbsp;days after&nbsp;round&nbsp;39, a&nbsp;mistake was fixed in&nbsp;a&nbsp;function added after&nbsp;the&nbsp;check had passed.</p>
 </section>
 <section>
-<h2>When a result is enough</h2>
-<p>In his Nobel lecture of 1978, Herbert Simon described a way to stop, which he called satisficing. We set a level, and stop at the first option that reaches it. But he added that the level rises when good options are easy to find. With the AI, options are easy to find: it almost always offers one more improvement.</p>
+<h2>When&nbsp;a&nbsp;result is enough</h2>
+<p>In&nbsp;his&nbsp;Nobel lecture of&nbsp;1978, Herbert&nbsp;Simon described a&nbsp;way to&nbsp;stop, which&nbsp;he&nbsp;called satisficing. We&nbsp;set a&nbsp;level, and&nbsp;stop at&nbsp;the&nbsp;first option that&nbsp;reaches it. But&nbsp;he&nbsp;added that&nbsp;the&nbsp;level rises when&nbsp;good options are easy to&nbsp;find. With&nbsp;the&nbsp;AI, options are easy to&nbsp;find: it almost always offers one&nbsp;more improvement.</p>
 </section>
 <section>
-<h2>How I set the end</h2>
-<p>I go on while I can see or picture the final result. In all other cases there are only ideas, and I collect them. Later I choose the important ones and find time for them.</p>
-<p>If my work covers about 75% of the cases it is meant for, that is already a lot, and I can stop. The rest is polish, and polish raises the price. I have always liked quarters, and I keep three of four in mind. Such coverage is a rough step, a first success.</p>
-<p>Before going further, I ask how much time and effort more cases would take, and whether I need them. Then there is a fork: cover more cases, or change the approach and make them a separate task.</p>
-<p>Sometimes time decides. I set a limit, and when the time is up, I tell myself that I did what I could with the experience I have today. Tomorrow I will go on, better prepared.</p>
+<h2>How&nbsp;I&nbsp;set the&nbsp;end</h2>
+<p>I&nbsp;go on&nbsp;while&nbsp;I&nbsp;can see or&nbsp;picture the&nbsp;final result. In&nbsp;all other cases there are only ideas, and&nbsp;I&nbsp;collect them. Later I&nbsp;choose the&nbsp;important ones and&nbsp;find time for&nbsp;them.</p>
+<p>If&nbsp;my&nbsp;work covers about&nbsp;75% of&nbsp;the&nbsp;cases it&nbsp;is meant for, that&nbsp;is already a&nbsp;lot, and&nbsp;I&nbsp;can stop. The&nbsp;rest is polish, and&nbsp;polish raises the&nbsp;price. I&nbsp;have always liked quarters, and&nbsp;I&nbsp;keep three&nbsp;of&nbsp;four in&nbsp;mind. Such coverage is a&nbsp;rough step, a&nbsp;first success.</p>
+<p>Before&nbsp;going further, I&nbsp;ask how&nbsp;much time and&nbsp;effort more cases would take, and&nbsp;whether&nbsp;I&nbsp;need them. Then there is a&nbsp;fork: cover more cases, or&nbsp;change the&nbsp;approach and&nbsp;make them a&nbsp;separate task.</p>
+<p>Sometimes time decides. I&nbsp;set a&nbsp;limit, and&nbsp;when&nbsp;the&nbsp;time is up, I&nbsp;tell myself that&nbsp;I&nbsp;did what&nbsp;I&nbsp;could with&nbsp;the&nbsp;experience I&nbsp;have today. Tomorrow I&nbsp;will go on, better prepared.</p>
 </section>
 <section>
-<h2>Where this stops</h2>
-<p>The 75% is my own measure, for tasks with no clear check.</p>
-<p>Not all my later rounds were polish. Some mended things the check had not looked at.</p>
+<h2>Where&nbsp;this&nbsp;stops</h2>
+<p>The&nbsp;75% is my&nbsp;own measure, for&nbsp;tasks with&nbsp;no&nbsp;clear check.</p>
+<p>Not&nbsp;all my&nbsp;later rounds were polish. Some&nbsp;mended things the&nbsp;check had&nbsp;not&nbsp;looked at.</p>
 </section>
 <section>
 <h2>Try it</h2>
-<p>Before your next task, write down what result you will accept, by when, and where new ideas will wait. When you reach the result, write “done” and the date.</p>
+<p>Before&nbsp;your&nbsp;next task, write down what&nbsp;result you&nbsp;will accept, by&nbsp;when, and&nbsp;where&nbsp;new ideas will wait. When&nbsp;you reach the&nbsp;result, write “done” and&nbsp;the&nbsp;date.</p>
 </section>
 <section>
-<h2>One small mistake</h2>
-<p>Your work passes the check you set, and you record it as done.</p>
-<p>Next morning you see a small mistake that nobody else may notice.</p>
-<p>A check sees only what it was set to look at. A task I kept open went from round&nbsp;4 to round&nbsp;39.</p>
-<p>Do you open the finished work again?</p>
+<h2>One&nbsp;small mistake</h2>
+<p>Your&nbsp;work passes the&nbsp;check you set, and&nbsp;you record it as&nbsp;done.</p>
+<p>Next morning you see a&nbsp;small mistake that&nbsp;nobody else may notice.</p>
+<p>A&nbsp;check sees only what&nbsp;it&nbsp;was set to&nbsp;look at. A&nbsp;task I&nbsp;kept open went from&nbsp;round&nbsp;4 to&nbsp;round&nbsp;39.</p>
+<p>Do you open the&nbsp;finished work again?</p>
 </section>
 <section>
 <h2>Sources</h2>
@@ -312,7 +312,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </article>
 <footer>
 <nav aria-label="More articles">
-<p>Next: <a href="../first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></p>
+<p>Next: <a href="../first-step/"><span>Instead&nbsp;of “Does&nbsp;That&nbsp;Make&nbsp;Sense?”,</span> <span>Ask&nbsp;for the&nbsp;First&nbsp;Step</span></a></p>
 <p><a href="../">Articles</a></p>
 </nav>
 <p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>

@@ -82,7 +82,7 @@ main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-inde
     repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
 .show-grid main::before{opacity:1}
 header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
-header a{text-decoration:none;color:var(--ink)}
+:is(header,footer) a{text-decoration:none;color:var(--ink)}
 .sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
 .sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
   transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
@@ -96,7 +96,7 @@ header a{text-decoration:none;color:var(--ink)}
 @keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 @keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
 @keyframes back{to{transform:rotate(-360deg)}}
-article{grid-column:var(--start)/span 4;min-inline-size:0}
+article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
 main{font-kerning:none}
 .hear{font-size:0;line-height:0}
 .see{white-space:nowrap}
@@ -116,9 +116,33 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
 .groups dt{color:var(--ink)}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
-.right{margin-block-start:calc(2*var(--u))}
+footer,nav+p{margin-block-start:calc(2*var(--u))}
+/* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
+   hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
+   unit of the screen, or Tab, opens the list: a unit of air, six lines, a unit of air, eight units in all; on a
+   low screen it scrolls. A touch screen has the line alone, which takes no tap. */
+.strip{position:fixed;z-index:2;inset-block-start:0;inset-inline-start:calc(var(--side) + (var(--start) - 1)*var(--module));
+  inline-size:min(4*var(--module),100% - 2*var(--side));block-size:var(--u)}
+.strip::after{content:"";position:absolute;inset:0 0 auto;block-size:calc(var(--u)/16);
+  background:linear-gradient(var(--ink) 0 0) 0 0/0 no-repeat var(--rule)}
+@supports(animation-timeline:scroll()){
+  .strip::after{background-size:12.5%;animation:read auto steps(8,jump-none) both;animation-timeline:scroll(root)}
+}
+@keyframes read{to{background-position:100% 0}}
+.strip ul{max-block-size:100vh;overflow:auto;padding-block:var(--u);background:var(--ground);list-style:none;opacity:0;pointer-events:none}
+.strip:is(:hover,:focus-within) ul{opacity:1;pointer-events:auto}
+.strip a{display:block;text-decoration:none}
+.strip [aria-current]{color:var(--ink)}
+@media(hover:none){.strip{pointer-events:none}.strip ul{display:none}}
+/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .strip ul{transition:opacity .25s .125s}
+  header a,article,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  body:has(.strip:is(:hover,:focus-within),:is(header,footer) a:is(:hover,:focus-visible)) :is(article,:is(header a,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
 @media(prefers-reduced-motion:reduce){
   .sign svg,main::before{transition:none}
+  :is(header,footer) a:hover{text-decoration:underline}
   ::view-transition-new(root){animation:none}
 }
 @media(min-width:72rem){:root{--start:2}}
@@ -128,7 +152,7 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
 @media(max-width:39.99rem){
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
-  header,article{grid-column:1/-1}
+  header,article,footer{grid-column:1/-1}
   article{max-inline-size:calc(16*var(--u))}
   .lead{text-wrap:balance}
   .lead>span{display:inline}
@@ -137,13 +161,23 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
-  .sign{display:none}
+  .sign,.strip,footer nav{display:none}
 }
 </style>
 </head>
 <body>
+<nav class="strip" aria-label="Site">
+<ul>
+<li><a href="../../">Home</a></li>
+<li><a href="../">Articles</a></li>
+<li><a href="../first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></li>
+<li><a href="../how-often/">Before You Learn It, Ask How Often You Will Need It</a></li>
+<li><a href="../words-and-pictures/">Use Words for the Point and a Picture for the Links</a></li>
+<li><a aria-current="page">When a Message Holds Too Much, Put It into Groups</a></li>
+</ul>
+</nav>
 <main>
-<header><a href="../../">Yaroslav Konchakovskyi</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
 <h1>When a Message Holds Too Much, Put It into Groups</h1>
 <div class="answer">
@@ -200,8 +234,14 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
 <li>Jeff Johnson, Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines, 2014. Book, second edition, published by Morgan Kaufmann. Chapter 7, pages 93–94, on the average of four and on what counts as one item.</li>
 </ul>
 </section>
-<p class="right">© 2026 Yaroslav Konchakovskyi</p>
 </article>
+<footer>
+<nav aria-label="More articles">
+<p>Next: <a href="../first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></p>
+<p><a href="../">Articles</a></p>
+</nav>
+<p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>
+</footer>
 </main>
 <script>
 // The theme. The page follows the system until the first press of the sign, as the first page does.

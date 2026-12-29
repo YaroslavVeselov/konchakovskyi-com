@@ -68,7 +68,10 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 .show-grid main::before{opacity:1}
 header{grid-area:1/var(--start)/auto/span 4;display:flex;justify-content:space-between;align-items:flex-start}
 header a{color:var(--ink);text-decoration:none}
-header a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  main>:not(header){transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  main:has(header a:is(:hover,:focus-visible))>:not(header){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
 .sign{inline-size:var(--u);block-size:var(--u);
   border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
 .sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
@@ -119,6 +122,7 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 .ev:focus-visible,.path li:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
 @media(prefers-reduced-motion:reduce){
   .sign svg,.path li,.path .sense,main::before,.ev,.live .m,.live .law{transition:none}
+  header a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
   ::view-transition-new(root){animation:none}
   .scat .m,.has-on .cloud .scat .m{transform:none;opacity:0}
 }

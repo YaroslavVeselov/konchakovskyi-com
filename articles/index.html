@@ -78,7 +78,7 @@ main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-inde
     repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
 .show-grid main::before{opacity:1}
 header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
-header a{text-decoration:none;color:var(--ink)}
+:is(header,footer) a{text-decoration:none;color:var(--ink)}
 .sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
 .sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
   transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
@@ -92,7 +92,7 @@ header a{text-decoration:none;color:var(--ink)}
 @keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
 @keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
 @keyframes back{to{transform:rotate(-360deg)}}
-article{grid-column:var(--start)/span 4;min-inline-size:0}
+article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
 main{font-kerning:none}
 .hear{font-size:0;line-height:0}
 .see{white-space:nowrap}
@@ -104,12 +104,18 @@ main{font-kerning:none}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 h2{color:var(--ink);font-size:1rem;font-weight:400}
 h2 a{text-decoration:none}
-header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+footer{margin-block-start:calc(2*var(--u))}
+/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  header a,h1,.list li,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  body:has(:is(header,h2,footer) a:is(:hover,:focus-visible)) :is(h1,:is(header a,.list li,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
 .list{list-style:none}
 .list li{min-block-size:var(--module);padding-block-end:var(--u)}
 .list p>span{display:block}
 @media(prefers-reduced-motion:reduce){
   .sign svg,main::before{transition:none}
+  :is(header,h2,footer) a:hover{text-decoration:underline}
   ::view-transition-new(root){animation:none}
 }
 @media(min-width:72rem){:root{--start:2}}
@@ -119,7 +125,7 @@ header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1p
 @media(max-width:39.99rem){
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
-  header,article{grid-column:1/-1}
+  header,article,footer{grid-column:1/-1}
   .list li{min-block-size:calc(2*var(--module))}
   .list p{text-wrap:balance}
   .list p>span{display:inline}
@@ -132,7 +138,7 @@ header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1p
 </head>
 <body>
 <main>
-<header><a href="../">Yaroslav Konchakovskyi</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<header><a href="../">Home</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
 <h1>Articles</h1>
 <ul class="list">
@@ -146,6 +152,8 @@ header a:hover,h2 a:hover{text-decoration:underline;text-decoration-thickness:1p
 <p><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p></li>
 </ul>
 </article>
+<footer><p>© 2026 <a href="../">Yaroslav Konchakovskyi</a></p>
+</footer>
 </main>
 <script>
 // The theme. The page follows the system until the first press of the sign, as the first page does.

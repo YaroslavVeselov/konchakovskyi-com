@@ -111,7 +111,10 @@ footer{margin-block-start:calc(2*var(--u))}
   body:has(:is(header,h2,footer) a:is(:hover,:focus-visible)) :is(h1,:is(header a,.list li,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
 }
 .list{list-style:none}
-.list li{min-block-size:var(--module);padding-block-end:var(--u)}
+/* One unit under an article and a module between groups. A group holds four, counted from the oldest,
+   so a new article moves no older one to another group. */
+.list li{padding-block-end:var(--u)}
+.list li:nth-last-child(4n+5){padding-block-end:var(--module)}
 .list p>span{display:block}
 @media(prefers-reduced-motion:reduce){
   .sign svg,main::before{transition:none}
@@ -126,7 +129,6 @@ footer{margin-block-start:calc(2*var(--u))}
   :root{--side:var(--u);--col:25%}
   main{grid-template-columns:repeat(4,minmax(0,1fr))}
   header,article,footer{grid-column:1/-1}
-  .list li{min-block-size:calc(2*var(--module))}
   .list p{text-wrap:balance}
   .list p>span{display:inline}
 }

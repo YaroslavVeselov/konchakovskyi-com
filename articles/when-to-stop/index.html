@@ -120,11 +120,12 @@ section>*+*,.sources li+li{margin-block-start:var(--u)}
 figure{margin-block:var(--u)}
 figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
 figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
-figure .on{fill:var(--ink)}
+figure .on,figure .on text{fill:var(--ink)}
 .thin{stroke:var(--muted);stroke-width:1}
 .way{stroke:var(--ink);stroke-width:2}
 figure .l{text-anchor:start}
 figure .e{text-anchor:end}
+figure .v{font-style:italic}
 .dot{stroke:var(--muted);stroke-width:2}
 .stone{fill:var(--ground);stroke:var(--muted);stroke-width:1}
 .steel{fill:var(--ground);stroke:var(--ink);stroke-width:2}
@@ -210,7 +211,16 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </section>
 <section>
 <h2>The calculator knew when to stop</h2>
-<p>At university I had a subject called numerical methods in construction. I still remember a problem with two equations that were almost the same. It was close to this pair: x + y = 2 and x + 1.01y = 2.01. The answer is 1 and 1. Change 2.01 to 2.02, and the answer becomes 0 and 2.</p>
+<p>At university I had a subject called numerical methods in construction. I still remember a problem with two equations that were almost the same. It was close to this pair:</p>
+<figure>
+<svg viewBox="0 0 256 64" role="img" aria-labelledby="pair-title">
+<title id="pair-title">A system of two linear equations: x + y = 2 and x + 1.01y = 2.01.</title>
+<path class="way" d="M10 2Q6 2 6 8V26Q6 32 2 32Q6 32 6 38V56Q6 62 10 62"/>
+<g class="on"><text class="l v" x="24" y="22">x</text><text x="48" y="22">+</text><text class="e v" x="104" y="22">y</text><text x="120" y="22">=</text><text class="l" x="136" y="22">2</text>
+<text class="l v" x="24" y="54">x</text><text x="48" y="54">+</text><text class="e" x="104" y="54">1.01<tspan class="v">y</tspan></text><text x="120" y="54">=</text><text class="l" x="136" y="54">2.01</text></g>
+</svg>
+</figure>
+<p>The answer is 1 and 1. Change 2.01 to 2.02, and the answer becomes 0 and 2.</p>
 <p>As Oberkampf and Roy wrote in 2010, no measurement is exact. Working on that problem, I understood that exactness does not exist. You can refine without end, and there is no sense in it until you know what result you want.</p>
 <p>With my calculator I wanted to change parameters and run many variants on the fly. For each I wanted to find the extra heat flow that the beam causes, per degree of temperature difference between indoors and outdoors. This number is the point thermal transmittance, or chi-value.</p>
 <figure>

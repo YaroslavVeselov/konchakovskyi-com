@@ -32,7 +32,7 @@
  "image": "https://konchakovskyi.com/articles/words-and-pictures/tree-of-who-leads-whom.png",
  "inLanguage": "en",
  "datePublished": "2026-12-28T00:08:00+01:00",
- "dateModified": "2026-12-28T03:03:00+01:00",
+ "dateModified": "2026-12-29T17:09:01+01:00",
  "author": {
   "@type": "Person",
   "@id": "https://konchakovskyi.com/#person",
@@ -109,6 +109,9 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -194,7 +197,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1>Use Words for the Point and a Picture for the Links</h1>
+<h1><span>Use Words for the Point</span> <span>and a Picture for the Links</span></h1>
 <div class="answer">
 <p class="lead"><span>Say each thing once, in the form that shows it best.</span></p>
 <p>Published <time datetime="2026-12-28T00:08:00+01:00">28 December 2026</time></p>
@@ -268,12 +271,12 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Jill H. Larkin and Herbert A. Simon, <a href="https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf">Why a Diagram Is (Sometimes) Worth Ten Thousand Words</a>, 1987. Article in the journal Cognitive Science, volume 11, issue 1, pages 65–99. DOI: <a href="https://doi.org/10.1111/j.1551-6708.1987.tb00863.x">10.1111/j.1551-6708.1987.tb00863.x</a></li>
-<li>Albert Postma and Edward H. F. De Haan, What Was Where? Memory for Object Locations, 1996. Article in The Quarterly Journal of Experimental Psychology, Section A, volume 49, issue 1, pages 178–199. DOI: <a href="https://doi.org/10.1080/713755605">10.1080/713755605</a></li>
-<li>Carole L. Yue, Elizabeth Ligon Bjork and Robert A. Bjork, <a href="https://sites.lifesci.ucla.edu/psych-bjorklab/wp-content/uploads/sites/13/2016/07/YueBjorkBjork2013_redundancy.pdf">Reducing Verbal Redundancy in Multimedia Learning: An Undesired Desirable Difficulty?</a>, 2013. Article in the Journal of Educational Psychology, volume 105, issue 2, pages 266–277. DOI: <a href="https://doi.org/10.1037/a0031971">10.1037/a0031971</a></li>
-<li>Harold Pashler, Mark McDaniel, Doug Rohrer and Robert Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/26162104/">Learning Styles: Concepts and Evidence</a>, 2008. Article in the journal Psychological Science in the Public Interest, volume 9, issue 3, pages 105–119. DOI: <a href="https://doi.org/10.1111/j.1539-6053.2009.01038.x">10.1111/j.1539-6053.2009.01038.x</a></li>
-<li>Ruth Colvin Clark and Richard E. Mayer, e-Learning and the Science of Instruction, 2024. Book, fifth edition, published by Wiley. Chapters 3, 5, 7 and 8.</li>
-<li>Paul Chandler and John Sweller, Cognitive Load Theory and the Format of Instruction, 1991. Article in the journal Cognition and Instruction, volume 8, issue 4, pages 293–332. DOI: <a href="https://doi.org/10.1207/s1532690xci0804_2">10.1207/s1532690xci0804_2</a></li>
+<li>Jill H. Larkin and Herbert A. Simon, <a href="https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf">Why a Diagram Is (Sometimes) Worth Ten Thousand Words</a>, 1987. Article in the journal Cognitive Science, volume&nbsp;11, issue&nbsp;1, pages&nbsp;65–99. DOI: <a href="https://doi.org/10.1111/j.1551-6708.1987.tb00863.x">10.1111/j.1551-6708.1987.tb00863.x</a></li>
+<li>Albert Postma and Edward H. F. De Haan, What Was Where? Memory for Object Locations, 1996. Article in The Quarterly Journal of Experimental Psychology, Section A, volume&nbsp;49, issue&nbsp;1, pages&nbsp;178–199. DOI: <a href="https://doi.org/10.1080/713755605">10.1080/713755605</a></li>
+<li>Carole L. Yue, Elizabeth Ligon Bjork and Robert A. Bjork, <a href="https://sites.lifesci.ucla.edu/psych-bjorklab/wp-content/uploads/sites/13/2016/07/YueBjorkBjork2013_redundancy.pdf">Reducing Verbal Redundancy in Multimedia Learning: An Undesired Desirable Difficulty?</a>, 2013. Article in the Journal of Educational Psychology, volume&nbsp;105, issue&nbsp;2, pages&nbsp;266–277. DOI: <a href="https://doi.org/10.1037/a0031971">10.1037/a0031971</a></li>
+<li>Harold Pashler, Mark McDaniel, Doug Rohrer and Robert Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/26162104/">Learning Styles: Concepts and Evidence</a>, 2008. Article in the journal Psychological Science in the Public Interest, volume&nbsp;9, issue&nbsp;3, pages&nbsp;105–119. DOI: <a href="https://doi.org/10.1111/j.1539-6053.2009.01038.x">10.1111/j.1539-6053.2009.01038.x</a></li>
+<li>Ruth Colvin Clark and Richard E. Mayer, e-Learning and the Science of Instruction, 2024. Book, fifth edition, published by Wiley. Chapters&nbsp;3 (Evidence-Based Practice), 5 (Applying the Contiguity Principle), 7 (Applying the Modality Principle) and 8 (When to Add Text to Audio Narration).</li>
+<li>Paul Chandler and John Sweller, Cognitive Load Theory and the Format of Instruction, 1991. Article in the journal Cognition and Instruction, volume&nbsp;8, issue&nbsp;4, pages&nbsp;293–332. DOI: <a href="https://doi.org/10.1207/s1532690xci0804_2">10.1207/s1532690xci0804_2</a></li>
 </ul>
 </section>
 </article>

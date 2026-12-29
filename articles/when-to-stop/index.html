@@ -109,6 +109,9 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -197,14 +200,14 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1>When the Check&nbsp;Passes, Close the Task</h1>
+<h1><span>When the Check Passes,</span> <span>Close the Task</span></h1>
 <div class="answer">
 <p class="lead"><span>There is always something left to refine. A task and the result you want from it give you a place to stop.</span></p>
 <p>Published <time datetime="2026-12-29T15:19:00+01:00">29 December 2026</time></p>
 </div>
 <section>
 <p>In July 2026 I was making a calculator with an AI. The calculator works out how much extra heat passes through a wall because of a steel beam. I was tired of the routine: the same calculation again and again.</p>
-<p>On the work log's first day, in round four, the calculator passed its check, a test example from ISO 10211, a standard for heat calculations. Two days later the log reached round 39.</p>
+<p>On the work log's first day, in round four, the calculator passed its check, a test example from ISO&nbsp;10211, a standard for heat calculations. Two days later the log reached round&nbsp;39.</p>
 <p>Most later rounds were new functions and polish: the interface, the layout, the placement of the buttons. I was so taken with the work that I forgot the task was already solved. I could not get out of the loop.</p>
 <p>The plan said to stop at the goal. Why did I go on?</p>
 <p>The check passed, but I did not close the task. Now I think one clear task and one final result make one cycle. When that result is reached, it is time to record it and say that the task is done. New ideas need a plan of their own.</p>
@@ -266,7 +269,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 </svg>
 </figure>
 <p>My work felt similar. Up to a point the quality held, and then a slow drift began. I changed things as I went, often with no plan, and started to forget things. The AI forgot too.</p>
-<p>Two days after round 39, a mistake was fixed in a function added after the check had passed.</p>
+<p>Two days after round&nbsp;39, a mistake was fixed in a function added after the check had passed.</p>
 </section>
 <section>
 <h2>When a result is enough</h2>
@@ -292,16 +295,16 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>One small mistake</h2>
 <p>Your work passes the check you set, and you record it as done.</p>
 <p>Next morning you see a small mistake that nobody else may notice.</p>
-<p>A check sees only what it was set to look at. A task I kept open went from round 4 to round 39.</p>
+<p>A check sees only what it was set to look at. A task I kept open went from round&nbsp;4 to round&nbsp;39.</p>
 <p>Do you open the finished work again?</p>
 </section>
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>M. Necati Özişik, Helcio R. B. Orlande, Marcelo José Colaço and Renato Machado Cotta, Finite Difference Methods in Heat Transfer, 2017. Book, second edition, published by CRC Press. Chapter 2, Discrete Approximation of Derivatives.</li>
-<li>Herbert A. Simon, <a href="https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf">Rational Decision-Making in Business Organizations</a>, 1978. Nobel Memorial Lecture of 8 December 1978, on the site nobelprize.org, page 356 by the numbers printed in the file.</li>
-<li>William L. Oberkampf and Christopher J. Roy, Verification and Validation in Scientific Computing, 2010. Book, published by Cambridge University Press. Chapter 11, Design and execution of validation experiments.</li>
-<li>International Organization for Standardization, ISO 10211, Thermal bridges in building construction. Heat flows and surface temperatures. Detailed calculations, 2017. Standard, second edition, published by ISO. Clause 3.20, point thermal transmittance, and Annex C, Validation of calculation methods, case 4.</li>
+<li>M. Necati Özişik, Helcio R. B. Orlande, Marcelo José Colaço and Renato Machado Cotta, Finite Difference Methods in Heat Transfer, 2017. Book, second edition, published by CRC Press. Chapter&nbsp;2, Discrete Approximation of Derivatives.</li>
+<li>Herbert A. Simon, <a href="https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf">Rational Decision-Making in Business Organizations</a>, 1978. Nobel Memorial Lecture of 8 December 1978, on the site nobelprize.org, page&nbsp;356 by the numbers printed in the file.</li>
+<li>William L. Oberkampf and Christopher J. Roy, Verification and Validation in Scientific Computing, 2010. Book, published by Cambridge University Press. Chapter&nbsp;11, Design and execution of validation experiments.</li>
+<li>International Organization for Standardization, ISO&nbsp;10211, Thermal bridges in building construction. Heat flows and surface temperatures. Detailed calculations, 2017. Standard, second edition, published by ISO. Clause&nbsp;3.20, point thermal transmittance, and Annex C, Validation of calculation methods, case&nbsp;4.</li>
 </ul>
 </section>
 </article>

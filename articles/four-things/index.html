@@ -29,7 +29,7 @@
  "description": "We hold about four things in mind at once. Groups make room for more.",
  "inLanguage": "en",
  "datePublished": "2026-12-27T21:52:00+01:00",
- "dateModified": "2026-12-28T03:03:00+01:00",
+ "dateModified": "2026-12-29T17:09:01+01:00",
  "author": {
   "@type": "Person",
   "@id": "https://konchakovskyi.com/#person",
@@ -106,6 +106,9 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -181,14 +184,14 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1>When a Message Holds Too Much, Put It into Groups</h1>
+<h1><span>When a Message Holds Too Much,</span> <span>Put It into Groups</span></h1>
 <div class="answer">
 <p class="lead"><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p>
 <p>Published <time datetime="2026-12-27T21:52:00+01:00">27 December 2026</time></p>
 </div>
 <section>
-<p>I work with an AI. Its answers came in every size, and the longer we talked, the longer they seemed to get. One of them had 857 words.</p>
-<p>The long ones made me tired, and I did not understand why there was so much filler. Now a script holds its answers to about 140 words. That is enough for me to get the point.</p>
+<p>I work with an AI. Its answers came in every size, and the longer we talked, the longer they seemed to get. One of them had 857&nbsp;words.</p>
+<p>The long ones made me tired, and I did not understand why there was so much filler. Now a script holds its answers to about 140&nbsp;words. That is enough for me to get the point.</p>
 <p>Messages from people are harder, because I cannot write a script for them. I try to group what they say. Sometimes I still have to read a message several times.</p>
 <p>Why does a long text cost so much? Part of the answer may be how little we can hold in mind at once.</p>
 <p>My own number is four. When a lot is important, I can take five. Above that, I need groups, by a shared feature or by order. Then I can start from the groups, go down to the detail, and decide.</p>
@@ -219,8 +222,8 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <h2>Where the number stops</h2>
 <p>Four is only an average, and people differ. Jeff Johnson noted in 2014 that researchers also disagree about what to count. Some count whole items, and others count the features of each item.</p>
 <p>The studies used lists, sounds, tastes, and simple pictures, not emails. My own experience is that groups help in a message, and that is a step beyond the studies.</p>
-<p>My cap for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38 final answers in 100 had more than 160 words. With the cap of 140, it is about 1 in 100.</p>
-<p>This shows that the script works, since it sends an answer back when it passes about 160 words. It does not show that short answers are better. Other things changed in that time too.</p>
+<p>My cap for the AI counts words, not things, and no study gave me the number 140. The AI counted its answers in my logs. In the first six weeks, before the script, 38 final answers in 100 had more than 160&nbsp;words. With the cap of 140, it is about 1&nbsp;in&nbsp;100.</p>
+<p>This shows that the script works, since it sends an answer back when it passes about 160&nbsp;words. It does not show that short answers are better. Other things changed in that time too.</p>
 </section>
 <section>
 <h2>Try it on your own message</h2>
@@ -231,9 +234,9 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>George A. Miller, <a href="https://psychclassics.yorku.ca/Miller/">The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information</a>, 1956. Article in the journal Psychological Review, volume 63, issue 2, pages 81–97. DOI: <a href="https://doi.org/10.1037/h0043158">10.1037/h0043158</a></li>
-<li>Nelson Cowan, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/">The Magical Mystery Four: How Is Working Memory Capacity Limited, and Why?</a>, 2010. Article in the journal Current Directions in Psychological Science, volume 19, issue 1, pages 51–57. DOI: <a href="https://doi.org/10.1177/0963721409359277">10.1177/0963721409359277</a></li>
-<li>Jeff Johnson, Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines, 2014. Book, second edition, published by Morgan Kaufmann. Chapter 7, pages 93–94, on the average of four and on what counts as one item.</li>
+<li>George A. Miller, <a href="https://psychclassics.yorku.ca/Miller/">The Magical Number Seven, Plus or Minus Two: Some Limits on Our Capacity for Processing Information</a>, 1956. Article in the journal Psychological Review, volume&nbsp;63, issue&nbsp;2, pages&nbsp;81–97. DOI: <a href="https://doi.org/10.1037/h0043158">10.1037/h0043158</a></li>
+<li>Nelson Cowan, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/">The Magical Mystery Four: How Is Working Memory Capacity Limited, and Why?</a>, 2010. Article in the journal Current Directions in Psychological Science, volume&nbsp;19, issue&nbsp;1, pages&nbsp;51–57. DOI: <a href="https://doi.org/10.1177/0963721409359277">10.1177/0963721409359277</a></li>
+<li>Jeff Johnson, Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines, 2014. Book, second edition, published by Morgan Kaufmann. Chapter&nbsp;7, Our Attention is Limited; Our Memory is Imperfect.</li>
 </ul>
 </section>
 </article>

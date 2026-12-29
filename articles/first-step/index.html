@@ -29,7 +29,7 @@
  "description": "A yes is easy to give. A first step can be compared with what I meant, and corrected early.",
  "inLanguage": "en",
  "datePublished": "2026-12-28T02:09:00+01:00",
- "dateModified": "2026-12-28T03:03:00+01:00",
+ "dateModified": "2026-12-29T17:09:01+01:00",
  "author": {
   "@type": "Person",
   "@id": "https://konchakovskyi.com/#person",
@@ -106,6 +106,9 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -114,12 +117,6 @@ section + section{margin-block-start:calc(2*var(--u))}
 section>*+*,.sources li+li{margin-block-start:var(--u)}
 .groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
 .groups dt{color:var(--ink)}
-figure{margin-block:var(--u)}
-figure svg{display:block;fill:none;stroke-linecap:round;overflow:visible}
-figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
-figure .on{fill:var(--ink)}
-.thin{stroke:var(--muted);stroke-width:1}
-.way{stroke:var(--ink);stroke-width:2}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
 footer,nav+p{margin-block-start:calc(2*var(--u))}
@@ -187,7 +184,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1>Instead of “Does That Make Sense?”, Ask for the First Step</h1>
+<h1><span>Instead of “Does That Make Sense?”,</span> <span>Ask for the First Step</span></h1>
 <div class="answer">
 <p class="lead"><span>A yes is easy to give. A first step can be compared with what I meant, and corrected early.</span></p>
 <p>Published <time datetime="2026-12-28T02:09:00+01:00">28 December 2026</time></p>
@@ -216,7 +213,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>A plan said back</h2>
 <p>One study from the US Army is close to my case. Lawrence Shattuck described it in 2000. Four senior commanders wrote orders and explained their intent. Sixteen officers under them made their own plans and “briefed them back”, as the study puts it.</p>
-<p>Then each officer got two reports in which the situation had changed, and said what they would do. That made 32 answers. The senior commanders judged that 17 matched their intent. Shattuck set aside those that matched by chance or were in fact different, and 11 were left.</p>
+<p>Then each officer got two reports in which the situation had changed, and said what they would do. That made 32&nbsp;answers. The senior commanders judged that 17 matched their intent. Shattuck set aside those that matched by chance or were in fact different, and 11 were left.</p>
 <p>All sixteen had said a plan back. So an answer today is no proof of tomorrow's choice.</p>
 </section>
 <section>
@@ -224,7 +221,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <p>What is left, if an answer proves so little? We think differently, and we read things differently. It is wrong to listen only for what I want to hear.</p>
 <p>What works best, I think, is freedom. We agree on the result, and the actions belong to the other person. Along the way we check at a few points, before a mistake grows into the next steps.</p>
 <p>At first I would look for more feedback, and later for less and less. Time and work together should bring two people into tune, or pull them apart.</p>
-<p>Shattuck's data do not support me on this. Some officers had worked for their commander for one week, others for up to 21 months. He saw no link between that time and the matches.</p>
+<p>Shattuck's data do not support me on this. Some officers had worked for their commander for one week, others for up to 21&nbsp;months. He saw no link between that time and the matches.</p>
 </section>
 <section>
 <h2>Where this stops</h2>
@@ -245,10 +242,10 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Boaz Keysar and Anne S. Henly, <a href="https://mdl.uchicago.edu/research/keysar-2002-speakers-overestimation-of-their-effectiveness.pdf">Speakers' Overestimation of Their Effectiveness</a>, 2002. Article in the journal Psychological Science, volume 13, issue 3, pages 207–212. DOI: <a href="https://doi.org/10.1111/1467-9280.00439">10.1111/1467-9280.00439</a>. The sentence with the letter is from the <a href="https://chronicle.uchicago.edu/020509/keysarresearch.shtml">report of the University of Chicago</a>.</li>
-<li>Sarah Brown-Schmidt and Aaron S. Benjamin, <a href="https://labs.psychology.illinois.edu/~asbenjam/pubs/Brown-Schmidt%20%26%20Benjamin%2C%202018.pdf">How We Remember Conversation: Implications in Legal Settings</a>, 2018. Article in the journal Policy Insights from the Behavioral and Brain Sciences, volume 5, issue 2, pages 187–194. DOI: <a href="https://doi.org/10.1177/2372732218786975">10.1177/2372732218786975</a></li>
-<li>Lawrence G. Shattuck, <a href="https://www.coloradofirecamp.com/safety-drill/commanders-intent-study.htm">Communicating Intent and Imparting Presence</a>, 2000. Article in the journal Military Review, volume 80, issue 2, March–April.</li>
-<li>Michael J. Kahana and Anthony D. Wagner (editors), The Oxford Handbook of Human Memory, 2024. Book, published by Oxford University Press. Chapter 79, Memory and the Law, by Barbara A. Spellman and Charles A. Weaver III, pages 2273–2274. DOI: <a href="https://doi.org/10.1093/oxfordhb/9780190917982.013.79">10.1093/oxfordhb/9780190917982.013.79</a></li>
+<li>Boaz Keysar and Anne S. Henly, <a href="https://mdl.uchicago.edu/research/keysar-2002-speakers-overestimation-of-their-effectiveness.pdf">Speakers' Overestimation of Their Effectiveness</a>, 2002. Article in the journal Psychological Science, volume&nbsp;13, issue&nbsp;3, pages&nbsp;207–212. DOI: <a href="https://doi.org/10.1111/1467-9280.00439">10.1111/1467-9280.00439</a>. The sentence with the letter is from the <a href="https://chronicle.uchicago.edu/020509/keysarresearch.shtml">report of the University of Chicago</a>.</li>
+<li>Sarah Brown-Schmidt and Aaron S. Benjamin, <a href="https://labs.psychology.illinois.edu/~asbenjam/pubs/Brown-Schmidt%20%26%20Benjamin%2C%202018.pdf">How We Remember Conversation: Implications in Legal Settings</a>, 2018. Article in the journal Policy Insights from the Behavioral and Brain Sciences, volume&nbsp;5, issue&nbsp;2, pages&nbsp;187–194. DOI: <a href="https://doi.org/10.1177/2372732218786975">10.1177/2372732218786975</a></li>
+<li>Lawrence G. Shattuck, <a href="https://www.coloradofirecamp.com/safety-drill/commanders-intent-study.htm">Communicating Intent and Imparting Presence</a>, 2000. Article in the journal Military Review, volume&nbsp;80, issue&nbsp;2, March–April.</li>
+<li>Michael J. Kahana and Anthony D. Wagner (editors), The Oxford Handbook of Human Memory, 2024. Book, published by Oxford University Press. Chapter&nbsp;79, Memory and the Law, by Barbara A. Spellman and Charles A. Weaver III. DOI: <a href="https://doi.org/10.1093/oxfordhb/9780190917982.013.79">10.1093/oxfordhb/9780190917982.013.79</a></li>
 </ul>
 </section>
 </article>

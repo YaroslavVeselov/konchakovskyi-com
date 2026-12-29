@@ -32,7 +32,7 @@
  "image": "https://konchakovskyi.com/articles/how-often/recall-after-reading-or-writing.png",
  "inLanguage": "en",
  "datePublished": "2026-12-28T00:54:00+01:00",
- "dateModified": "2026-12-28T02:27:00+01:00",
+ "dateModified": "2026-12-29T17:09:01+01:00",
  "author": {
   "@type": "Person",
   "@id": "https://konchakovskyi.com/#person",
@@ -109,6 +109,9 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -193,7 +196,7 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <main>
 <header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <article>
-<h1>Before You Learn It, Ask How Often You Will Need It</h1>
+<h1><span>Before You Learn It,</span> <span>Ask How Often You Will Need It</span></h1>
 <div class="answer">
 <p class="lead"><span>If it is only a step on the way, take the answer.</span> <span>If it keeps coming back, learn how it works.</span></p>
 <p>Published <time datetime="2026-12-28T00:54:00+01:00">28 December 2026</time></p>
@@ -253,11 +256,11 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Henry L. Roediger III and Jeffrey D. Karpicke, <a href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf">Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</a>, 2006. Article in the journal Psychological Science, volume 17, issue 3, pages 249–255. DOI: <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">10.1111/j.1467-9280.2006.01693.x</a></li>
-<li>Nicholas C. Soderstrom and Robert A. Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/25910388/">Learning Versus Performance: An Integrative Review</a>, 2015. Article in the journal Perspectives on Psychological Science, volume 10, issue 2, pages 176–199. DOI: <a href="https://doi.org/10.1177/1745691615569000">10.1177/1745691615569000</a></li>
-<li>Ernest R. Hilgard, Robert P. Irvine and James E. Whipple, Rote Memorization, Understanding, and Transfer: An Extension of Katona's Card-Trick Experiments, 1953. Article in the Journal of Experimental Psychology, volume 46, issue 4, pages 288–292. DOI: <a href="https://doi.org/10.1037/h0062072">10.1037/h0062072</a></li>
-<li>Colin Camerer, George Loewenstein and Martin Weber, The Curse of Knowledge in Economic Settings: An Experimental Analysis, 1989. Article in the Journal of Political Economy, volume 97, issue 5, pages 1232–1254. DOI: <a href="https://doi.org/10.1086/261651">10.1086/261651</a></li>
-<li>Don Norman, The Design of Everyday Things, 2013. Book, revised and expanded edition, published by Basic Books. Chapter 3, pages 82–85.</li>
+<li>Henry L. Roediger III and Jeffrey D. Karpicke, <a href="https://learninglab.psych.purdue.edu/downloads/2006/2006_Roediger_Karpicke_PsychSci.pdf">Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention</a>, 2006. Article in the journal Psychological Science, volume&nbsp;17, issue&nbsp;3, pages&nbsp;249–255. DOI: <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">10.1111/j.1467-9280.2006.01693.x</a></li>
+<li>Nicholas C. Soderstrom and Robert A. Bjork, <a href="https://pubmed.ncbi.nlm.nih.gov/25910388/">Learning Versus Performance: An Integrative Review</a>, 2015. Article in the journal Perspectives on Psychological Science, volume&nbsp;10, issue&nbsp;2, pages&nbsp;176–199. DOI: <a href="https://doi.org/10.1177/1745691615569000">10.1177/1745691615569000</a></li>
+<li>Ernest R. Hilgard, Robert P. Irvine and James E. Whipple, Rote Memorization, Understanding, and Transfer: An Extension of Katona's Card-Trick Experiments, 1953. Article in the Journal of Experimental Psychology, volume&nbsp;46, issue&nbsp;4, pages&nbsp;288–292. DOI: <a href="https://doi.org/10.1037/h0062072">10.1037/h0062072</a></li>
+<li>Colin Camerer, George Loewenstein and Martin Weber, The Curse of Knowledge in Economic Settings: An Experimental Analysis, 1989. Article in the Journal of Political Economy, volume&nbsp;97, issue&nbsp;5, pages&nbsp;1232–1254. DOI: <a href="https://doi.org/10.1086/261651">10.1086/261651</a></li>
+<li>Don Norman, The Design of Everyday Things, 2013. Book, revised and expanded edition, published by Basic Books. Chapter&nbsp;3, Knowledge in the Head and in the World.</li>
 </ul>
 </section>
 </article>

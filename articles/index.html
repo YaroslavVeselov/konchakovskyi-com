@@ -102,8 +102,11 @@ main{font-kerning:none}
 .live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
-h2{color:var(--ink);font-size:1rem;font-weight:400}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 h2 a{text-decoration:none}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h2 a>span{display:inline-block;text-decoration:inherit}
+p{text-wrap:pretty}
 footer{margin-block-start:calc(2*var(--u))}
 /* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -144,17 +147,17 @@ footer{margin-block-start:calc(2*var(--u))}
 <article>
 <h1>Articles</h1>
 <ul class="list">
-<li><h2><a href="analogies/">When Your Work Has No Example, Look in Another Field</a></h2>
+<li><h2><a href="analogies/"><span>When Your Work Has No Example,</span> <span>Look in Another Field</span></a></h2>
 <p><span>My report had no example to follow, and the stones of a tea garden showed me the way.</span></p></li>
-<li><h2><a href="when-to-stop/">When the Check Passes, Close the Task</a></h2>
+<li><h2><a href="when-to-stop/"><span>When the Check Passes,</span> <span>Close the Task</span></a></h2>
 <p><span>There is always something left to refine. A task and the result you want from it give you a place to stop.</span></p></li>
-<li><h2><a href="first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></h2>
+<li><h2><a href="first-step/"><span>Instead of “Does That Make Sense?”,</span> <span>Ask for the First Step</span></a></h2>
 <p><span>A yes is easy to give. A first step can be compared with what I meant, and corrected early.</span></p></li>
-<li><h2><a href="how-often/">Before You Learn It, Ask How Often You Will Need It</a></h2>
+<li><h2><a href="how-often/"><span>Before You Learn It,</span> <span>Ask How Often You Will Need It</span></a></h2>
 <p><span>If it is only a step on the way, take the answer.</span> <span>If it keeps coming back, learn how it works.</span></p></li>
-<li><h2><a href="words-and-pictures/">Use Words for the Point and a Picture for the Links</a></h2>
+<li><h2><a href="words-and-pictures/"><span>Use Words for the Point</span> <span>and a Picture for the Links</span></a></h2>
 <p><span>Say each thing once, in the form that shows it best.</span></p></li>
-<li><h2><a href="four-things/">When a Message Holds Too Much, Put It into Groups</a></h2>
+<li><h2><a href="four-things/"><span>When a Message Holds Too Much,</span> <span>Put It into Groups</span></a></h2>
 <p><span>We hold about four things in mind at once.</span> <span>Groups make room for more.</span></p></li>
 </ul>
 </article>

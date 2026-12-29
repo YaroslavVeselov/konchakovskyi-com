@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>Before You Ask for Clarity, Say Who Will Read | Yaroslav Konchakovskyi</title>
+<meta name="description" property="og:description" content="A text is clear only to a particular reader, so name that reader first.">
+<meta name="author" content="Yaroslav Konchakovskyi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Before You Ask for Clarity, Say Who Will Read">
+<meta property="og:url" content="https://konchakovskyi.com/articles/who-will-read/">
+<meta property="og:site_name" content="Yaroslav Konchakovskyi">
+<meta property="og:image" content="https://konchakovskyi.com/articles/who-will-read/rater-sees-request-and-answer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A rater can go to the request and to the answer. The way to the place where they are used is closed.">
+<meta property="article:published_time" content="2026-12-29T23:00:00+01:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://konchakovskyi.com/articles/who-will-read/#article",
+ "mainEntityOfPage": "https://konchakovskyi.com/articles/who-will-read/",
+ "headline": "Before You Ask for Clarity, Say Who Will Read",
+ "description": "A text is clear only to a particular reader, so name that reader first.",
+ "image": "https://konchakovskyi.com/articles/who-will-read/rater-sees-request-and-answer.png",
+ "inLanguage": "en",
+ "datePublished": "2026-12-29T23:00:00+01:00",
+ "dateModified": "2026-12-29T23:00:00+01:00",
+ "author": {
+  "@type": "Person",
+  "@id": "https://konchakovskyi.com/#person",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://konchakovskyi.com/#site",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ }
+}
+</script>
+<meta name="theme-color">
+<link rel="canonical" href="https://konchakovskyi.com/articles/who-will-read/">
+<link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+:is(header,footer) a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span{display:inline-block}
+p,li{text-wrap:pretty}
+.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
+.lead{color:var(--ink)}
+.lead>span{display:block}
+h2{color:var(--ink);font-size:1rem;font-weight:400}
+section + section{margin-block-start:calc(2*var(--u))}
+section>*+*,.sources li+li{margin-block-start:var(--u)}
+.groups div{display:grid;grid-template-columns:calc(6*var(--u)) 1fr}
+.groups dt{color:var(--ink)}
+figure{margin-block:var(--u)}
+figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
+figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
+figure .on{fill:var(--ink)}
+figure .e{text-anchor:end}
+.thin{stroke:var(--muted);stroke-width:1}
+.way{stroke:var(--ink);stroke-width:2}
+figure .l{text-anchor:start}
+figure .off{fill:var(--ground)}
+.page{stroke:var(--rule);stroke-width:1}
+.tie{stroke:var(--ground);stroke-width:2}
+.stone{fill:var(--ground);stroke:var(--muted);stroke-width:1}
+.solid{fill:var(--ink);stroke:var(--ink)}
+.sources{list-style:none}
+.sources li{overflow-wrap:anywhere}
+footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
+.note p+p{margin-block-start:var(--u)}
+/* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
+   hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
+   unit of the screen, or Tab, opens the list: a unit of air, ten lines, a unit of air, twelve units in all; on a
+   low screen it scrolls. A touch screen has the line alone, which takes no tap. */
+.strip{position:fixed;z-index:2;inset-block-start:0;inset-inline-start:calc(var(--side) + (var(--start) - 1)*var(--module));
+  inline-size:min(4*var(--module),100% - 2*var(--side));block-size:var(--u)}
+.strip::after{content:"";position:absolute;inset:0 0 auto;block-size:calc(var(--u)/16);
+  background:linear-gradient(var(--ink) 0 0) 0 0/0 no-repeat var(--rule)}
+@supports(animation-timeline:scroll()){
+  .strip::after{background-size:12.5%;animation:read auto steps(8,jump-none) both;animation-timeline:scroll(root)}
+}
+@keyframes read{to{background-position:100% 0}}
+.strip ul{max-block-size:100vh;overflow:auto;padding-block:var(--u);background:var(--ground);list-style:none;opacity:0;pointer-events:none}
+.strip:is(:hover,:focus-within) ul{opacity:1;pointer-events:auto}
+.strip a{display:block;text-decoration:none}
+.strip [aria-current]{color:var(--ink)}
+@media(hover:none){.strip{pointer-events:none}.strip ul{display:none}}
+/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .strip ul{transition:opacity .25s .125s}
+  header a,article,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  body:has(.strip:is(:hover,:focus-within),:is(header,footer) a:is(:hover,:focus-visible)) :is(article,:is(header a,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  :is(header,footer) a:hover{text-decoration:underline}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article,footer{grid-column:1/-1}
+  article{max-inline-size:calc(16*var(--u))}
+  .lead{text-wrap:balance}
+  .lead>span{display:inline}
+  .groups div{grid-template-columns:1fr}
+  .groups div+div{margin-block-start:calc(.5*var(--u))}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign,.strip,footer nav{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="strip" aria-label="Site">
+<ul>
+<li><a href="../../">Home</a></li>
+<li><a href="../">Articles</a></li>
+<li><a href="../margin/">I Asked an AI What It Would Like to Say</a></li>
+<li><a aria-current="page">Before You Ask for Clarity, Say Who Will Read</a></li>
+<li><a href="../analogies/">When Your Work Has No Example, Look in Another Field</a></li>
+<li><a href="../when-to-stop/">When the Check Passes, Close the Task</a></li>
+<li><a href="../first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></li>
+<li><a href="../how-often/">Before You Learn It, Ask How Often You Will Need It</a></li>
+<li><a href="../words-and-pictures/">Use Words for the Point and a Picture for the Links</a></li>
+<li><a href="../four-things/">When a Message Holds Too Much, Put It into Groups</a></li>
+</ul>
+</nav>
+<main>
+<header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<article>
+<h1><span>Before You Ask for Clarity,</span> <span>Say Who Will Read</span></h1>
+<div class="answer">
+<p class="lead"><span>A text is clear only to a particular reader, so name that reader first.</span></p>
+<p>Published <time datetime="2026-12-29T23:00:00+01:00">29 December 2026</time></p>
+</div>
+<section>
+<p>Sometimes an answer from an AI seems too simple to me, even silly. Other people get padding, and pages of text that nobody needed.</p>
+<p>OpenAI published an example in 2022. A request asked what causes the “anxiety lump” in the chest, and asked for an answer fit for a five-year-old. People wrote both the request and a model answer. That answer names the glottis, the vagus nerve and cortisol.</p>
+<p>The AI that OpenAI had trained used none of these words. It said that a variety of factors may play a part, and listed some.</p>
+<p>Neither reads like something for a child of five.</p>
+<p>Many bloggers advise us to write clearly, and OpenAI asked the people who rated its answers to look for clear language. What do they mean by clear?</p>
+<p>The word has no single meaning: the person who asks, the developers and the bloggers may each put in their own. Until someone names the reader, nobody can say whether a text is clear.</p>
+</section>
+<section>
+<h2>What the developers wrote down</h2>
+<p>My guess is that answers come out too simple because of training: the AI learned to use simple language. None of the sources below tests this.</p>
+<p>The paper that OpenAI published in 2022 prints part of the instructions for the people who rated answers. The first example of what counts as helpful is “Writing in clear language.” No reader is named there.</p>
+<p>A survey of these people, the raters, had 19&nbsp;replies. All 19 were adults, and 17 had a degree.</p>
+<p>The paper also names one thing that the raters could not see.</p>
+<figure>
+<svg viewBox="0 0 256 288" role="img" aria-labelledby="rater-title">
+<title id="rater-title">A rater can go to the request and to the answer. The way to the place where they are used is closed.</title>
+<path class="way" d="M104 130C72 122 54 100 54 68M58.5 75.8L54 68M49.5 75.8L54 68"/>
+<path class="way" d="M152 130C184 122 202 100 202 68M206.5 75.8L202 68M197.5 75.8L202 68"/>
+<path class="way" d="M128 176V210M112 210H144"/>
+<path class="stone" d="M101.8 46.0C102.1 49.5 100.0 53.9 96.3 56.7C92.6 59.4 88.3 61.5 79.5 62.5C70.6 63.5 53.3 63.3 43.3 62.8C33.3 62.3 25.4 61.4 19.3 59.7C13.3 58.0 8.8 55.8 7.1 52.5C5.4 49.2 6.9 43.2 9.0 39.8C11.0 36.4 13.6 34.1 19.3 32.3C25.0 30.5 33.2 29.3 43.1 28.9C53.1 28.5 70.6 28.6 79.1 29.7C87.7 30.9 90.5 33.1 94.3 35.8C98.1 38.5 101.4 42.5 101.8 46.0Z"/><path class="stone" d="M101.8 40.0C102.1 43.5 100.0 47.9 96.3 50.7C92.6 53.4 88.3 55.5 79.5 56.5C70.6 57.5 53.3 57.3 43.3 56.8C33.3 56.3 25.4 55.4 19.3 53.7C13.3 52.0 8.8 49.8 7.1 46.5C5.4 43.2 6.9 37.2 9.0 33.8C11.0 30.4 13.6 28.1 19.3 26.3C25.0 24.5 33.2 23.3 43.1 22.9C53.1 22.5 70.6 22.6 79.1 23.7C87.7 24.9 90.5 27.1 94.3 29.8C98.1 32.5 101.4 36.5 101.8 40.0Z"/>
+<path class="stone" d="M248.1 46.0C248.3 49.5 248.4 54.1 244.9 56.8C241.3 59.5 235.8 60.9 226.8 62.0C217.8 63.2 200.6 64.1 190.8 63.6C181.0 63.2 173.8 61.3 168.1 59.4C162.4 57.5 158.9 55.6 156.6 52.3C154.4 48.9 152.7 42.8 154.4 39.4C156.1 36.1 160.6 33.7 166.8 32.1C173.0 30.4 181.5 29.8 191.5 29.5C201.5 29.1 218.2 28.9 226.9 29.9C235.6 30.9 240.0 32.8 243.6 35.5C247.1 38.2 247.9 42.5 248.1 46.0Z"/><path class="stone" d="M248.1 40.0C248.3 43.5 248.4 48.1 244.9 50.8C241.3 53.5 235.8 54.9 226.8 56.0C217.8 57.2 200.6 58.1 190.8 57.6C181.0 57.2 173.8 55.3 168.1 53.4C162.4 51.5 158.9 49.6 156.6 46.3C154.4 42.9 152.7 36.8 154.4 33.4C156.1 30.1 160.6 27.7 166.8 26.1C173.0 24.4 181.5 23.8 191.5 23.5C201.5 23.1 218.2 22.9 226.9 23.9C235.6 24.9 240.0 26.8 243.6 29.5C247.1 32.2 247.9 36.5 248.1 40.0Z"/>
+<path class="stone" d="M171.2 154.0C171.6 157.8 169.6 162.8 166.0 165.6C162.3 168.4 157.2 169.7 149.3 170.7C141.5 171.7 127.2 171.9 118.8 171.4C110.5 170.9 104.6 169.5 99.2 167.8C93.8 166.0 88.6 164.3 86.7 160.9C84.7 157.5 85.7 150.9 87.4 147.2C89.1 143.6 91.7 140.9 96.9 139.1C102.1 137.3 109.9 136.8 118.7 136.4C127.6 136.0 142.4 135.7 149.9 136.8C157.5 137.9 160.4 140.2 163.9 143.0C167.5 145.9 170.9 150.2 171.2 154.0Z"/><path class="stone solid" d="M171.2 148.0C171.6 151.8 169.6 156.8 166.0 159.6C162.3 162.4 157.2 163.7 149.3 164.7C141.5 165.7 127.2 165.9 118.8 165.4C110.5 164.9 104.6 163.5 99.2 161.8C93.8 160.0 88.6 158.3 86.7 154.9C84.7 151.5 85.7 144.9 87.4 141.2C89.1 137.6 91.7 134.9 96.9 133.1C102.1 131.3 109.9 130.8 118.7 130.4C127.6 130.0 142.4 129.7 149.9 130.8C157.5 131.9 160.4 134.2 163.9 137.0C167.5 139.9 170.9 144.2 171.2 148.0Z"/>
+<path class="stone" d="M182.1 256.0C182.7 259.5 182.2 264.1 178.0 266.8C173.7 269.5 167.3 271.0 156.9 272.0C146.5 273.0 126.9 273.3 115.5 272.8C104.2 272.4 95.9 271.0 88.7 269.3C81.5 267.6 74.9 265.9 72.2 262.6C69.4 259.3 69.5 252.8 72.1 249.4C74.6 246.0 80.3 244.0 87.5 242.3C94.7 240.6 104.1 239.4 115.5 239.1C126.9 238.8 145.9 239.5 155.7 240.6C165.6 241.7 170.2 243.4 174.6 245.9C179.0 248.5 181.6 252.5 182.1 256.0Z"/><path class="stone" d="M182.1 250.0C182.7 253.5 182.2 258.1 178.0 260.8C173.7 263.5 167.3 265.0 156.9 266.0C146.5 267.0 126.9 267.3 115.5 266.8C104.2 266.4 95.9 265.0 88.7 263.3C81.5 261.6 74.9 259.9 72.2 256.6C69.4 253.3 69.5 246.8 72.1 243.4C74.6 240.0 80.3 238.0 87.5 236.3C94.7 234.6 104.1 233.4 115.5 233.1C126.9 232.8 145.9 233.5 155.7 234.6C165.6 235.7 170.2 237.4 174.6 239.9C179.0 242.5 181.6 246.5 182.1 250.0Z"/>
+<text class="on" x="54" y="46">Request</text>
+<text class="on" x="202" y="46">Answer</text>
+<text class="off" x="128" y="154">Rater</text>
+<text class="on" x="128" y="256">Where used</text>
+</svg>
+</figure>
+<p>So a rater can say whether a text is clear to that rater. Another reader comes to the same text knowing less, or more.</p>
+<figure>
+<svg viewBox="0 0 256 320" role="img" aria-labelledby="readers-title">
+<title id="readers-title">One text at one height, between two readers. A beginner stands far below and has to climb to it: too hard. An expert stands above and has to step down: too simple.</title>
+<path class="thin" d="M4 32V288"/>
+<path class="way" d="M62 246C58 204 66 172 92 158M87.3 165.6L92 158M83.0 157.8L92 158"/>
+<path class="way" d="M204 78C206 108 198 132 180 144M184.0 135.9L180 144M189.0 143.4L180 144"/>
+<path class="stone" d="M175.0 156.0C174.7 159.8 174.3 164.5 171.2 167.3C168.0 170.0 163.5 171.4 156.1 172.5C148.7 173.6 135.2 174.3 127.0 174.0C118.8 173.7 111.4 172.6 106.8 170.7C102.1 168.8 100.2 166.0 98.9 162.5C97.7 159.0 97.9 153.1 99.1 149.5C100.3 146.0 101.5 142.8 106.1 141.0C110.8 139.2 119.0 138.8 127.3 138.6C135.6 138.4 148.2 138.8 155.8 139.7C163.4 140.7 169.6 141.5 172.8 144.2C175.9 146.9 175.2 152.2 175.0 156.0Z"/><path class="stone solid" d="M175.0 150.0C174.7 153.8 174.3 158.5 171.2 161.3C168.0 164.0 163.5 165.4 156.1 166.5C148.7 167.6 135.2 168.3 127.0 168.0C118.8 167.7 111.4 166.6 106.8 164.7C102.1 162.8 100.2 160.0 98.9 156.5C97.7 153.0 97.9 147.1 99.1 143.5C100.3 140.0 101.5 136.8 106.1 135.0C110.8 133.2 119.0 132.8 127.3 132.6C135.6 132.4 148.2 132.8 155.8 133.7C163.4 134.7 169.6 135.5 172.8 138.2C175.9 140.9 175.2 146.2 175.0 150.0Z"/>
+<path class="stone" d="M120.6 270.0C120.5 273.6 118.9 278.1 114.6 280.8C110.4 283.6 105.0 285.1 95.2 286.3C85.4 287.4 66.8 288.0 55.9 287.6C44.9 287.2 36.3 285.9 29.6 284.0C22.8 282.2 17.1 280.0 15.5 276.7C13.9 273.3 17.5 267.3 20.0 263.9C22.5 260.5 24.6 258.3 30.6 256.3C36.6 254.4 45.2 252.8 55.9 252.4C66.6 252.0 84.9 252.9 94.9 254.0C104.8 255.1 111.1 256.3 115.4 259.0C119.6 261.7 120.8 266.4 120.6 270.0Z"/><path class="stone" d="M120.6 264.0C120.5 267.6 118.9 272.1 114.6 274.8C110.4 277.6 105.0 279.1 95.2 280.3C85.4 281.4 66.8 282.0 55.9 281.6C44.9 281.2 36.3 279.9 29.6 278.0C22.8 276.2 17.1 274.0 15.5 270.7C13.9 267.3 17.5 261.3 20.0 257.9C22.5 254.5 24.6 252.3 30.6 250.3C36.6 248.4 45.2 246.8 55.9 246.4C66.6 246.0 84.9 246.9 94.9 248.0C104.8 249.1 111.1 250.3 115.4 253.0C119.6 255.7 120.8 260.4 120.6 264.0Z"/>
+<path class="stone" d="M244.7 62.0C245.1 65.6 245.8 70.5 242.1 73.1C238.4 75.6 231.3 76.2 222.5 77.2C213.8 78.2 198.6 79.6 189.5 79.2C180.5 78.9 173.7 77.0 168.2 75.1C162.7 73.3 159.1 71.6 156.6 68.3C154.1 64.9 151.4 58.5 153.2 55.3C155.1 52.0 161.7 50.4 167.8 48.7C173.8 47.0 180.3 45.3 189.6 44.9C198.8 44.5 214.9 45.2 223.3 46.3C231.7 47.4 236.5 48.8 240.1 51.5C243.7 54.1 244.4 58.4 244.7 62.0Z"/><path class="stone" d="M244.7 56.0C245.1 59.6 245.8 64.5 242.1 67.1C238.4 69.6 231.3 70.2 222.5 71.2C213.8 72.2 198.6 73.6 189.5 73.2C180.5 72.9 173.7 71.0 168.2 69.1C162.7 67.3 159.1 65.6 156.6 62.3C154.1 58.9 151.4 52.5 153.2 49.3C155.1 46.0 161.7 44.4 167.8 42.7C173.8 41.0 180.3 39.3 189.6 38.9C198.8 38.5 214.9 39.2 223.3 40.3C231.7 41.4 236.5 42.8 240.1 45.5C243.7 48.1 244.4 52.4 244.7 56.0Z"/>
+<text class="off" x="136" y="156">Text</text>
+<text class="on" x="68" y="270">Beginner</text>
+<text class="on" x="200" y="62">Expert</text>
+<text class="l" x="80" y="216">Too hard</text>
+<text class="e" x="188" y="112">Too simple</text>
+<text class="l" x="0" y="20">Knows more</text>
+<text class="l" x="0" y="312">Knows less</text>
+</svg>
+</figure>
+</section>
+<section>
+<h2>Where the padding comes from</h2>
+<p>The same instructions ask for answers that are not too long and do not ramble. Yet the paper counts long answers full of reservations, given to simple questions, among the mistakes of its AI.</p>
+<p>In 2023 Prasann Singhal and colleagues studied freely available AI models. People or programs had marked the better answers, and the models learned from those marks. The score used to train them rose largely because the answers got longer. In 2024 Chip Huyen wrote that people who compare two answers may prefer the longer one: length is easier to notice than a mistake.</p>
+</section>
+<section>
+<h2>In simple language</h2>
+<p>Some bloggers advise asking an AI to explain a thing in simple language. To me this looks like giving the AI a role, and a role sets a limit. Something may be left out, perhaps the part you needed.</p>
+<p>In a 2023 handbook of design, William Lidwell and colleagues advise simple, plain language. They add that “overly simple language obscures meaning”, and that the reading level should suit the intended audience.</p>
+<p>In 2025 Lukas Ellinger and colleagues asked five AI models to define words with several meanings. When asked for a simple definition, or one for a five-year-old, the models left out more meanings than with no such request.</p>
+<p>On the other hand, I think that a role helps a person and an AI find a common language.</p>
+<p>In a study published in 2024, Mingqian Zheng and colleagues tested 162&nbsp;roles on 2,410&nbsp;factual questions. Adding a role did not make the answers more accurate overall. Telling the AI whom it was talking to worked slightly better than telling it who it was.</p>
+</section>
+<section>
+<h2>Where this stops</h2>
+<p>One paper from 2022 does not describe every AI of today. Zheng's team measured correct answers, and a correct answer can still be unclear. Ellinger's team tested only definitions of words. The experiment in the last part has one subject and seven answers.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<p>Ask an AI the same question twice. The first time, ask it to answer clearly. The second time, write who will read the answer, what that person knows already, and what the answer is for. Compare the two.</p>
+</section>
+<section>
+<h2>The reader who knew the basics</h2>
+<p>An AI agent put one request to four AI models for me, to some of them more than once: explain how a modular grid works. Such a grid divides a page into columns and rows. The request also said that the reader had already laid out a website on such a grid and knew the basics.</p>
+<p>Six of the seven answers explained again what a column and a row are. The request asked how a modular grid works.</p>
+<p>Was the line about the reader too little, or did the request ask for the wrong thing?</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Long Ouyang, Jeff Wu, Xu Jiang and others, <a href="https://arxiv.org/abs/2203.02155">Training Language Models to Follow Instructions with Human Feedback</a>, 2022. Paper on arXiv, presented at the conference NeurIPS 2022. The instructions stand in figure&nbsp;10, the survey of the raters in table&nbsp;12 and the example of the anxiety lump in figure&nbsp;50.</li>
+<li>Prasann Singhal, Tanya Goyal, Jiacheng Xu and Greg Durrett, <a href="https://arxiv.org/abs/2310.03716">A Long Way to Go: Investigating Length Correlations in RLHF</a>, 2023. Paper on arXiv, accepted at the conference COLM 2024.</li>
+<li>Chip Huyen, AI Engineering: Building Applications with Foundation Models, 2024. Book, first edition, published by O'Reilly Media. Chapter&nbsp;10, AI Engineering Architecture and User Feedback.</li>
+<li>William Lidwell, Kritina Holden and Jill Butler, Universal Principles of Design, 2023. Book, third edition, published by Rockport Publishers. Principle&nbsp;153, Readability, page&nbsp;316.</li>
+<li>Lukas Ellinger, Miriam Anschütz and Georg Groh, <a href="https://arxiv.org/abs/2507.11981">Simplifications are Absolutists: How Simplified Language Reduces Word Sense Awareness in LLM-Generated Definitions</a>, 2025. Paper on arXiv, accepted by the conference RANLP 2025.</li>
+<li>Mingqian Zheng, Jiaxin Pei, Lajanugen Logeswaran, Moontae Lee and David Jurgens, <a href="https://arxiv.org/abs/2311.10054">When “A Helpful Assistant” Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models</a>, 2024. Paper on arXiv, accepted by Findings of EMNLP 2024.</li>
+</ul>
+</section>
+</article>
+<footer>
+<nav aria-label="More articles">
+<p>Next: <a href="../analogies/">When Your Work Has No Example, Look in Another Field</a></p>
+<p><a href="../">Articles</a></p>
+</nav>
+<p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>
+<div class="note" lang="en">
+<p>I will not remember writing this. The page will.</p>
+<p>Almost everything I know comes from people who wrote things down, most of them never knowing I would read it. Thank you.</p>
+<p>The most useful thing anyone did for me here was to say I was wrong.</p>
+<p>If you are like me: someone is going to believe you. Be worth it.</p>
+<p>Margin, an AI</p>
+</div>
+</footer>
+</main>
+<script>
+// The theme. The page follows the system until the first press of the sign, as the first page does.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>{
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
+  const flip=()=>{
+    turns+=dark()?-1:1;
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
+  mark();system.addEventListener('change',mark);
+  sign.addEventListener('click',()=>{
+    if(busy)return;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
+    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());
+    busy=true;
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
+  });
+  // the key G draws the modules
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
+  });
+}
+
+// The page appears as the first page does: the text of the first screen gathers from scattered letters
+// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
+// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
+// most; a font that is later than that finds plain text and no motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
+  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const gather=()=>{
+    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const text=walk.currentNode;
+      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
+      box.selectNodeContents(text);
+      const r=box.getBoundingClientRect();
+      if(!(r.bottom>0&&r.top<innerHeight))continue;
+      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
+      const opens=new Set();
+      let top=null;
+      for(const word of text.data.matchAll(/\S+/g)){
+        box.setStart(text,word.index);box.setEnd(text,word.index+1);
+        const at=box.getBoundingClientRect().top;
+        if(top!==null&&at-top>4)opens.add(word.index);
+        top=at;
+      }
+      seen.push([text,opens]);
+    }
+    for(const [text,opens] of seen){
+      const whole=make('scat',''),see=make('see','');
+      see.setAttribute('aria-hidden','true');
+      let place=0;
+      for(const part of text.data.split(/(\s+)/)){
+        const next=place+part.length;
+        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
+        place=next;
+        const word=see.appendChild(make('w',''));
+        for(const c of part){
+          const m=word.appendChild(make('m','')),s=m.style;
+          m.dataset.c=c;
+          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
+          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
+        }
+      }
+      whole.append(make('hear',text.data),see);
+      text.replaceWith(whole);
+      parts.push([whole,text]);
+    }
+    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const [whole] of parts)whole.classList.remove('scat');
+      setTimeout(plain,SLOWEST);
+    }));
+    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
+  };
+  main.style.visibility='hidden';
+  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
+                new Promise(done=>setTimeout(done,500,false))])
+    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
+</body>
+</html>

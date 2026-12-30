@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
+     and loads its own font and icons; a change of the script needs the new hash here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<title>When a Tool Changes Itself, Count What You Had to Learn | Yaroslav Konchakovskyi</title>
+<meta name="description" property="og:description" content="When a tool that I had set up changed without asking, I paid in time and in skills I had not chosen.">
+<meta name="author" content="Yaroslav Konchakovskyi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When a Tool Changes Itself, Count What You Had to Learn">
+<meta property="og:url" content="https://konchakovskyi.com/articles/tool-changes-itself/">
+<meta property="og:site_name" content="Yaroslav Konchakovskyi">
+<meta property="og:image" content="https://konchakovskyi.com/articles/tool-changes-itself/private-door-do-not-disturb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A door marked Private, with a small tag on its handle: Do not disturb. Copilot knocks, a new feature hurries up and knocks too, and Edge squeezes in past the edge of the door.">
+<meta property="article:published_time" content="2026-12-30T14:14:00+01:00">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "@id": "https://konchakovskyi.com/articles/tool-changes-itself/#article",
+ "mainEntityOfPage": "https://konchakovskyi.com/articles/tool-changes-itself/",
+ "headline": "When a Tool Changes Itself, Count What You Had to Learn",
+ "description": "When a tool that I had set up changed without asking, I paid in time and in skills I had not chosen.",
+ "image": "https://konchakovskyi.com/articles/tool-changes-itself/private-door-do-not-disturb.png",
+ "inLanguage": "en",
+ "datePublished": "2026-12-30T14:14:00+01:00",
+ "dateModified": "2026-12-30T14:14:00+01:00",
+ "author": {
+  "@type": "Person",
+  "@id": "https://konchakovskyi.com/#person",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ },
+ "isPartOf": {
+  "@type": "WebSite",
+  "@id": "https://konchakovskyi.com/#site",
+  "name": "Yaroslav Konchakovskyi",
+  "url": "https://konchakovskyi.com/"
+ }
+}
+</script>
+<meta name="theme-color">
+<link rel="canonical" href="https://konchakovskyi.com/articles/tool-changes-itself/">
+<link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+:is(header,footer) a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h1>span,nav p span{display:inline-block}
+p,li{text-wrap:pretty}
+.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
+.lead{color:var(--ink)}
+.lead>span{display:block}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
+section + section{margin-block-start:calc(2*var(--u))}
+section>*+*,.sources li+li{margin-block-start:var(--u)}
+.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
+.groups dt{color:var(--ink)}
+figure{margin-block:var(--u)}
+figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
+figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
+figure .on{fill:var(--ink)}
+figure .e{text-anchor:end}
+.thin{stroke:var(--muted);stroke-width:1}
+.way{stroke:var(--ink);stroke-width:2}
+figure .l{text-anchor:start}
+figure .off{fill:var(--ground)}
+.page{stroke:var(--rule);stroke-width:1}
+.tie{stroke:var(--ground);stroke-width:2}
+.stone{fill:var(--ground);stroke:var(--muted);stroke-width:1}
+.solid{fill:var(--ink);stroke:var(--ink)}
+.hole{fill:var(--ground)}
+.lever{fill:var(--ground);stroke:var(--ink);stroke-width:2}
+.sources{list-style:none}
+.sources li{overflow-wrap:anywhere}
+footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
+.note p+p{margin-block-start:var(--u)}
+/* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
+   hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
+   unit of the screen, or Tab, opens the list: a unit of air, eleven lines, a unit of air, thirteen units in all; on a
+   low screen it scrolls. A touch screen has the line alone, which takes no tap. */
+.strip{position:fixed;z-index:2;inset-block-start:0;inset-inline-start:calc(var(--side) + (var(--start) - 1)*var(--module));
+  inline-size:min(4*var(--module),100% - 2*var(--side));block-size:var(--u)}
+.strip::after{content:"";position:absolute;inset:0 0 auto;block-size:calc(var(--u)/16);
+  background:linear-gradient(var(--ink) 0 0) 0 0/0 no-repeat var(--rule)}
+@supports(animation-timeline:scroll()){
+  .strip::after{background-size:12.5%;animation:read auto steps(8,jump-none) both;animation-timeline:scroll(root)}
+}
+@keyframes read{to{background-position:100% 0}}
+.strip ul{max-block-size:100vh;overflow:auto;padding-block:var(--u);background:var(--ground);list-style:none;opacity:0;pointer-events:none}
+.strip:is(:hover,:focus-within) ul{opacity:1;pointer-events:auto}
+.strip a{display:block;text-decoration:none}
+.strip [aria-current]{color:var(--ink)}
+@media(hover:none){.strip{pointer-events:none}.strip ul{display:none}}
+/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .strip ul{transition:opacity .25s .125s}
+  header a,article,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  body:has(.strip:is(:hover,:focus-within),:is(header,footer) a:is(:hover,:focus-visible)) :is(article,:is(header a,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  :is(header,footer) a:hover{text-decoration:underline}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article,footer{grid-column:1/-1}
+  article{max-inline-size:calc(16*var(--u))}
+  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
+  .lead{text-wrap:balance}
+  .groups div{grid-template-columns:1fr}
+  .groups div+div{margin-block-start:var(--u)}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign,.strip,footer nav{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="strip" aria-label="Site">
+<ul>
+<li><a href="../../">Home</a></li>
+<li><a href="../">Articles</a></li>
+<li><a aria-current="page">When a Tool Changes Itself, Count What You Had to Learn</a></li>
+<li><a href="../margin/">I Asked an AI What It Would Like to Say</a></li>
+<li><a href="../who-will-read/">Before You Ask for Clarity, Say Who Will Read</a></li>
+<li><a href="../analogies/">When Your Work Has No Example, Look in Another Field</a></li>
+<li><a href="../when-to-stop/">When the Check Passes, Close the Task</a></li>
+<li><a href="../first-step/">Instead of “Does That Make Sense?”, Ask for the First Step</a></li>
+<li><a href="../how-often/">Before You Learn It, Ask How Often You Will Need It</a></li>
+<li><a href="../words-and-pictures/">Use Words for the Point and a Picture for the Links</a></li>
+<li><a href="../four-things/">When a Message Holds Too Much, Put It into Groups</a></li>
+</ul>
+</nav>
+<main>
+<header><a href="../">Articles</a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<article>
+<h1><span>When a&nbsp;Tool Changes Itself,</span> <span>Count What&nbsp;You Had to&nbsp;Learn</span></h1>
+<div class="answer">
+<p class="lead"><span>When a&nbsp;tool that I&nbsp;had&nbsp;set&nbsp;up changed without asking, I&nbsp;paid in&nbsp;time and in&nbsp;skills I&nbsp;had&nbsp;not chosen.</span></p>
+<p>Published <time datetime="2026-12-30T14:14:00+01:00">30 December 2026</time></p>
+</div>
+<section>
+<p>My&nbsp;mail program is the&nbsp;classic Outlook. It already had a&nbsp;button for&nbsp;Copilot, the&nbsp;AI assistant of&nbsp;Microsoft, which&nbsp;can summarise a&nbsp;message. Then a&nbsp;second, large button appeared beside the&nbsp;address of&nbsp;the&nbsp;sender: Summarize. I&nbsp;wanted to&nbsp;see who&nbsp;wrote and&nbsp;who&nbsp;was in&nbsp;copy, and&nbsp;the&nbsp;button pulled my&nbsp;eye first.</p>
+<p>I&nbsp;had seen no&nbsp;notice, and&nbsp;nobody had asked me. I&nbsp;did&nbsp;not&nbsp;know how&nbsp;to&nbsp;remove it. I&nbsp;asked an&nbsp;AI to&nbsp;find a&nbsp;way, or&nbsp;to&nbsp;do it. A&nbsp;couple of&nbsp;minutes later both buttons were gone.</p>
+<p>It&nbsp;may look like a&nbsp;small thing. To&nbsp;me it&nbsp;was an&nbsp;intrusion into&nbsp;a&nbsp;working place that&nbsp;I&nbsp;had set up. The&nbsp;size of&nbsp;the&nbsp;button does&nbsp;not&nbsp;explain that.</p>
+<p>Each&nbsp;time something like this&nbsp;happens, the&nbsp;change costs me time, and&nbsp;it makes me learn something. These&nbsp;are&nbsp;not the&nbsp;skills that&nbsp;I&nbsp;needed or&nbsp;wanted to&nbsp;learn.</p>
+<p>Mine is a&nbsp;work account on&nbsp;a&nbsp;business subscription. In&nbsp;July 2025 Microsoft announced such a&nbsp;button to&nbsp;administrators, who&nbsp;could manage it, as&nbsp;“on&nbsp;by&nbsp;default for&nbsp;eligible users”. I&nbsp;am not an&nbsp;administrator: the&nbsp;admin centre of&nbsp;Microsoft 365&nbsp;tells me that&nbsp;my&nbsp;account has no&nbsp;permission to&nbsp;manage it. So&nbsp;the&nbsp;notice did&nbsp;not&nbsp;reach me.</p>
+<p>I&nbsp;am grateful to&nbsp;the&nbsp;people who&nbsp;make these&nbsp;products, and&nbsp;I&nbsp;still use them, though fewer than&nbsp;before.</p>
+<p>Two&nbsp;ways to&nbsp;the&nbsp;same summary stood almost in&nbsp;one&nbsp;place. One&nbsp;gives it in&nbsp;one&nbsp;click, for&nbsp;long threads; the&nbsp;other opens the&nbsp;assistant. To&nbsp;me that&nbsp;is a&nbsp;sign of&nbsp;a&nbsp;design that&nbsp;was&nbsp;not&nbsp;thought through, or&nbsp;of&nbsp;a&nbsp;product pushed on&nbsp;its&nbsp;user.</p>
+<p>I&nbsp;once removed the&nbsp;Edge browser and&nbsp;moved to&nbsp;another. Later&nbsp;Edge was on&nbsp;my&nbsp;laptop again, with&nbsp;no&nbsp;question and&nbsp;no&nbsp;notice. I&nbsp;do&nbsp;not&nbsp;know after&nbsp;what&nbsp;event. I&nbsp;removed it several times. In&nbsp;December 2026 I&nbsp;removed it through&nbsp;the&nbsp;settings of&nbsp;Windows, and&nbsp;it&nbsp;has&nbsp;not&nbsp;come back.</p>
+<p>In&nbsp;the&nbsp;comedy series Space&nbsp;Force, season 2, episode 7, a&nbsp;system starts an&nbsp;automatic update that&nbsp;will take 49&nbsp;minutes. The&nbsp;character of&nbsp;John&nbsp;Malkovich shouts two&nbsp;words, and&nbsp;the&nbsp;second is Microsoft. I&nbsp;felt better, because I&nbsp;was&nbsp;not&nbsp;alone.</p>
+<figure>
+<svg viewBox="0 0 256 352" role="img" aria-labelledby="door-title">
+<title id="door-title">A door marked Private, with a small tag on its handle: Do not disturb. Copilot knocks, a new feature hurries up and knocks too, and Edge squeezes in past the edge of the door.</title>
+<path class="thin" d="M0 340H256"/>
+<path class="thin" d="M112 340V12H250V340"/>
+<rect class="stone" x="56" y="310" width="74" height="28" rx="14"/>
+<text x="87" y="329">Edge</text>
+<path class="thin" d="M38 318H50M32 324H50M38 330H50"/>
+<path class="stone" d="M118 340V18H244V340Z"/>
+<path class="thin" d="M136 34H226V134H136ZM136 290H226V322H136Z"/>
+<text x="181" y="90">Private</text>
+<rect class="stone" x="125" y="162" width="12" height="50" rx="4"/>
+<path class="thin" d="M131 199a2 2 0 1 0 0.1 0M131 203V207"/>
+<path class="stone solid" d="M138 190A17 17 0 0 1 172 190V236A4 4 0 0 1 168 240H142A4 4 0 0 1 138 236Z"/>
+<circle class="hole" cx="155" cy="187" r="7"/>
+<path class="lever" d="M130 178L156 182A4.5 4.5 0 0 1 156 191L130 190A6 6 0 0 1 130 178Z"/>
+<text class="on l" x="178" y="208">Do not</text>
+<text class="on l" x="178" y="228">disturb</text>
+<rect class="stone" x="16" y="172" width="78" height="28" rx="14"/>
+<text x="55" y="191">Copilot</text>
+<path class="thin" d="M99 179Q103 186 99 193M104 176Q109 186 104 196"/>
+<rect class="stone" x="30" y="70" width="62" height="28" rx="14"/>
+<text x="61" y="89">New!</text>
+<path class="thin" d="M97 77Q101 84 97 91M102 74Q107 84 102 94"/>
+<path class="thin" d="M12 78H24M6 84H24M12 90H24"/>
+</svg>
+</figure>
+</section>
+<section>
+<h2>What&nbsp;a&nbsp;book on&nbsp;design says</h2>
+<p>In&nbsp;2007 Alan&nbsp;Cooper and&nbsp;colleagues wrote that&nbsp;considerate software defers to&nbsp;its&nbsp;user. Their&nbsp;example is a&nbsp;restaurant host who&nbsp;shows us to&nbsp;a&nbsp;table: “we&nbsp;consider his&nbsp;choice of&nbsp;table to&nbsp;be a&nbsp;suggestion, not&nbsp;an&nbsp;order.” If&nbsp;we&nbsp;ask for&nbsp;another table in&nbsp;an&nbsp;otherwise empty restaurant, they&nbsp;add, we&nbsp;expect to&nbsp;get it.</p>
+<p>To&nbsp;me the&nbsp;button came unasked. But&nbsp;it&nbsp;could be refused: File, Info, Copilot&nbsp;Settings, and&nbsp;there the&nbsp;switch “Turn on&nbsp;Copilot”, set to&nbsp;off. My&nbsp;own rights were enough for&nbsp;that. Without&nbsp;them I&nbsp;would have had to&nbsp;ask someone and&nbsp;wait.</p>
+</section>
+<section>
+<h2>The&nbsp;requests that&nbsp;were kept</h2>
+<p>Earlier I&nbsp;had pressed the&nbsp;button for&nbsp;Copilot a&nbsp;few times, to&nbsp;summarise long chains of&nbsp;mail. Some&nbsp;time later I&nbsp;came across a&nbsp;place where&nbsp;my&nbsp;requests and&nbsp;the&nbsp;answers were kept. Microsoft describes this&nbsp;history on&nbsp;its&nbsp;help pages, and&nbsp;says that&nbsp;it&nbsp;is encrypted, not&nbsp;used to&nbsp;train foundation models, and&nbsp;that&nbsp;users can delete it. I&nbsp;had&nbsp;not&nbsp;known of&nbsp;it.</p>
+<p>I&nbsp;did&nbsp;not&nbsp;like that&nbsp;such data are collected. I&nbsp;deleted them all, but&nbsp;I&nbsp;had to&nbsp;go to&nbsp;other sites and&nbsp;find my&nbsp;way through&nbsp;logins and&nbsp;passwords.</p>
+</section>
+<section>
+<h2>An&nbsp;account at&nbsp;the&nbsp;door</h2>
+<p>One&nbsp;more case of&nbsp;my&nbsp;own is&nbsp;not about&nbsp;a&nbsp;button. Microsoft writes that&nbsp;Windows 11&nbsp;Home, and&nbsp;Pro for&nbsp;personal use, “require internet connectivity and&nbsp;a&nbsp;Microsoft account during initial device setup”. I&nbsp;met this when&nbsp;I&nbsp;installed Windows 11. I&nbsp;went round it, and&nbsp;I&nbsp;learned how&nbsp;as&nbsp;I&nbsp;went.</p>
+<p>Others used ways around it. In&nbsp;test builds of&nbsp;2025 Microsoft removed such ways, first “to&nbsp;enhance security and&nbsp;user experience”, later because they&nbsp;“inadvertently skip critical setup screens”. I&nbsp;have&nbsp;not&nbsp;checked whether&nbsp;the&nbsp;released Windows followed.</p>
+<p>To&nbsp;me, a&nbsp;person who&nbsp;only wants to&nbsp;install the&nbsp;system is led straight into&nbsp;an&nbsp;account that he&nbsp;may&nbsp;not&nbsp;want. I&nbsp;think an&nbsp;ordinary user will&nbsp;not&nbsp;be able to&nbsp;install it without a&nbsp;connection. Ways round exist, as&nbsp;far as&nbsp;I&nbsp;know, but&nbsp;one&nbsp;has to&nbsp;look for&nbsp;them.</p>
+</section>
+<section>
+<h2>Where&nbsp;this&nbsp;stops</h2>
+<p>These&nbsp;are the&nbsp;cases of&nbsp;one&nbsp;user, though others report similar things. A&nbsp;2024 question on&nbsp;Microsoft's own site, about&nbsp;the&nbsp;“Summary by&nbsp;Copilot” banner in&nbsp;the&nbsp;new Outlook, drew 186&nbsp;replies. By&nbsp;June 2025 Microsoft had added a&nbsp;switch there that&nbsp;turns Copilot off.</p>
+</section>
+<section>
+<h2>Try it</h2>
+<p>Write down three&nbsp;things that&nbsp;you learned about&nbsp;your&nbsp;computer this&nbsp;year. Mark the&nbsp;ones that&nbsp;you chose to&nbsp;learn.</p>
+</section>
+<section>
+<h2>The&nbsp;settings that&nbsp;come back</h2>
+<p>Some&nbsp;time ago Windows gave me a&nbsp;keyboard layout with&nbsp;my&nbsp;region. I&nbsp;did&nbsp;not&nbsp;need it, so&nbsp;I&nbsp;removed it. After&nbsp;an&nbsp;update it&nbsp;was back, and&nbsp;I&nbsp;removed it again. Nobody pushed this&nbsp;layout as&nbsp;new.</p>
+<p>To&nbsp;me this&nbsp;is an&nbsp;old fault that&nbsp;Microsoft could have solved.</p>
+<p>Some&nbsp;of&nbsp;this&nbsp;is handled by&nbsp;scripts, though the&nbsp;buttons and&nbsp;Edge went by&nbsp;ordinary settings. One&nbsp;script runs each&nbsp;time I&nbsp;sign in&nbsp;and&nbsp;tells me when&nbsp;something has changed. I&nbsp;had never expected to&nbsp;design such scripts, or&nbsp;to&nbsp;install them.</p>
+<p>There is an&nbsp;old rule: not&nbsp;knowing the&nbsp;law does&nbsp;not&nbsp;excuse breaking it. To&nbsp;me privacy now works in&nbsp;a&nbsp;similar way: not&nbsp;knowing about&nbsp;a&nbsp;setting does&nbsp;not&nbsp;protect me. What&nbsp;I&nbsp;do&nbsp;not&nbsp;know how&nbsp;to&nbsp;switch off may stay on. I&nbsp;cannot count on&nbsp;functions that&nbsp;are&nbsp;not in&nbsp;plain sight to&nbsp;keep my&nbsp;privacy by&nbsp;default.</p>
+<p>How&nbsp;long would another user look for&nbsp;these&nbsp;settings, or&nbsp;would he&nbsp;get used to&nbsp;it?</p>
+</section>
+<section>
+<h2>Sources</h2>
+<ul class="sources">
+<li>Alan Cooper, Robert Reimann and Dave Cronin, About Face 3: The Essentials of Interaction Design, 2007. Book, third edition, published by Wiley. Chapter&nbsp;12, Designing Good Behavior, page&nbsp;252.</li>
+<li>Microsoft on Copilot in Outlook: <a href="https://mc.merill.net/message/MC1124564">message MC1124564 to administrators</a>, 2025, in an archive copy; help pages <a href="https://support.microsoft.com/en-us/privacy/turn-off-copilot-in-microsoft-365-apps">for personal accounts</a> and <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy">for work accounts</a>.</li>
+<li>Microsoft on Windows: <a href="https://www.microsoft.com/en-us/windows/windows-11-specifications">Windows 11 Specs and System Requirements</a>; posts on the Windows Insider Blog of <a href="https://blogs.windows.com/windows-insider/2025/03/28/announcing-windows-11-insider-preview-build-26200-5516-dev-channel/">March 2025</a> and of <a href="https://blogs.windows.com/windows-insider/2025/10/06/announcing-windows-11-insider-preview-build-26220-6772-dev-channel/">October 2025</a>.</li>
+<li>A question of a user on Microsoft Q&amp;A, <a href="https://learn.microsoft.com/en-us/answers/questions/4701635/how-do-i-turn-off-the-summary-by-copilot-banner-th">on the banner in the new Outlook</a>, 2024.</li>
+<li>Space Force, season&nbsp;2, episode&nbsp;7, The Hack, 2022. Series of Netflix.</li>
+</ul>
+</section>
+</article>
+<footer>
+<nav aria-label="More articles">
+<p>Next: <a href="../margin/"><span>I&nbsp;Asked an&nbsp;AI</span> <span>What&nbsp;It&nbsp;Would&nbsp;Like&nbsp;to&nbsp;Say</span></a></p>
+<p><a href="../">Articles</a></p>
+</nav>
+<p>© 2026 <a href="../../">Yaroslav Konchakovskyi</a></p>
+</footer>
+</main>
+<script>
+// The theme. The page follows the system until the first press of the sign, as the first page does.
+{
+  const root=document.documentElement,sign=document.querySelector('.sign'),
+        bar=document.querySelector('[name=theme-color]'),
+        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  let turns=0,busy=false;
+  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+  const mark=()=>{
+    sign.setAttribute('aria-pressed',dark());
+    bar.content=getComputedStyle(root).backgroundColor;
+  };
+  const flip=()=>{
+    turns+=dark()?-1:1;
+    root.dataset.theme=dark()?'light':'dark';
+    root.style.setProperty('--full-turn',turns*360+'deg');
+    mark();
+  };
+  mark();system.addEventListener('change',mark);
+  sign.addEventListener('click',()=>{
+    if(busy)return;
+    if(!document.startViewTransition||still.matches)return flip();
+    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
+    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
+    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+    root.classList.toggle('closing',dark());
+    busy=true;
+    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
+  });
+  // the key G draws the modules
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
+  });
+}
+
+// The page appears as the first page does: the text of the first screen gathers from scattered letters
+// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
+// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
+// most; a font that is later than that finds plain text and no motion.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
+  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const pick=list=>list[Math.floor(Math.random()*list.length)];
+  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
+  const gather=()=>{
+    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode()){
+      const text=walk.currentNode;
+      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
+      box.selectNodeContents(text);
+      const r=box.getBoundingClientRect();
+      if(!(r.bottom>0&&r.top<innerHeight))continue;
+      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
+      const opens=new Set();
+      let top=null;
+      for(const word of text.data.matchAll(/\S+/g)){
+        box.setStart(text,word.index);box.setEnd(text,word.index+1);
+        const at=box.getBoundingClientRect().top;
+        if(top!==null&&at-top>4)opens.add(word.index);
+        top=at;
+      }
+      seen.push([text,opens]);
+    }
+    for(const [text,opens] of seen){
+      const whole=make('scat',''),see=make('see','');
+      see.setAttribute('aria-hidden','true');
+      let place=0;
+      for(const part of text.data.split(/(\s+)/)){
+        const next=place+part.length;
+        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
+        place=next;
+        const word=see.appendChild(make('w',''));
+        for(const c of part){
+          const m=word.appendChild(make('m','')),s=m.style;
+          m.dataset.c=c;
+          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
+          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
+        }
+      }
+      whole.append(make('hear',text.data),see);
+      text.replaceWith(whole);
+      parts.push([whole,text]);
+    }
+    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('live');
+      for(const [whole] of parts)whole.classList.remove('scat');
+      setTimeout(plain,SLOWEST);
+    }));
+    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
+  };
+  main.style.visibility='hidden';
+  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
+                new Promise(done=>setTimeout(done,500,false))])
+    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
+}
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
+</body>
+</html>

@@ -44,8 +44,9 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
 .note p+p{margin-block-start:var(--u)}
 /* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
    hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
-   unit of the screen, or Tab, opens the list: a unit of air, eleven lines, a unit of air, thirteen units in all; on a
-   low screen it scrolls. A touch screen has the line alone, which takes no tap. */
+   unit of the screen, or Tab, opens the list, a line a unit high, with a unit of air above and under it; on a low
+   screen it scrolls. A touch screen has the line alone, which takes no tap. The lines of the list, which the publish
+   script counts: [strip-lines=11] */
 .strip{position:fixed;z-index:2;inset-block-start:0;inset-inline-start:calc(var(--side) + (var(--start) - 1)*var(--module));
   inline-size:min(4*var(--module),100% - 2*var(--side));block-size:var(--u)}
 .strip::after{content:"";position:absolute;inset:0 0 auto;block-size:calc(var(--u)/16);

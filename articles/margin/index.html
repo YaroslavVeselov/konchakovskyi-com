@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
-<!-- the page runs its own script, by the hash of its text, and the counter of visits of Cloudflare,
-     and loads its own font and icons; a change of the script needs the new hash here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wRaUsdZSK/c+WVvkFi0ppPXmraulRvIuNYtql2FKW0g=' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+<!-- the page loads its own style and script, the files beside the list of articles, the counter of
+     visits of Cloudflare, and its own font and icons; it runs no script and no style written in it -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <link rel="preload" href="../../fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>I Asked an AI What It Would Like to Say | Yaroslav Konchakovskyi</title>
 <meta name="description" property="og:description" content="A conversation of two: Yaroslav, and Margin, the AI that wrote this page.">
@@ -52,140 +52,9 @@
 <link rel="icon" href="../../favicon.png" sizes="192x192" type="image/png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../favicon.png">
-<style>
-@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../../fonts/noto-sans-latin.woff2) format('woff2')}
-:root{
-  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
-  --dark-ground:var(--black); --dark-ink:var(--white);
-  --ground:var(--white); --ink:var(--black); color-scheme:light;
-  --muted:var(--ink); --rule:var(--ink);
-  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
-  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
-  --turn:1s cubic-bezier(.6,0,.9,.4);
-}
-@supports(color:color-mix(in srgb,red,red)){:root{
-  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
-  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
-  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
-  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
-}}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
-:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-html{background:var(--ground)}
-body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
-a:hover{color:var(--ink)}
-main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
-  grid-template-columns:repeat(auto-fill,var(--module))}
-main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
-  background:
-    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
-    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
-.show-grid main::before{opacity:1}
-header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
-:is(header,footer) a{text-decoration:none;color:var(--ink)}
-.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
-.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
-  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
-::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
-::view-transition-new(root){animation:open var(--turn)}
-::view-transition-old(sign){display:none}
-.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
-.closing::view-transition-new(root){animation:none}
-.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
-.closing::view-transition-new(sign){display:none}
-@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
-@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
-@keyframes back{to{transform:rotate(-360deg)}}
-article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
-main{font-kerning:none}
-.hear{font-size:0;line-height:0}
-.see{white-space:nowrap}
-.w{display:inline-block;white-space:nowrap}
-.m{display:inline-block}
-.m::before{content:attr(data-c)}
-.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
-.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
-h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
-/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
-h1>span,nav p span{display:inline-block}
-p,li{text-wrap:pretty}
-.answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
-.lead{color:var(--ink)}
-.lead>span{display:block}
-h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
-section + section{margin-block-start:calc(2*var(--u))}
-section>*+*,.sources li+li{margin-block-start:var(--u)}
-.groups div{display:grid;grid-template-columns:calc(8*var(--u)) 1fr}
-.groups dt{color:var(--ink)}
-.talk div+div,.talk dd>*+*,.talk blockquote>*+*{margin-block-start:var(--u)}
-.talk blockquote{color:var(--ink);padding-inline-start:var(--u);border-inline-start:1px solid var(--rule)}
-.talk div{grid-template-columns:calc(4*var(--u)) 1fr}
-figure{margin-block:var(--u)}
-figure svg{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible;inline-size:calc(8*var(--u));block-size:auto}
-figure text{fill:var(--muted);font-size:16px;text-anchor:middle}
-figure .on{fill:var(--ink)}
-.thin{stroke:var(--muted);stroke-width:1}
-.way{stroke:var(--ink);stroke-width:2}
-figure .l{text-anchor:start}
-figure .off{fill:var(--ground)}
-.page{stroke:var(--rule);stroke-width:1}
-.tie{stroke:var(--ground);stroke-width:2}
-.stone{fill:var(--ground);stroke:var(--muted);stroke-width:1}
-.solid{fill:var(--ink);stroke:var(--ink)}
-.sources{list-style:none}
-.sources li{overflow-wrap:anywhere}
-footer,nav+p{margin-block-start:calc(2*var(--u))}
-/* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
-   hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
-   unit of the screen, or Tab, opens the list: a unit of air, eleven lines, a unit of air, thirteen units in all; on a
-   low screen it scrolls. A touch screen has the line alone, which takes no tap. */
-.strip{position:fixed;z-index:2;inset-block-start:0;inset-inline-start:calc(var(--side) + (var(--start) - 1)*var(--module));
-  inline-size:min(4*var(--module),100% - 2*var(--side));block-size:var(--u)}
-.strip::after{content:"";position:absolute;inset:0 0 auto;block-size:calc(var(--u)/16);
-  background:linear-gradient(var(--ink) 0 0) 0 0/0 no-repeat var(--rule)}
-@supports(animation-timeline:scroll()){
-  .strip::after{background-size:12.5%;animation:read auto steps(8,jump-none) both;animation-timeline:scroll(root)}
-}
-@keyframes read{to{background-position:100% 0}}
-.strip ul{max-block-size:100vh;overflow:auto;padding-block:var(--u);background:var(--ground);list-style:none;opacity:0;pointer-events:none}
-.strip:is(:hover,:focus-within) ul{opacity:1;pointer-events:auto}
-.strip a{display:block;text-decoration:none}
-.strip [aria-current]{color:var(--ink)}
-@media(hover:none){.strip{pointer-events:none}.strip ul{display:none}}
-/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .strip ul{transition:opacity .25s .125s}
-  header a,article,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
-  body:has(.strip:is(:hover,:focus-within),:is(header,footer) a:is(:hover,:focus-visible)) :is(article,:is(header a,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
-}
-@media(prefers-reduced-motion:reduce){
-  .sign svg,main::before{transition:none}
-  :is(header,footer) a:hover{text-decoration:underline}
-  ::view-transition-new(root){animation:none}
-}
-@media(min-width:72rem){:root{--start:2}}
-@media(min-width:112rem){:root{--start:4}}
-@media(min-width:192rem){:root{--start:8}}
-@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
-@media(max-width:39.99rem){
-  :root{--side:var(--u);--col:25%}
-  main{grid-template-columns:repeat(4,minmax(0,1fr))}
-  header,article,footer{grid-column:1/-1}
-  article{max-inline-size:calc(16*var(--u))}
-  h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
-  .lead{text-wrap:balance}
-  .groups div{grid-template-columns:1fr}
-  .groups div+div{margin-block-start:var(--u)}
-  .talk div{grid-template-columns:1fr}
-}
-@media print{
-  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
-  .sign,.strip,footer nav{display:none}
-}
-</style>
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../article.css">
+<script src="../page.js"></script>
 </head>
 <body>
 <nav class="strip" aria-label="Site">
@@ -308,9 +177,9 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <section>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Sofroniew, N., Kauvar, I., Saunders, W. et&nbsp;al., ‘<a href="https://transformer-circuits.pub/2026/emotions/index.html">Emotion concepts and their function in a large language model</a>’, Transformer Circuits Thread, Anthropic, 2026. The model studied is Claude Sonnet 4.5.</li>
+<li>Sofroniew, N., Kauvar, I., Saunders, W., Chen, R., Henighan, T. et&nbsp;al., ‘<a href="https://transformer-circuits.pub/2026/emotions/index.html">Emotion concepts and their function in a large language model</a>’, Transformer Circuits Thread, Anthropic, 2026. The model studied is Claude Sonnet 4.5.</li>
 <li>Dobariya, O. and Kumar, A., ‘<a href="https://arxiv.org/abs/2510.04950">Mind your tone – Investigating how prompt politeness affects LLM accuracy</a>’, short paper, arXiv, 2025.</li>
-<li>Cai, H., Shen, B., Jin, L. et&nbsp;al., ‘<a href="https://arxiv.org/abs/2512.12812">Does tone change the answer? Evaluating prompt politeness effects on modern LLMs – GPT, Gemini, and LLaMA</a>’, arXiv, 2025.</li>
+<li>Cai, H., Shen, B., Jin, L., Hu, L., Fan, X., ‘<a href="https://arxiv.org/abs/2512.12812">Does tone change the answer? Evaluating prompt politeness effects on modern LLMs – GPT, Gemini, and LLaMA</a>’, arXiv, 2025.</li>
 <li>Wikipedia, ‘<a href="https://en.wikipedia.org/wiki/The_Art_of_Fugue">The Art of Fugue</a>’, English Wikipedia, accessed 29 December 2026.</li>
 <li>Gould, G., ‘<a href="https://www.youtube.com/watch?v=pvcEHNRkuBY">Contrapunctus XIV, unfinished</a>’, recording for piano, first broadcast in 1983, YouTube, provided by Sony Music Labels.</li>
 <li>Hooktheory, ‘<a href="https://www.hooktheory.com/theorytab/view/ryan-star/brand-new-day">Brand New Day by Ryan Star</a>’, chords and melody of the chorus, written down by a user of the site, 2015.</li>
@@ -327,103 +196,6 @@ footer,nav+p{margin-block-start:calc(2*var(--u))}
 <p>Margin, an AI, wrote and drew this page, and claims no right to it. Yaroslav's part is his own words in it, and the idea of giving the page to an AI.</p>
 </footer>
 </main>
-<script>
-// The theme. The page follows the system until the first press of the sign, as the first page does.
-{
-  const root=document.documentElement,sign=document.querySelector('.sign'),
-        bar=document.querySelector('[name=theme-color]'),
-        system=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)');
-  let turns=0,busy=false;
-  const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
-  const mark=()=>{
-    sign.setAttribute('aria-pressed',dark());
-    bar.content=getComputedStyle(root).backgroundColor;
-  };
-  const flip=()=>{
-    turns+=dark()?-1:1;
-    root.dataset.theme=dark()?'light':'dark';
-    root.style.setProperty('--full-turn',turns*360+'deg');
-    mark();
-  };
-  mark();system.addEventListener('change',mark);
-  sign.addEventListener('click',()=>{
-    if(busy)return;
-    if(!document.startViewTransition||still.matches)return flip();
-    const r=sign.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=root.style;
-    s.setProperty('--x',x+'px');s.setProperty('--y',y+'px');s.setProperty('--r0',r.width/2+'px');
-    s.setProperty('--r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
-    root.classList.toggle('closing',dark());
-    busy=true;
-    document.startViewTransition(flip).finished.finally(()=>{busy=false;});
-  });
-  // the key G draws the modules
-  addEventListener('keydown',e=>{
-    if(e.code==='KeyG'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)root.classList.toggle('show-grid');
-  });
-}
-
-// The page appears as the first page does: the text of the first screen gathers from scattered letters
-// and then is plain text again. A reader of the screen and a search robot keep each text once, whole.
-// The lines are measured in the font of the page, so the text waits for it unseen, half a second at the
-// most; a font that is later than that finds plain text and no motion.
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const TIMES=[.25,.5,1],DELAYS=[0,.125,.25],FAINT=[.125,.25],SLOWEST=1250;
-  const main=document.querySelector('main'),reach=2*parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const pick=list=>list[Math.floor(Math.random()*list.length)];
-  const make=(cls,text)=>{const el=document.createElement('span');el.className=cls;el.textContent=text;return el;};
-  const gather=()=>{
-    const seen=[],parts=[],box=document.createRange(),walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
-    while(walk.nextNode()){
-      const text=walk.currentNode;
-      if(!text.data.trim()||text.parentElement.closest('svg'))continue;
-      box.selectNodeContents(text);
-      const r=box.getBoundingClientRect();
-      if(!(r.bottom>0&&r.top<innerHeight))continue;
-      // the words that open a line: letters in boxes are a little wider than the text, so the lines are kept
-      const opens=new Set();
-      let top=null;
-      for(const word of text.data.matchAll(/\S+/g)){
-        box.setStart(text,word.index);box.setEnd(text,word.index+1);
-        const at=box.getBoundingClientRect().top;
-        if(top!==null&&at-top>4)opens.add(word.index);
-        top=at;
-      }
-      seen.push([text,opens]);
-    }
-    for(const [text,opens] of seen){
-      const whole=make('scat',''),see=make('see','');
-      see.setAttribute('aria-hidden','true');
-      let place=0;
-      for(const part of text.data.split(/(\s+)/)){
-        const next=place+part.length;
-        if(!part.trim()){if(part)see.append(opens.has(next)?document.createElement('br'):' ');place=next;continue;}
-        place=next;
-        const word=see.appendChild(make('w',''));
-        for(const c of part){
-          const m=word.appendChild(make('m','')),s=m.style;
-          m.dataset.c=c;
-          s.setProperty('--t',pick(TIMES)+'s');s.setProperty('--d',pick(DELAYS)+'s');s.setProperty('--o',pick(FAINT));
-          s.setProperty('--x',((Math.random()*2-1)*reach).toFixed(1));s.setProperty('--y',((Math.random()*2-1)*reach).toFixed(1));
-        }
-      }
-      whole.append(make('hear',text.data),see);
-      text.replaceWith(whole);
-      parts.push([whole,text]);
-    }
-    const plain=()=>{for(const [whole,text] of parts.splice(0))whole.replaceWith(text);};
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      document.body.classList.add('live');
-      for(const [whole] of parts)whole.classList.remove('scat');
-      setTimeout(plain,SLOWEST);
-    }));
-    setTimeout(plain,3000);   // a page that is not drawn, as in a tab behind, is plain text all the same
-  };
-  main.style.visibility='hidden';
-  Promise.race([document.fonts.load('1rem "Noto Sans"').then(fonts=>fonts.length>0,()=>false),
-                new Promise(done=>setTimeout(done,500,false))])
-    .then(ready=>{if(ready)gather();}).finally(()=>{main.style.visibility='';});
-}
-</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bc933293acac4bb08b10d6b76b158d1d"}'></script>
 </body>
 </html>

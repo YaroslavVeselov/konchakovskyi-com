@@ -1,0 +1,77 @@
+/* The style that the list of articles and every article share: the colours, the grid, the head with
+   the sign, the turn of the theme and the letters of the entry. A page adds list.css or article.css. */
+@font-face{font-family:'Noto Sans';font-weight:400;font-display:swap;src:url(../fonts/noto-sans-latin.woff2) format('woff2')}
+:root{
+  --white:#FAFAFA; --black:#111115; --blue:#4C8BD8;
+  --dark-ground:var(--black); --dark-ink:var(--white);
+  --ground:var(--white); --ink:var(--black); color-scheme:light;
+  --muted:var(--ink); --rule:var(--ink);
+  --u:2rem; --module:calc(4*var(--u)); --col:var(--module); --start:1;
+  --head:calc(2*var(--u)); --side:calc(4*var(--u)); --foot:calc(4*var(--u));
+  --turn:1s cubic-bezier(.6,0,.9,.4);
+}
+@supports(color:color-mix(in srgb,red,red)){:root{
+  --dark-ground:color-mix(in srgb,var(--white) 3.125%,var(--black));
+  --dark-ink:color-mix(in srgb,var(--black) 3.125%,var(--white));
+  --muted:color-mix(in srgb,var(--ink) 75%,var(--ground));
+  --rule:color-mix(in srgb,var(--ink) 15%,var(--ground));
+}}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}}
+:root[data-theme=dark]{--ground:var(--dark-ground);--ink:var(--dark-ink);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html{background:var(--ground)}
+body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--ink)}
+main{position:relative;padding:var(--head) var(--side) var(--foot);display:grid;
+  grid-template-columns:repeat(auto-fill,var(--module))}
+main::before{content:"";position:absolute;inset:var(--head) var(--side) 0;z-index:-1;opacity:0;transition:opacity .25s;
+  background:
+    repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
+    repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 0 var(--col))}
+.show-grid main::before{opacity:1}
+header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;justify-content:space-between;align-items:flex-start}
+:is(header,footer) a{text-decoration:none;color:var(--ink)}
+.sign{inline-size:var(--u);block-size:var(--u);border:0;border-radius:50%;background:none;cursor:pointer;view-transition-name:sign}
+.sign svg{display:block;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;
+  transform:rotate(var(--full-turn,0deg));transition:transform var(--turn)}
+::view-transition-old(root),::view-transition-group(sign),::view-transition-new(sign){animation:none}
+::view-transition-new(root){animation:open var(--turn)}
+::view-transition-old(sign){display:none}
+.closing::view-transition-old(root){z-index:1;animation:close var(--turn) both}
+.closing::view-transition-new(root){animation:none}
+.closing::view-transition-old(sign){display:block;animation:back var(--turn) both}
+.closing::view-transition-new(sign){display:none}
+@keyframes open{from{clip-path:circle(var(--r0) at var(--x) var(--y))}to{clip-path:circle(var(--r) at var(--x) var(--y))}}
+@keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
+@keyframes back{to{transform:rotate(-360deg)}}
+article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
+main{font-kerning:none}
+.hear{font-size:0;line-height:0}
+.see{white-space:nowrap}
+.w{display:inline-block;white-space:nowrap}
+.m{display:inline-block}
+.m::before{content:attr(data-c)}
+.live .m{transition:transform var(--t) cubic-bezier(0,0,.25,1) var(--d),opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
+.scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
+h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
+h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
+/* The text of the first screen waits unseen until page.js has measured it in the font of the page. */
+.wait main{visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  .sign svg,main::before{transition:none}
+  ::view-transition-new(root){animation:none}
+}
+@media(min-width:72rem){:root{--start:2}}
+@media(min-width:112rem){:root{--start:4}}
+@media(min-width:192rem){:root{--start:8}}
+@media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
+@media(max-width:39.99rem){
+  :root{--side:var(--u);--col:25%}
+  main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,article,footer{grid-column:1/-1}
+}
+@media print{
+  :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+}

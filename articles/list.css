@@ -1,0 +1,26 @@
+/* The style of the list of articles, after base.css. */
+h2 a{text-decoration:none}
+/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+h2 a>span{display:inline-block;text-decoration:inherit}
+p{text-wrap:pretty}
+footer{margin-block-start:calc(2*var(--u))}
+/* The focus of a link, as on the first page: the part in hand stays sharp, the rest goes out of focus. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  header a,h1,.list li,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
+  body:has(:is(header,h2,footer) a:is(:hover,:focus-visible)) :is(h1,:is(header a,.list li,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
+}
+.list{list-style:none}
+/* One unit under an article and a module between groups. A group holds four, counted from the oldest,
+   so a new article moves no older one to another group. */
+.list li{padding-block-end:var(--u)}
+.list li:nth-last-child(4n+5){padding-block-end:var(--module)}
+.list p>span{display:block}
+@media(prefers-reduced-motion:reduce){
+  :is(header,h2,footer) a:hover{text-decoration:underline}
+}
+@media(max-width:39.99rem){
+  .list p{text-wrap:balance}
+}
+@media print{
+  .sign{display:none}
+}

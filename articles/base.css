@@ -47,6 +47,8 @@ header{grid-column:var(--start)/span 4;block-size:var(--module);display:flex;jus
 @keyframes close{from{clip-path:circle(var(--r) at var(--x) var(--y))}to{clip-path:circle(var(--r0) at var(--x) var(--y))}}
 @keyframes back{to{transform:rotate(-360deg)}}
 article,footer{grid-column:var(--start)/span 4;min-inline-size:0}
+/* No kerning: the letters of page.js, each in its own box, have none, so nothing moves when they turn back
+   into plain text. */
 main{font-kerning:none}
 .hear{font-size:0;line-height:0}
 .see{white-space:nowrap}
@@ -57,11 +59,15 @@ main{font-kerning:none}
 .scat .m{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px));opacity:var(--o)}
 h1{color:var(--ink);font-size:2rem;font-weight:400;line-height:calc(2*var(--u));min-block-size:var(--module);text-wrap:balance}
 h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
+/* A paragraph ends with no word alone. */
+p{text-wrap:pretty}
+footer{margin-block-start:calc(2*var(--u))}
 /* The text of the first screen waits unseen until page.js has measured it in the font of the page. */
 .wait main{visibility:hidden}
 @media(prefers-reduced-motion:reduce){
   .sign svg,main::before{transition:none}
   ::view-transition-new(root){animation:none}
+  :is(header,footer) a:hover{text-decoration:underline}
 }
 @media(min-width:72rem){:root{--start:2}}
 @media(min-width:112rem){:root{--start:4}}
@@ -74,4 +80,5 @@ h2{color:var(--ink);font-size:1rem;font-weight:400;text-wrap:balance}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
+  .sign{display:none}
 }

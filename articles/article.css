@@ -1,7 +1,8 @@
 /* The style of an article, after base.css: the text, the drawings, the strip and the end of the page. */
-/* A line ends where a thought ends: a title breaks between its two parts first, a paragraph ends with no word alone. */
+/* A line ends where a thought ends: a title breaks between its two parts first, and an item of a list ends with
+   no word alone, as a paragraph does by base.css. */
 h1>span,nav p span{display:inline-block}
-p,li{text-wrap:pretty}
+li{text-wrap:pretty}
 .answer{min-block-size:var(--module);padding-block-start:var(--u);margin-block-end:var(--u)}
 .lead{color:var(--ink)}
 .lead>span{display:block}
@@ -24,7 +25,7 @@ figure .left text{text-anchor:end}
 figure .right-side text{text-anchor:start}
 .tree{inline-size:calc(8*var(--u));block-size:calc(8*var(--u));stroke-linejoin:miter}
 .places{display:grid;grid-template-columns:repeat(auto-fill,calc(8*var(--u)));row-gap:var(--u)}
-.places svg{inline-size:calc(8*var(--u));block-size:calc(4*var(--u));stroke-linejoin:miter}
+.places svg{block-size:calc(4*var(--u));stroke-linejoin:miter}
 .places p{text-align:center}
 figure .l{text-anchor:start}
 figure .e{text-anchor:end}
@@ -40,7 +41,7 @@ figure .off{fill:var(--ground)}
 .lever{fill:var(--ground);stroke:var(--ink);stroke-width:2}
 .sources{list-style:none}
 .sources li{overflow-wrap:anywhere}
-footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
+nav+p,.note{margin-block-start:calc(2*var(--u))}
 .note p+p{margin-block-start:var(--u)}
 /* The strip: a line a sixteenth of the unit high, as wide as the text. Its lit eighth is the eighth of the page in
    hand and moves with the scroll by the style alone; an older browser shows the line unlit. A pointer on the top
@@ -66,10 +67,8 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
   header a,article,footer p{transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
   body:has(.strip:is(:hover,:focus-within),:is(header,footer) a:is(:hover,:focus-visible)) :is(article,:is(header a,footer p):not(:hover,:focus-within)){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
 }
-@media(prefers-reduced-motion:reduce){
-  :is(header,footer) a:hover{text-decoration:underline}
-}
 @media(max-width:39.99rem){
+  /* 16 units at most, so that the longest line keeps to the 75 characters of rule 12 of the site */
   article{max-inline-size:calc(16*var(--u))}
   h1{font-size:min(1.5rem,(100vw - 2*var(--side))/12.8);line-height:var(--u)}
   .lead{text-wrap:balance}
@@ -78,5 +77,5 @@ footer,nav+p,.note{margin-block-start:calc(2*var(--u))}
   .talk div{grid-template-columns:1fr}
 }
 @media print{
-  .sign,.strip,footer nav{display:none}
+  .strip,footer nav{display:none}
 }

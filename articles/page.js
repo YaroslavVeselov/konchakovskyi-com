@@ -67,6 +67,7 @@ if(!still.matches){
       for(const word of text.data.matchAll(/\S+/g)){
         box.setStart(text,word.index);box.setEnd(text,word.index+1);
         const at=box.getBoundingClientRect().top;
+        // a new line stands a whole line lower, a unit at least, so 4 px lets a smaller difference pass
         if(top!==null&&at-top>4)opens.add(word.index);
         top=at;
       }

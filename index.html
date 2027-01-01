@@ -56,11 +56,9 @@
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html{background:var(--ground)}
 body{font:400 1rem/var(--u) 'Noto Sans',system-ui,sans-serif;color:var(--muted)}
-main{block-size:100vh;block-size:100svh;
-  min-block-size:calc(5*var(--module) + var(--head) + var(--foot));
-  padding:var(--head) var(--side) var(--foot);
+main{padding:var(--head) var(--side) 0;
   display:grid;grid-template-columns:repeat(auto-fill,var(--module));justify-content:start;
-  grid-template-rows:repeat(auto-fill,var(--module))}
+  grid-template-rows:repeat(4,var(--module))}
 main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opacity .25s;
   background:
     repeating-linear-gradient(var(--rule) 0 1px,transparent 0 var(--u)),
@@ -110,37 +108,30 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 .law{position:absolute;inset:0 auto auto 0;white-space:nowrap;color:var(--ink);opacity:var(--o,0);
   transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) translate(-50%,-50%)}
 .live .law{transition:opacity var(--t) cubic-bezier(0,0,.25,1) var(--d)}
-.path{grid-area:5/var(--start)/auto/span 4;align-self:start;margin-block-start:var(--u);position:relative;min-block-size:var(--u);
-  display:flex;flex-wrap:wrap;align-items:center;column-gap:calc(2*var(--u));list-style:none}
-.path li{white-space:nowrap;cursor:default;transition:color .5s}
-.path .sense{position:absolute;inset:calc(100% + var(--u)) 0 auto;color:var(--ink);
-  white-space:normal;opacity:0;pointer-events:none;transition:opacity .5s}
-.path li:hover,.path li:focus{color:var(--ink)}
-.path li:hover .sense,.path li:focus .sense{opacity:1}
-.path:has(li:hover) li:focus:not(:hover){color:inherit}
-.path:has(li:hover) li:focus:not(:hover) .sense{opacity:0}
-.ev:focus-visible,.path li:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
+.ev:focus-visible{outline:0;box-shadow:0 2px 0 var(--blue)}
 @media(prefers-reduced-motion:reduce){
-  .sign svg,.path li,.path .sense,main::before,.ev,.live .m,.live .law{transition:none}
+  .sign svg,main::before,.ev,.live .m,.live .law{transition:none}
   header a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
   ::view-transition-new(root){animation:none}
   .scat .m,.has-on .cloud .scat .m{transform:none;opacity:0}
 }
+.about{margin-block-start:var(--u);padding:0 var(--side) calc(2*var(--foot));
+  display:grid;grid-template-columns:repeat(auto-fill,var(--module));justify-content:start}
+.about div{grid-column:var(--start)/span 4}
+.about p+p{margin-block-start:var(--u)}
 @media(min-width:72rem){:root{--start:2}}
 @media(min-width:112rem){:root{--start:4}}
 @media(min-width:192rem){:root{--start:8}}
 @media(max-width:63.99rem){:root{--side:calc(2*var(--u))}}
 @media(max-width:39.99rem){
   :root{--side:var(--u);--col:25%}
-  main{grid-template-columns:repeat(4,minmax(0,1fr))}
-  header,h1,.block,.path{grid-column:1/-1}
-  .path{justify-content:space-between;column-gap:0}
+  main,.about{grid-template-columns:repeat(4,minmax(0,1fr))}
+  header,h1,.block,.about div{grid-column:1/-1}
   .cloud{margin-block:var(--u)}
   .js .cloud{block-size:calc(2*var(--u))}
 }
 @media print{
   :root:root{--ground:var(--white);--ink:var(--black);color-scheme:light}
-  main{block-size:auto;min-block-size:0}
   .sign,.laws,.cloud .hear + span{display:none}
   .js .cloud{display:block;block-size:auto}
   .js .cloud p[data-k]{visibility:visible}
@@ -166,14 +157,15 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 </div>
 </div>
 </div>
-<ol class="path" aria-label="The path of one task">
-  <li tabindex="0"><span data-split>Orient</span><span class="sense">State the result before you begin</span></li>
-  <li tabindex="0"><span data-split>Plan</span><span class="sense">Divide the work into small parts</span></li>
-  <li tabindex="0"><span data-split>Act</span><span class="sense">Do one part at a time</span></li>
-  <li tabindex="0"><span data-split>Trial</span><span class="sense">Ask another person to check it</span></li>
-  <li tabindex="0"><span data-split>Conclude</span><span class="sense">Say plainly what you found</span></li>
-</ol>
 </main>
+<section class="about"><div>
+<p>Complex systems and their parts fascinate me: materials, information, people and their environment.</p>
+<p>I began with a year of applied mathematics, then took a master's degree in civil engineering. Engineering gave me real systems. I worked on a building site, designed steel structures, surveyed and refurbished existing buildings, and researched how structures on soft soils behave in earthquakes. Christopher Alexander wrote that when you build a thing you "must also repair the world around it". In recent years my field has been building physics. I model how heat and moisture move between the inside and the outside of a building through its envelope.</p>
+<p>Modelling is the part I like best, whether I shape a model in three dimensions on a screen or build it from numbers. A simulation then lets me ask what a thing will do before it exists.</p>
+<p>Modelling and working with programs pulled me into programming, and then into artificial intelligence. Both led me to people: how we perceive information, what we remember, and what that means for design.</p>
+<p>I cannot stop building programs, plug-ins and scripts. They are the step between doing the work and bringing it to people. They gather the information, place it where the calculation runs, do what is needed, and return the results in a form people can use. That form is what I care about most now.</p>
+<p>Donella Meadows said to "follow a system wherever it leads". I am still following, and it is leading me back to where I began: applied mathematics.</p>
+</div></section>
 <script>
 // The theme. The page follows the system until the first press of the sign, and from then on the theme
 // that data-theme names.

@@ -66,6 +66,7 @@ main::before{content:"";grid-area:1/1/-1/-1;z-index:-1;opacity:0;transition:opac
 .show-grid main::before{opacity:1}
 header{grid-area:1/var(--start)/auto/span 4;display:flex;justify-content:space-between;align-items:flex-start}
 header a{color:var(--ink);text-decoration:none}
+header nav{display:flex;gap:var(--u)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   main>:not(header){transition:.5s cubic-bezier(0,0,.25,1);transition-property:filter,opacity}
   main:has(header a:is(:hover,:focus-visible))>:not(header){filter:blur(calc(var(--u)/16));opacity:.5;transition-delay:.125s}
@@ -141,7 +142,7 @@ h1{grid-area:2/var(--start)/auto/span 4;color:var(--ink);font-size:2rem;font-wei
 </head>
 <body>
 <main>
-<header><a href="articles/"><span data-split>Articles</span></a><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
+<header><nav aria-label="Site"><a href="articles/"><span data-split>Articles</span></a><a href="thanks/"><span data-split>Thanks</span></a></nav><button class="sign" type="button" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" pathLength="100" stroke-dasharray="85.38 14.62" transform="rotate(-18.7 16 16)"/></svg></button></header>
 <h1><span data-split>Yaroslav</span><br><span data-split>Konchakovskyi</span></h1>
 <div class="block">
 <p class="say"><b data-split>I make complex things clear</b>
